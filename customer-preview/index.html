@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Union Department</title>
+<meta name="description" content="The Credit Union Department supervises, regulates and examines Texas state-chartered credit unions. File a complaint, find a credit union, and access forms, rules and meetings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1d2e; --text:#1a1d2e; --muted:#5a6878; --faint:#6b7a8d; --heading:#003087;
+  --brand:#003087; --brand-h:#00256b; --brand-soft:#e6edf9; --link:#005cb8;
+  --bg:#ffffff; --surface:#f4f6fa; --card:#ffffff; --border:#dde3f0; --border-strong:#c5cfe2; --field:#6b7a8d;
+  --navy:#003087; --navy2:#00256b; --navy3:#001a4d; --gold:#b8941e; --gold-txt:#7a6210; --gold-on-dark:#e0bf5a; --gold-l:#faf3dc;
+  --tx-red:#cc1f27; --err:#b42318; --err-bg:#fef3f2; --ok:#166534; --ok-bg:#ecfdf3; --warn:#93370d; --warn-bg:#fffaeb; --info-bg:#eff4ff;
+  --focus:#b8941e;
+  --r-card:12px; --r-btn:999px; --r-input:8px;
+  --shadow:0 10px 15px -3px rgba(15,23,43,.08),0 4px 6px -4px rgba(15,23,43,.08);
+  --fs:1rem; --lh:1.6; --ls:0;
+  --max:1200px;
+}
+:root[data-theme="dark"]{
+  --ink:#eef2fb; --text:#d7deea; --muted:#a9b4c6; --faint:#94a3b8; --heading:#eef2fb; --gold-txt:#e0bf5a; --gold-l:#2d2208;
+  --brand:#b9cdfa; --brand-h:#d3e0ff; --brand-soft:#16213d; --link:#9ec1ff;
+  --bg:#0b1220; --surface:#0f1a2e; --card:#111d33; --border:#22314f; --border-strong:#33446a; --field:#7a8fbd;
+  --tx-red:#ff6b8b; --err:#ffb4ab; --err-bg:#3a1414; --ok:#86efac; --ok-bg:#0f2a1c; --warn:#fcd34d; --warn-bg:#2d2208; --info-bg:#14213d;
+  --shadow:0 10px 15px -3px rgba(0,0,0,.4);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]):not([data-theme="dark"])[data-auto-dark]{
+    --ink:#eef2fb; --text:#d7deea; --muted:#a9b4c6; --faint:#94a3b8; --heading:#eef2fb; --gold-txt:#e0bf5a; --gold-l:#2d2208;
+    --brand:#b9cdfa; --brand-h:#d3e0ff; --brand-soft:#16213d; --link:#9ec1ff;
+    --bg:#0b1220; --surface:#0f1a2e; --card:#111d33; --border:#22314f; --border-strong:#33446a; --field:#7a8fbd;
+    --tx-red:#ff6b8b; --err:#ffb4ab; --err-bg:#3a1414; --ok:#86efac; --ok-bg:#0f2a1c; --warn:#fcd34d; --warn-bg:#2d2208; --info-bg:#14213d;
+  }
+}
+:root[data-contrast="high"]{
+  --ink:#000; --text:#000; --heading:#000; --muted:#1a1a1a; --faint:#262626; --brand:#00205b; --brand-h:#000; --link:#00205b;
+  --border:#000; --border-strong:#000; --field:#000; --surface:#fff; --bg:#fff; --card:#fff; --brand-soft:#fff;
+}
+:root[data-contrast="high"] a{text-decoration:underline!important}
+:root[data-spacing="wide"]{--lh:1.9; --ls:.03em}
+:root[data-motion="reduce"] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--root-fs,100%);scroll-behavior:smooth;scroll-padding-top:140px}
+@media (max-width:760px){html{scroll-padding-top:124px}}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:var(--fs);line-height:var(--lh);letter-spacing:var(--ls);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:var(--link);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,h4{color:var(--heading);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;background:var(--brand);color:#fff;padding:12px 18px;border-radius:8px;z-index:1000;font-weight:700;text-decoration:none}
+:root[data-theme="dark"] .skip{color:#0b1220}
+.skip:focus{top:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.ico{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico-sm{width:16px;height:16px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:var(--r-btn);border:1px solid transparent;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,color .18s;white-space:nowrap}
+.btn-primary{background:var(--brand);color:#fff}
+:root[data-theme="dark"] .btn-primary{color:#0b1220}
+.btn-primary:hover{background:var(--brand-h)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--border-strong)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-text{background:none;border:none;color:var(--link);padding:10px 6px;min-height:44px;font-weight:700;cursor:pointer}
+.btn-sm{min-height:36px;padding:6px 14px;font-size:.875rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* Gov banner */
+.gov{background:var(--surface);border-bottom:1px solid var(--border);font-size:.8125rem;color:var(--muted)}
+.gov .wrap{display:flex;align-items:center;gap:12px;min-height:36px;flex-wrap:wrap;justify-content:space-between}
+.gov-l{display:flex;align-items:center;gap:8px}
+.flag{display:inline-flex;width:20px;height:13px;border:1px solid var(--border-strong);overflow:hidden;flex-shrink:0}
+.flag i{display:block}
+.gov details summary{cursor:pointer;color:var(--link);text-decoration:underline;list-style:none;display:inline-flex;align-items:center;min-height:28px}
+.gov details summary::-webkit-details-marker{display:none}
+.gov-tools{display:flex;gap:4px;align-items:center}
+.util{background:none;border:none;color:var(--ink);font-weight:700;font-size:.8125rem;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;min-height:36px;border-radius:8px;cursor:pointer}
+.util:hover{background:var(--border)}
+.lang-sec{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lang-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;border:1px solid var(--border-strong);border-radius:10px;background:var(--card);cursor:pointer;text-align:left}
+.lang-opt:hover{border-color:var(--ink)}
+.lang-opt b{color:var(--ink)}
+.lang-opt span{font-size:.8125rem;color:var(--muted)}
+.lang-opt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.mt-bar{background:var(--warn-bg);border-bottom:1px solid var(--border);font-size:.875rem}
+.mt-bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-height:44px;padding-top:6px;padding-bottom:6px}
+.mt-bar[hidden]{display:none}
+#google_translate_element{display:none}
+iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+.gov-d{flex:1 1 280px;min-width:0}
+.gov-d:not([open]) .gov-panel{display:none}
+.gov-panel{padding:12px 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.875rem}
+
+/* Header */
+.hdr{background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.hdr::after{content:"";display:block;height:3px;background:var(--tx-red)}
+.hdr-row{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
+.seal{width:52px;height:52px;border-radius:50%;background:#fff;flex-shrink:0;display:block}
+:root[data-theme="dark"] .seal{box-shadow:0 0 0 2px #fff}
+@media (max-width:760px){.seal{width:40px;height:40px}}
+.brand-name{font-weight:700;font-size:1.0625rem;line-height:1.2}
+.brand-sub{font-size:.75rem;color:var(--muted);letter-spacing:.04em}
+.search-btn{display:flex;align-items:center;gap:10px;min-height:44px;min-width:240px;padding:0 12px 0 14px;border:1px solid var(--field);border-radius:var(--r-input);background:var(--card);color:var(--muted);cursor:pointer;font-size:.9375rem}
+.search-btn:hover{border-color:var(--ink)}
+.kbd{margin-left:auto;font-size:.75rem;border:1px solid var(--border-strong);border-radius:4px;padding:1px 6px;color:var(--muted)}
+.saved-btn{position:relative}
+.count{position:absolute;top:2px;right:2px;min-width:18px;height:18px;border-radius:9px;background:#bf0d3e;color:#fff;font-size:.6875rem;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.count[hidden]{display:none}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer}
+.icon-btn:hover{border-color:var(--ink)}
+.menu-btn{display:none}
+.nav{background:var(--navy)}
+.nav ul{list-style:none;display:flex;gap:2px;overflow-x:auto}
+.nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:rgba(255,255,255,.88);text-decoration:none;font-weight:700;font-size:.9375rem;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.12);border-bottom-color:var(--gold-on-dark)}
+.nav a:focus-visible{outline-color:var(--gold-on-dark)}
+
+/* Alert */
+.notice{background:var(--gold-l);border-bottom:1px solid #e8d890;color:var(--gold-txt)}
+:root[data-theme="dark"] .notice{border-bottom-color:var(--border)}
+.notice .wrap{display:flex;gap:12px;align-items:center;min-height:48px;font-size:.9375rem;padding-top:8px;padding-bottom:8px}
+.notice strong{color:var(--ink)}
+.notice .x{margin-left:auto}
+
+/* Layout bits */
+main{display:block;min-height:60vh}
+.route{display:none}
+.route.on{display:block}
+.band{padding:64px 0}
+.band.alt{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.eyebrow{font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-red);margin-bottom:10px}
+.h-sec{font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:10px}
+.lede{color:var(--muted);font-size:1.0625rem;max-width:62ch}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card)}
+.pad{padding:24px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.tag.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.tag.err{background:var(--err-bg);color:var(--err);border-color:transparent}
+.tag.info{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+
+/* Page header (inner routes) */
+.phead{padding:40px 0 32px;border-bottom:1px solid var(--border);background:var(--surface)}
+.crumbs{font-size:.875rem;color:var(--muted);margin-bottom:12px}
+.crumbs ol{list-style:none;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--faint)}
+.phead h1{font-size:clamp(1.75rem,3.2vw,2.5rem);margin-bottom:8px}
+h1:focus{outline:none}
+
+/* Hero - Texas bluebonnet landscape fading smoothly from CUD blue */
+.hero{
+  padding:56px 0 64px;
+  position:relative;
+  background-color:var(--navy3);
+  background-image:
+    linear-gradient(90deg,
+      rgba(0,24,72,.97) 0%,
+      rgba(0,37,107,.93) 34%,
+      rgba(0,48,135,.68) 56%,
+      rgba(0,37,107,.24) 78%,
+      rgba(0,24,72,.14) 100%),
+    linear-gradient(180deg,rgba(0,20,60,.32) 0%,rgba(0,20,60,.10) 55%,rgba(0,18,52,.42) 100%),
+    url('assets/texas-bluebonnets.jpg');
+  background-position:center right;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+:root[data-contrast="high"] .hero{background:#00205b!important}
+.hero h1{color:#fff;text-shadow:0 2px 12px rgba(0,14,42,.35)}
+.hero .lede{color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,14,42,.35)}
+.hero .eyebrow{color:var(--gold-on-dark)}
+.hero .popular{color:rgba(255,255,255,.88)}
+.hero .chip{background:rgba(0,24,72,.52);backdrop-filter:blur(6px);color:#fff;border-color:rgba(255,255,255,.45)}
+.hero .chip:hover{border-color:#fff;background:rgba(0,37,107,.78)}
+.hero .btn-primary,:root[data-theme="dark"] .hero .btn-primary{background:#bf0d3e;color:#fff}
+.hero .btn-primary:hover{background:#a81820}
+.hero :focus-visible{outline-color:var(--gold-on-dark)}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.4vw,3.25rem);line-height:1.08;letter-spacing:-.025em;margin-bottom:18px}
+.hero .lede{font-size:1.125rem;margin-bottom:28px}
+.hsearch{display:flex;gap:8px;max-width:620px;margin-bottom:22px}
+.hsearch .field{flex:1;position:relative}
+.hsearch input{width:100%;min-height:56px;border:1px solid var(--field);border-radius:12px;padding:0 16px 0 48px;font-size:1.0625rem;background:var(--card);box-shadow:0 8px 20px rgba(0,14,42,.18)}
+.hsearch input:focus{border-color:var(--brand);outline:3px solid var(--focus);outline-offset:1px}
+.hsearch .ico{position:absolute;left:16px;top:18px;color:var(--muted)}
+.hsearch .btn{min-height:56px;border-radius:12px;padding:0 24px;box-shadow:0 8px 20px rgba(0,14,42,.22)}
+.popular{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.875rem;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;font-size:.875rem;text-decoration:none;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0b1220}
+
+/* Hero right-side statistics panel: Texas Credit Unions at a Glance */
+.glance-card{
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:16px;
+  padding:22px 24px 18px;
+  box-shadow:0 20px 36px -10px rgba(0,16,48,.38);
+  color:var(--ink);
+}
+:root[data-theme="dark"] .glance-card{
+  background:rgba(17,29,51,.93);
+  border-color:var(--border-strong);
+}
+:root[data-contrast="high"] .glance-card{
+  background:#fff;
+  border:2px solid #000;
+}
+.glance-card .eyebrow{color:var(--tx-red);font-size:.75rem;margin-bottom:4px}
+.glance-card h2{font-size:1.375rem;color:var(--heading);margin-bottom:14px}
+.glance-card .ledger{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  border:none;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  border-radius:0;
+  background:transparent;
+}
+.glance-card .ledger div{padding:14px 12px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.glance-card .ledger div:nth-child(2n){border-right:none;padding-left:16px}
+.glance-card .ledger div:nth-child(odd){padding-left:2px}
+.glance-card .ledger div:nth-last-child(-n+2){border-bottom:none}
+.glance-card .ledger dt{font-size:.8125rem;color:var(--muted);line-height:1.3}
+.glance-card .ledger dd{font-size:1.75rem;font-weight:700;color:var(--heading);letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.glance-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.glance-foot .asof{margin:0;font-size:.75rem;color:var(--muted);flex:1;min-width:140px}
+.glance-foot .btn-ghost{background:var(--card);border-color:var(--border-strong);color:var(--heading)}
+.glance-foot .btn-ghost:hover{border-color:var(--heading)}
+
+.task-ico{width:40px;height:40px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex-shrink:0}
+.asof{font-size:.8125rem;color:var(--muted);margin-top:10px}
+
+/* Audience cards */
+.aud{display:flex;flex-direction:column;gap:14px;height:100%}
+.aud h3{font-size:1.25rem}
+.aud ul{list-style:none;border-top:1px solid var(--border)}
+.aud li a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:700;font-size:.9375rem}
+.aud li a:hover{color:var(--link)}
+
+/* News & events */
+.news{display:flex;flex-direction:column;gap:8px;padding:22px;height:100%}
+.news h3{font-size:1.0625rem;line-height:1.35}
+.news h3 a{color:var(--ink);text-decoration:none}
+.news h3 a:hover{text-decoration:underline}
+.news p{color:var(--muted);font-size:.9375rem}
+.meta{display:flex;gap:10px;align-items:center;font-size:.8125rem;color:var(--muted);flex-wrap:wrap}
+.ev{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--border)}
+.ev:last-child{border-bottom:none}
+.date{border:1px solid var(--border);border-radius:10px;text-align:center;padding:6px 0;background:var(--card)}
+.date b{display:block;font-size:1.375rem;color:var(--ink);line-height:1.1}
+.date span{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.ev h3{font-size:1rem}
+.ev p{font-size:.875rem;color:var(--muted)}
+
+/* About split */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.facts{list-style:none}
+.facts li{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
+.facts li:first-child{border-top:1px solid var(--border)}
+.facts b{font-size:1.25rem;color:var(--heading)}
+.facts span{color:var(--muted);font-size:.9375rem}
+
+/* Forms */
+.form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+label,.label{font-weight:700;color:var(--ink);font-size:.9375rem}
+.hint{font-size:.875rem;color:var(--muted);margin-top:-2px}
+.input,select.input,textarea.input{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--field);border-radius:var(--r-input);background:var(--card);font-size:1rem}
+textarea.input{min-height:140px;resize:vertical}
+.input:focus{border-color:var(--brand);outline:3px solid var(--focus);outline-offset:1px}
+.input[aria-invalid="true"]{border-color:var(--err);border-width:2px}
+.err-msg{color:var(--err);font-weight:700;font-size:.875rem;display:flex;gap:6px;align-items:center}
+.err-msg:empty{display:none}
+.choice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--field);border-radius:10px;cursor:pointer;background:var(--card);font-weight:400}
+.choice:hover{border-color:var(--ink)}
+.choice input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex-shrink:0}
+.choice:has(input:checked){border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.choice b{display:block;color:var(--ink)}
+.choice span{font-size:.875rem;color:var(--muted)}
+.choices{display:grid;gap:10px}
+fieldset{border:none}
+legend{font-weight:700;color:var(--ink);margin-bottom:10px;font-size:1rem}
+.err-sum{border:2px solid var(--err);background:var(--err-bg);border-radius:10px;padding:16px 18px;margin-bottom:24px}
+.err-sum h2{font-size:1rem;color:var(--err);margin-bottom:6px}
+.err-sum ul{padding-left:18px}
+.err-sum a{color:var(--err);font-weight:700}
+.callout{border-left:4px solid var(--brand);background:var(--info-bg);padding:16px 18px;border-radius:0 10px 10px 0;font-size:.9375rem}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.callout h3{font-size:1rem;margin-bottom:4px}
+
+/* Stepper */
+.steps{list-style:none;display:flex;gap:6px;margin-bottom:28px;counter-reset:s}
+.steps li{flex:1;counter-increment:s;font-size:.8125rem;font-weight:700;color:var(--muted);padding-top:10px;border-top:4px solid var(--border)}
+.steps li::before{content:"Step " counter(s);display:block;font-size:.75rem;font-weight:400}
+.steps li[aria-current="step"]{color:var(--ink);border-top-color:var(--brand)}
+.steps li.done{color:var(--ok);border-top-color:var(--ok)}
+.wiz-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--border);flex-wrap:wrap}
+.layout-side{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
+.sticky{position:sticky;top:140px}
+.review dl{display:grid;grid-template-columns:180px 1fr;border-top:1px solid var(--border)}
+.review dt,.review dd{padding:12px 0;border-bottom:1px solid var(--border)}
+.review dt{font-weight:700;color:var(--ink)}
+
+/* Directory / lists */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+.toolbar .form-row{margin:0;flex:1;min-width:180px}
+.results-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 12px;font-size:.9375rem;color:var(--muted);flex-wrap:wrap}
+.table-wrap{border:1px solid var(--border);border-radius:var(--r-card);overflow:auto;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.9375rem}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--surface);font-weight:700;white-space:nowrap}
+th button{background:none;border:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;display:inline-flex;gap:4px;align-items:center;min-height:32px}
+tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.doc{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--border)}
+.doc:last-child{border-bottom:none}
+.doc-ico{width:44px;height:44px;border-radius:10px;background:var(--surface);display:grid;place-items:center;color:var(--ink);border:1px solid var(--border)}
+.doc h3{font-size:1rem}
+.doc h3 a{color:var(--ink);text-decoration:none}
+.doc h3 a:hover{text-decoration:underline}
+.doc-actions{display:flex;gap:6px;align-items:center}
+.star[aria-pressed="true"]{color:#b45309}
+.star[aria-pressed="true"] .ico{fill:#f59e0b;stroke:#b45309}
+
+/* Rules */
+.rule{padding:24px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.rule h3{font-size:1.125rem;margin:6px 0}
+.rule p{color:var(--muted);font-size:.9375rem}
+.countdown{text-align:center;border:1px solid var(--border);border-radius:12px;padding:12px 18px;min-width:120px}
+.countdown b{display:block;font-size:1.75rem;color:var(--ink);line-height:1.1}
+.countdown span{font-size:.8125rem;color:var(--muted)}
+.meter{height:6px;border-radius:3px;background:var(--border);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:var(--brand)}
+
+/* Status tracker */
+.track{list-style:none;position:relative;margin-top:20px}
+.track li{position:relative;padding:0 0 24px 40px}
+.track li::before{content:"";position:absolute;left:11px;top:26px;bottom:0;width:2px;background:var(--border)}
+.track li:last-child::before{display:none}
+.track .dot{position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;border:2px solid var(--border-strong);background:var(--card);display:grid;place-items:center}
+.track li.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.track li.now .dot{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.track li.now .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.track b{color:var(--ink)}
+.track span{display:block;font-size:.875rem;color:var(--muted)}
+
+/* FAQ & Accessible Accordions */
+.faq details,.acc-item{border-bottom:1px solid var(--border)}
+.faq summary,.acc-btn{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 16px;font-weight:700;color:var(--ink);font-size:1.0625rem;width:100%;background:var(--surface);border:none;text-align:left;border-radius:8px;margin-bottom:6px;transition:background .15s}
+.faq details{border-bottom:none}
+.faq summary:hover,.acc-btn:hover{background:var(--brand-soft)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ico,.acc-btn .ico{transition:transform .2s;color:var(--heading)}
+.faq details[open] summary .ico,.acc-btn[aria-expanded="true"] .ico{transform:rotate(45deg)}
+.faq .ans,.acc-panel{padding:6px 16px 20px;color:var(--text);max-width:76ch}
+.acc-panel[hidden]{display:none}
+
+/* Consumer Complaint Overview & Authority Notice */
+.comp-overview{display:grid;gap:36px;max-width:960px}
+.comp-help-card{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:28px;align-items:center}
+.comp-phases{padding-left:22px;margin-top:12px;display:grid;gap:10px;color:var(--text)}
+.comp-phases li{padding-left:4px}
+.comp-illus{width:148px;height:124px;border-radius:16px;background:var(--brand-soft);border:1px solid var(--border);display:grid;place-items:center;color:var(--brand);margin:0 auto}
+.reg-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin-top:16px}
+.reg-list li a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--link);font-weight:700;text-decoration:none;transition:border-color .15s,background .15s}
+.reg-list li a:hover{border-color:var(--brand);background:var(--brand-soft);text-decoration:underline}
+.action-tile-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.action-tile{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  width:min(320px,100%);min-height:188px;padding:28px 24px;
+  background:var(--navy2);color:#fff;border-radius:14px;border:2px solid transparent;
+  text-decoration:none;font-weight:700;font-size:1.25rem;text-align:center;
+  box-shadow:var(--shadow);transition:background .18s,transform .18s;
+}
+.action-tile:hover{background:var(--navy3);transform:translateY(-2px);text-decoration:none}
+.action-tile:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.action-tile .tile-ico{width:56px;height:56px;stroke:currentColor;fill:none;stroke-width:1.6}
+.action-tile .tile-lbl{display:inline-flex;align-items:center;gap:6px}
+:root[data-contrast="high"] .action-tile{background:#00205b;color:#fff;border-color:#000}
+
+.prep-box{background:var(--surface);border:1px solid var(--border-strong);border-left:5px solid var(--brand);border-radius:12px;padding:24px 26px;margin-bottom:28px}
+.prep-box h2{font-size:1.375rem;margin-bottom:10px}
+.prep-box ul{padding-left:20px;margin:14px 0;display:grid;gap:8px;color:var(--text);font-size:.95rem}
+.prep-note{font-size:.875rem;color:var(--muted);padding-top:12px;border-top:1px solid var(--border)}
+
+.authority-box{background:var(--info-bg);border:1px solid var(--border-strong);border-left:5px solid var(--navy);border-radius:12px;padding:24px 28px;margin-top:36px}
+:root[data-contrast="high"] .authority-box{background:#fff;border:2px solid #000}
+.authority-box h2{font-size:1.125rem;color:var(--heading);margin-bottom:10px}
+.authority-box p{font-size:.9375rem;line-height:1.65;color:var(--text);max-width:92ch}
+
+/* Commission Meetings Hub & Archive Tables */
+.meet-filters{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:28px}
+.meet-filters h2{font-size:1rem;margin-bottom:12px;color:var(--ink)}
+.meet-filter-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.meet-filter-row .form-row{margin:0;min-width:150px;flex:1}
+.meet-sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid var(--brand);margin:32px 0 18px}
+.meet-sec-h:first-of-type{margin-top:0}
+.meet-sec-h h2{font-size:1.375rem}
+.meet-month-group{margin-bottom:24px}
+.meet-month-h{font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:10px}
+.meet-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.meet-tbl col.c-title{width:38%}
+.meet-tbl col.c-time{width:23%}
+.meet-tbl col.c-doc{width:13%}
+.meet-tbl th{background:var(--navy2);color:#fff;font-size:.75rem;padding:11px 12px}
+:root[data-contrast="high"] .meet-tbl th{background:#00205b;color:#fff}
+.meet-tbl th.doc-col,.meet-tbl td.doc-col{text-align:center}
+.meet-tbl td{padding:14px 12px;vertical-align:middle}
+.meet-title{font-weight:700;color:var(--heading);font-size:1rem;display:block;margin-bottom:3px}
+.meet-sub{font-size:.8125rem;color:var(--muted);display:block}
+.meet-doc-link{display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:.8125rem;color:var(--link);padding:6px 8px;border-radius:8px;min-width:68px}
+.meet-doc-link:hover{background:var(--brand-soft);text-decoration:underline}
+.meet-doc-ico{width:32px;height:32px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.meet-doc-link.yt .meet-doc-ico{background:#fef2f2;color:#b91c1c}
+:root[data-theme="dark"] .meet-doc-link.yt .meet-doc-ico{background:#3a1414;color:#fca5a5}
+.meet-na{font-size:.75rem;color:var(--faint);display:inline-block;padding:6px 4px}
+.arch-nav{list-style:none;display:grid;gap:6px;margin-top:10px}
+.arch-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--link);font-weight:700;font-size:.9375rem;cursor:pointer;text-align:left}
+.arch-btn:hover,.arch-btn[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--heading)}
+@media (max-width:760px){
+  .comp-help-card,.reg-list{grid-template-columns:1fr}
+  .comp-illus{display:none}
+  .meet-tbl{table-layout:auto}
+  .meet-tbl thead{display:none}
+  .meet-tbl tr{display:block;padding:14px 16px;border-bottom:1px solid var(--border)}
+  .meet-tbl td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border:none;text-align:left!important}
+  .meet-tbl td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:.8125rem}
+  .meet-tbl td:first-child{display:block;padding-bottom:8px}
+  .meet-tbl td:first-child::before{content:none}
+  .meet-doc-link{flex-direction:row;min-width:0;padding:4px 8px}
+}
+
+/* CTA band */
+.cta-band{background:var(--navy3);border-bottom:4px solid var(--tx-red);color:#fff;border-radius:16px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-band h2{color:#fff;font-size:1.625rem;margin-bottom:6px}
+.cta-band p{color:rgba(255,255,255,.85)}
+.cta-band .btn{background:#fff;color:var(--navy)}
+:root[data-theme="dark"] .cta-band{background:var(--navy3)}
+:root[data-theme="dark"] .cta-band .btn{color:#0c2764}
+
+/* Feedback */
+.helpful{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 0;border-top:1px solid var(--border);margin-top:48px;font-weight:700;color:var(--ink)}
+
+/* Footer */
+footer{background:var(--navy3);border-top:3px solid var(--tx-red);color:#c9d3e6;margin-top:0}
+footer a{color:#fff}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding:56px 0 40px}
+footer h2{font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:#9fb0cf;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.9375rem}
+footer ul a{text-decoration:none}
+footer ul a:hover{text-decoration:underline}
+.f-brand p{font-size:.9375rem;margin:12px 0 16px;max-width:38ch}
+.f-contact{font-size:.9375rem;line-height:1.8;font-style:normal}
+.f-sub{display:flex;gap:8px;margin-top:16px}
+.f-sub input{flex:1;min-height:44px;border-radius:8px;border:1px solid #33446a;background:#0f1f40;color:#fff;padding:0 12px}
+.f-sub input::placeholder{color:#9fb0cf}
+.f-sub .btn{background:#fff;color:var(--navy)}
+.f-bot{border-top:1px solid #22314f;padding:18px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8125rem}
+.f-bot ul{display:flex;gap:16px;flex-wrap:wrap;font-size:.8125rem}
+
+/* Dialogs / drawers */
+dialog{margin:auto;border:none;border-radius:16px;padding:0;background:var(--card);color:var(--text);box-shadow:0 25px 50px -12px rgba(0,0,0,.35);max-width:min(640px,calc(100vw - 32px));width:100%}
+dialog::backdrop{background:rgba(11,18,32,.55)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--border)}
+.dlg-head h2{font-size:1.125rem}
+.dlg-body{padding:20px}
+.dlg-foot{padding:16px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:0;max-width:min(440px,100vw)}
+dialog.search-dlg{margin-top:10vh;max-width:min(680px,calc(100vw - 32px))}
+.s-input{display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--border)}
+.s-input input{flex:1;border:none;background:none;min-height:60px;font-size:1.125rem;outline:none}
+.s-results{max-height:min(60vh,460px);overflow:auto;padding:8px}
+.s-group{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:12px 12px 6px;font-weight:700}
+.s-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);cursor:pointer}
+.s-item[aria-selected="true"],.s-item:hover{background:var(--brand-soft)}
+.s-item small{display:block;color:var(--muted);font-size:.8125rem}
+.s-foot{padding:10px 18px;border-top:1px solid var(--border);font-size:.8125rem;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
+.opt:last-child{border-bottom:none}
+.opt b{display:block;color:var(--ink)}
+.opt span{font-size:.875rem;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;padding:3px;gap:2px;flex-shrink:0}
+.seg button{border:none;background:none;min-height:36px;min-width:44px;padding:0 12px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--text);font-size:.875rem}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0b1220}
+.switch{position:relative;width:52px;height:30px;flex-shrink:0;border-radius:999px;border:none;background:var(--field);cursor:pointer}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch[aria-checked="true"]{background:var(--brand)}
+.switch[aria-checked="true"]::after{transform:translateX(22px)}
+
+/* Toast */
+.toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:2000;display:flex;flex-direction:column;gap:8px;width:min(480px,calc(100vw - 32px))}
+.toast{background:#0f172b;color:#fff;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;font-size:.9375rem;animation:tin .22s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Mobile menu */
+.mnav{display:none;border-top:1px solid var(--border);padding:8px 0 16px}
+.mnav.open{display:block}
+.mnav a{display:flex;align-items:center;min-height:48px;padding:0 20px;color:var(--ink);font-weight:700;text-decoration:none}
+.mnav a[aria-current="page"]{color:var(--brand);box-shadow:inset 4px 0 0 var(--brand);background:var(--brand-soft)}
+
+@media (max-width:1024px){
+  .hero{
+    background-image:
+      linear-gradient(180deg,rgba(0,24,72,.95) 0%,rgba(0,37,107,.84) 55%,rgba(0,24,72,.52) 100%),
+      url('assets/texas-bluebonnets.jpg');
+  }
+  .hero-grid,.about,.layout-side,.split2{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .f-top{grid-template-columns:1fr 1fr}
+  .sticky{position:static}
+  .search-btn{min-width:0}
+  .search-btn .lbl,.search-btn .kbd{display:none}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .menu-btn{display:grid}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .band{padding:44px 0}
+  .hero{padding:36px 0 44px}
+  .hsearch{flex-direction:column}
+  .brand-sub{display:none}
+  .brand-name{font-size:.9375rem}
+  .hdr-row{gap:8px;min-height:64px}
+  .search-btn{width:44px;padding:0;justify-content:center}
+  .gov-panel{grid-template-columns:1fr}
+  .gov .wrap{padding-top:4px;padding-bottom:4px}
+  .ev{grid-template-columns:56px 1fr}
+  .ev .btn{grid-column:2;justify-self:start}
+  .rule{grid-template-columns:1fr}
+  .countdown{display:flex;gap:10px;align-items:baseline;text-align:left;min-width:0}
+  .doc{grid-template-columns:44px 1fr}
+  .doc-actions{grid-column:1/-1;justify-content:flex-start}
+  .review dl{grid-template-columns:1fr}
+  .review dt{border-bottom:none;padding-bottom:0}
+  .f-top{grid-template-columns:1fr}
+  .cta-band{padding:28px}
+  .steps li{font-size:0}
+  .steps li::before{font-size:.75rem}
+  .facts li{grid-template-columns:70px 1fr}
+  .wrap{padding:0 16px}
+  .table-cards thead{display:none}
+  .table-cards tr{display:block;padding:12px 16px;border-bottom:1px solid var(--border)}
+  .table-cards td{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border:none}
+  .table-cards td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:.8125rem}
+  .table-cards td:first-child{display:block}
+  .table-cards td:first-child::before{content:none}
+}
+</style>
+</head>
+<body>
+<div class="customer-preview-bar" role="note" style="padding:10px 16px;background:#fff2cc;color:#17243b;border-bottom:2px solid #876600;font:700 14px/1.5 system-ui;text-align:center">Customer progress preview. Sample data only. <a style="color:#003b7a;text-decoration:underline" href="CUD_Admin_Portal.html">Open admin portal demo</a><span style="display:block;font-weight:400">Demonstration forms only. Please do not enter personal information.</span></div>
+<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5v.7M12 17v.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5 9 21M12 14.5l3 6.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-track" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 20H7"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 8h8M8 11.5h5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<!-- Official site banner -->
+<div class="gov" role="region" aria-label="Official website of the State of Texas">
+  <div class="wrap">
+    <details class="gov-d">
+      <summary><span class="gov-l" style="display:inline-flex"><span class="flag" aria-hidden="true"><i style="width:7px;background:#002868"></i><span style="display:flex;flex-direction:column;flex:1"><i style="flex:1;background:#fff"></i><i style="flex:1;background:#bf0a30"></i></span></span><span data-i18n="gov">An official website of the State of Texas.</span> <span data-i18n="govHow" style="color:var(--link);text-decoration:underline">Here is how you know</span></span></summary>
+      <div class="gov-panel">
+        <p><b data-i18n="govA">Official websites use texas.gov.</b> <span data-i18n="govAt">A .texas.gov address belongs to an official government organization in Texas.</span></p>
+        <p><b data-i18n="govB">Secure sites use HTTPS.</b> <span data-i18n="govBt">A lock or https:// means you are safely connected. Share sensitive information only on official, secure websites.</span></p>
+      </div>
+    </details>
+    <div class="gov-tools">
+      <button class="util" id="langBtn" type="button" data-open="langDlg" aria-haspopup="dialog"><svg class="ico ico-sm"><use href="#i-globe"/></svg><span id="langLbl" class="notranslate">English</span><span class="sr-only">: Language. Idioma.</span></button>
+      <button class="util" type="button" data-open="a11yDlg"><svg class="ico ico-sm"><use href="#i-access"/></svg><span data-i18n="a11y">Accessibility</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="mt-bar" id="mtBar" role="region" aria-label="Translation notice" hidden>
+  <div class="wrap"><svg class="ico ico-sm" style="color:var(--warn)"><use href="#i-globe"/></svg><p style="flex:1;min-width:220px">This page was machine translated into <b id="mtName" class="notranslate" style="margin:0 .3em"></b> by Google Translate. It may not be exact. The English version is the official version.</p><button class="btn btn-ghost btn-sm notranslate" type="button" id="mtOff">Show original (English)</button></div>
+</div>
+<div id="google_translate_element" aria-hidden="true"></div>
+
+<header class="hdr">
+  <div class="wrap hdr-row">
+    <a class="brand" href="#/" aria-label="Credit Union Department, home">
+      <img class="seal" src="assets/texas-seal.png" alt="" width="52" height="52">
+      <span><span class="brand-name">Credit Union Department</span><span class="brand-sub" style="display:block" data-i18n="brandSub">Safeguarding Texas credit union members since 1969</span></span>
+    </a>
+    <button class="search-btn" type="button" data-open="searchDlg" aria-label="Search the site" aria-keyshortcuts="Control+K /"><svg class="ico"><use href="#i-search"/></svg><span class="lbl" data-i18n="searchSite">Search the site</span><span class="kbd" aria-hidden="true">/</span></button>
+    <button class="icon-btn saved-btn" type="button" data-open="savedDlg" aria-label="Saved items, 0 saved" id="savedBtn"><svg class="ico"><use href="#i-star"/></svg><span class="count" id="savedCount" hidden aria-hidden="true">0</span></button>
+    <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap"><ul id="navList"></ul></div>
+  </nav>
+  <nav class="mnav" id="mnav" aria-label="Main mobile"></nav>
+</header>
+
+<div class="notice" id="notice" role="region" aria-label="Site notice">
+  <div class="wrap">
+    <svg class="ico" style="color:var(--brand)"><use href="#i-bell"/></svg>
+    <p><strong data-i18n="noticeT">Comment period open:</strong> <span data-i18n="noticeB">Proposed amendments to 7 TAC §91.701 accept public comment through November 16, 2026.</span> <a href="#/rules" data-i18n="noticeL">Read and comment</a></p>
+    <button class="icon-btn x" type="button" id="noticeX" aria-label="Dismiss notice" style="width:36px;height:36px;border:none;background:none"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<section class="route" data-route="/" data-title="Home" aria-labelledby="h-home">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="heroEye">State regulator for Texas-chartered credit unions</p>
+        <h1 id="h-home" tabindex="-1" data-i18n="heroH">How can we help you today?</h1>
+        <p class="lede" data-i18n="heroP">Check whether your credit union is state chartered, explore resources for consumers and credit unions, or find the forms, rules and Commission meeting records you need.</p>
+        <form class="hsearch" role="search" id="heroSearch">
+          <div class="field">
+            <label for="heroQ" class="sr-only" data-i18n="searchSite">Search the site</label>
+            <svg class="ico"><use href="#i-search"/></svg>
+            <input id="heroQ" type="search" autocomplete="off" placeholder="Try &quot;charter&quot;, &quot;merger form&quot;, &quot;complaint&quot; or a credit union name" data-i18n-ph="heroPh">
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="search">Search</button>
+        </form>
+        <div class="popular"><span data-i18n="popular">Popular:</span>
+          <a class="chip" href="#/lookup" data-i18n="chipFind">Find a credit union</a>
+          <a class="chip" href="#/forms" data-i18n="chipBylaw">Bylaw amendment</a>
+          <a class="chip" href="#/meetings" data-i18n="chipMeet">Commission meetings</a>
+          <a class="chip" href="#/status" data-i18n="chipStatus">Check complaint status</a>
+        </div>
+      </div>
+      <aside class="glance-card" aria-labelledby="h-glance-eye h-glance">
+        <p class="eyebrow" id="h-glance-eye" data-i18n="glanceE">Texas Credit Unions at a Glance</p>
+        <h2 id="h-glance" data-i18n="glanceH">Credit unions</h2>
+        <dl class="ledger" id="ledger">
+          <div><dt data-i18n="s1">State-chartered credit unions</dt><dd>171</dd></div>
+          <div><dt data-i18n="s2">Members served</dt><dd>5.1M</dd></div>
+          <div><dt data-i18n="s3">Total assets supervised</dt><dd>$53.2B</dd></div>
+          <div><dt data-i18n="s4">NASCUS accredited since</dt><dd>1996</dd></div>
+        </dl>
+        <div class="glance-foot">
+          <p class="asof" data-i18n="asof">Figures as of Q3 2026 call report data.</p>
+          <a href="#/forms?c=Reports" class="btn btn-ghost btn-sm"><svg class="ico ico-sm"><use href="#i-chart"/></svg><span data-i18n="statsL">Statistics and reports</span></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow" data-i18n="audE">Find what applies to you</p><h2 class="h-sec" data-i18n="audH">Resources by audience</h2></div></div>
+      <div class="grid g3">
+        <div class="card pad aud">
+          <span class="task-ico"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <h3 data-i18n="a1">Consumers and members</h3>
+          <p class="lede" style="font-size:.9375rem" data-i18n="a1d">Know your rights and get help when you cannot resolve an issue with your credit union.</p>
+          <ul>
+            <li><a href="#/complaint"><span data-i18n="t1">Consumer complaints</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+            <li><a href="#/status"><span data-i18n="chipStatus">Check complaint status</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+            <li><a href="#/lookup"><span>Is my credit union state chartered?</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+            <li><a href="#/faq"><span>Frequently asked questions</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="card pad aud">
+          <span class="task-ico"><svg class="ico"><use href="#i-building"/></svg></span>
+          <h3 data-i18n="a2">Credit unions</h3>
+          <p class="lede" style="font-size:.9375rem" data-i18n="a2d">Applications, regulatory bulletins, rules and fee schedules for Texas-chartered institutions.</p>
+          <ul>
+            <li><a href="#/forms?c=Charter%20%26%20bylaws"><span>Bylaw and charter applications</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+            <li><a href="#/rules"><span>Proposed and adopted rules</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+            <li><a href="#/forms?c=Bulletins"><span>Regulatory bulletins</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="card pad aud">
+          <span class="task-ico"><svg class="ico"><use href="#i-gavel"/></svg></span>
+          <h3 data-i18n="a3">Public and press</h3>
+          <p class="lede" style="font-size:.9375rem" data-i18n="a3d">Commission meetings, press releases, public information and agency performance reports.</p>
+          <ul>
+            <li><a href="#/meetings"><span>Commission meetings and archives</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+            <li><a href="#/forms?c=Press"><span>Press releases</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+            <li><a href="#/forms?c=Reports"><span>Financial and statistical reports</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+            <li><a href="#/public-information"><span>Public information requests</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap grid split2" id="newsEvents">
+      <div>
+        <div class="sec-head"><div><p class="eyebrow" data-i18n="newsE">Latest</p><h2 class="h-sec" data-i18n="newsH">News and announcements</h2></div><a href="#/forms?c=Press" data-i18n="allNews">All news</a></div>
+        <div class="grid g2" id="newsGrid"></div>
+      </div>
+      <div>
+        <div class="sec-head"><div><p class="eyebrow" data-i18n="evE">Calendar</p><h2 class="h-sec" data-i18n="evH">Upcoming</h2></div><a href="#/meetings" data-i18n="allEv">Full calendar</a></div>
+        <div class="card" style="padding:4px 20px" id="homeEvents"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow" data-i18n="aboutE">About the Department</p>
+        <h2 class="h-sec" data-i18n="aboutH">Firm, fair and consistent regulation</h2>
+        <p class="lede" style="margin-bottom:16px" data-i18n="aboutP">The Credit Union Department supervises, regulates and examines Texas state-chartered credit unions to safeguard the public interest, protect the financial interests of members and promote public confidence in credit unions.</p>
+        <p style="color:var(--muted)" data-i18n="aboutP2">The Department is governed by the nine-member Credit Union Commission: four members from the credit union industry and five members of the public.</p>
+      </div>
+      <ul class="facts" id="facts">
+        <li><b>1913</b><span data-i18n="f1">Texas credit union charter created by the Legislature.</span></li>
+        <li><b>1969</b><span data-i18n="f2">Department established as an independent state agency.</span></li>
+        <li><b>1996</b><span data-i18n="f3">Continuously accredited by NASCUS, most recently reaccredited in November 2021.</span></li>
+        <li><b>2033</b><span data-i18n="f4">Continued through at least 2033 after the 2021 Sunset review.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="cta-band">
+        <div><h2 data-i18n="ctaH">Get updates when rules, bulletins or meetings are posted</h2><p data-i18n="ctaP">Choose your topics. Unsubscribe any time.</p></div>
+        <button class="btn" type="button" data-open="alertsDlg"><svg class="ico"><use href="#i-mail"/></svg><span data-i18n="ctaB">Sign up for email alerts</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKUP -->
+<section class="route" data-route="/lookup" data-title="Find a credit union" aria-labelledby="h-lookup">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li aria-current="page">Find a credit union</li></ol></nav>
+    <h1 id="h-lookup" tabindex="-1">Find a credit union</h1>
+    <p class="lede">Search Texas credit unions and see who regulates each one. CUD supervises state-chartered credit unions. Federal credit unions are supervised by the NCUA.</p>
+  </div></div>
+  <div class="band" style="padding-top:32px">
+    <div class="wrap">
+      <form class="toolbar" id="cuForm" role="search" aria-label="Filter credit unions" onsubmit="return false">
+        <div class="form-row"><label for="cuQ">Name or city</label><input class="input" id="cuQ" type="search" placeholder="For example, Austin"></div>
+        <div class="form-row" style="max-width:220px"><label for="cuType">Charter type</label><select class="input" id="cuType"><option value="">All charters</option><option value="State">State chartered (CUD)</option><option value="Federal">Federal (NCUA)</option></select></div>
+        <div class="form-row" style="max-width:220px"><label for="cuSize">Total assets</label><select class="input" id="cuSize"><option value="">Any size</option><option value="s">Under $100M</option><option value="m">$100M to $1B</option><option value="l">Over $1B</option></select></div>
+        <button class="btn btn-ghost" type="button" id="cuReset">Clear filters</button>
+      </form>
+      <div class="results-meta"><p id="cuCount" role="status" aria-live="polite"></p><a href="#" id="cuCsv"><svg class="ico ico-sm" style="display:inline;vertical-align:-3px"><use href="#i-dl"/></svg> Download results (CSV)</a></div>
+      <div class="table-wrap">
+        <table class="table-cards" aria-describedby="cuCount">
+          <caption class="sr-only">Texas credit unions. Column headers with buttons can be sorted.</caption>
+          <thead><tr>
+            <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">Credit union <span aria-hidden="true">↑</span></button></th>
+            <th scope="col"><button type="button" data-sort="city">City</button></th>
+            <th scope="col">Regulator</th>
+            <th scope="col"><button type="button" data-sort="assets">Assets</button></th>
+            <th scope="col"><button type="button" data-sort="members">Members</button></th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr></thead>
+          <tbody id="cuBody"></tbody>
+        </table>
+      </div>
+      <p class="asof">Prototype sample data. The live app will read from the Department's charter database.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLAINT OVERVIEW (2.1, 2.2, 2.4) -->
+<section class="route" data-route="/complaint" data-title="Consumer Complaints" aria-labelledby="h-comp-ov">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li aria-current="page" data-i18n="compOvCrumb">Consumer Complaints</li></ol></nav>
+    <h1 id="h-comp-ov" tabindex="-1" data-i18n="compOvTitle">Consumer Complaints</h1>
+    <p class="lede" data-i18n="compOvIntro">Learn how the Credit Union Department reviews complaints involving Texas state-chartered credit unions, explore other regulators when an issue falls outside CUD's scope, and start a complaint online.</p>
+  </div></div>
+  <div class="band" style="padding-top:36px">
+    <div class="wrap comp-overview">
+      <!-- 1. How Can the CUD Help? -->
+      <section class="card pad comp-help-card" aria-labelledby="h-cud-help">
+        <div>
+          <h2 id="h-cud-help" class="h-sec" style="font-size:1.5rem;margin-bottom:10px" data-i18n="compHelpH">How Can the CUD Help?</h2>
+          <p data-i18n="compHelpP">The process begins when you submit a complaint online. CUD's complaint handling process may involve two phases:</p>
+          <ol class="comp-phases" id="compHelpPhases">
+            <li>attempted resolution with the credit union, as appropriate, and investigation by the Credit Union Department, when necessary.</li>
+            <li>CUD has 50 calendar days to investigate submitted complaints.</li>
+          </ol>
+        </div>
+        <div class="comp-illus" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10M12 17v4M7.5 8h9M7.5 11h9M7.5 14h5"/></svg>
+        </div>
+      </section>
+
+      <!-- 2. Other Regulators and Agencies -->
+      <section class="card pad" aria-labelledby="h-other-regs">
+        <h2 id="h-other-regs" class="h-sec" style="font-size:1.375rem;margin-bottom:8px" data-i18n="compRegH">Other Regulators and Agencies</h2>
+        <p style="color:var(--muted);max-width:74ch" data-i18n="compRegP">Other regulators or agencies may be able to answer questions or resolve matters more quickly. Some issues are outside CUD's scope, so connecting a visitor with the appropriate agency can be the right next step.</p>
+        <ul class="reg-list" id="compRegList"></ul>
+      </section>
+
+      <!-- 3. Submit a Complaint (Single prominent action, NOT paired with Locate a Credit Union) -->
+      <section aria-labelledby="h-take-action">
+        <h2 id="h-take-action" class="h-sec" style="font-size:1.5rem;margin-bottom:16px" data-i18n="compActH">Take Action</h2>
+        <div class="action-tile-wrap">
+          <a class="action-tile" href="#/complaint-form" id="startCompBtn">
+            <svg class="tile-ico" aria-hidden="true"><use href="#i-monitor"/></svg>
+            <span class="tile-lbl"><span data-i18n="compSubmitLbl">Submit a Complaint</span> <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></span>
+          </a>
+          <p style="font-size:.9375rem;color:var(--muted)">Already submitted a complaint? <a href="#/status">Check complaint status</a> with your tracking number.</p>
+        </div>
+      </section>
+
+      <!-- 4. Complaint Process FAQs (Accessible keyboard + screen-reader accordion) -->
+      <section aria-labelledby="h-comp-faqs">
+        <h2 id="h-comp-faqs" class="h-sec" style="font-size:1.5rem;margin-bottom:14px" data-i18n="compFaqH">Complaint Process FAQs</h2>
+        <div id="compFaqList" role="region" aria-labelledby="h-comp-faqs"></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLAINT FORM EXPERIENCE (2.3, 2.5) -->
+<section class="route" data-route="/complaint-form" data-title="Submit a Complaint" aria-labelledby="h-comp">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li><a href="#/complaint">Consumer Complaints</a></li><li aria-current="page">Submit a Complaint</li></ol></nav>
+    <h1 id="h-comp" tabindex="-1">Submit a Complaint</h1>
+    <p class="lede">We review complaints about Texas state-chartered credit unions. Your answers save in this browser as you go, so you can come back later.</p>
+  </div></div>
+  <div class="band" style="padding-top:36px">
+    <div class="wrap">
+      <div class="layout-side">
+        <div>
+          <!-- 2.3 First section of complaint form: Preparation content before the first form question -->
+          <section class="prep-box" id="compPrepBox" aria-labelledby="h-comp-prep">
+            <p class="eyebrow" style="margin-bottom:6px" data-i18n="compPrepEye">What You Need Before You Begin</p>
+            <h2 id="h-comp-prep" data-i18n="compPrepH">Before You Submit a Complaint, Here Is What You Will Need</h2>
+            <p data-i18n="compPrepP">Before you go through the complaint process, we recommend trying to resolve the dispute directly with your credit union. If you are unsuccessful, please gather the following information before beginning the formal complaint form with CUD:</p>
+            <ul id="compPrepList"></ul>
+            <p class="prep-note" id="compPrepNote" data-i18n="compPrepNote">Note: Do not include sensitive personal or confidential numbers—such as your Social Security number, credit card number, or full account number—in the information you share online. Please delete or redact personal confidential account numbers from supporting documents before uploading.</p>
+          </section>
+
+          <ol class="steps" id="steps" aria-label="Progress">
+            <li>Eligibility</li><li>Topic</li><li>Details</li><li>Contact</li><li>Review</li>
+          </ol>
+          <form id="wiz" novalidate>
+            <div id="errSum" class="err-sum" tabindex="-1" hidden><h2>There is a problem</h2><ul id="errList"></ul></div>
+
+            <fieldset data-step="0">
+              <legend><h2 style="font-size:1.375rem" class="step-h" tabindex="-1">First, let's make sure CUD can help</h2></legend>
+              <div class="form-row" style="margin-top:12px">
+                <label for="wCu">Which credit union is this about?</label>
+                <p class="hint" id="wCuHint">Start typing and pick from the list. This tells us whether CUD or another regulator handles it.</p>
+                <input class="input" id="wCu" name="cu" list="cuList" autocomplete="off" aria-describedby="wCuHint wCuErr" required>
+                <datalist id="cuList"></datalist>
+                <p class="err-msg" id="wCuErr"></p>
+              </div>
+              <div id="wCuCheck" aria-live="polite"></div>
+              <fieldset class="form-row" style="margin-top:16px" aria-describedby="wContErr">
+                <legend>Have you already tried to resolve this with the credit union?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="contacted" value="Yes"><span><b>Yes</b><span>I contacted them and the issue is not resolved.</span></span></label>
+                  <label class="choice"><input type="radio" name="contacted" value="No"><span><b>Not yet</b><span>We will show you how to contact them first. You can still continue.</span></span></label>
+                </div>
+                <p class="err-msg" id="wContErr"></p>
+              </fieldset>
+              <div id="wContTip"></div>
+            </fieldset>
+
+            <fieldset data-step="1" hidden aria-describedby="wTopicErr">
+              <legend><h2 style="font-size:1.375rem" class="step-h" tabindex="-1">What is your complaint about?</h2></legend>
+              <div class="choices" id="topicChoices" style="margin-top:12px"></div>
+              <p class="err-msg" id="wTopicErr" style="margin-top:10px"></p>
+            </fieldset>
+
+            <fieldset data-step="2" hidden>
+              <legend><h2 style="font-size:1.375rem" class="step-h" tabindex="-1">Tell us what happened</h2></legend>
+              <div class="form-row" style="margin-top:12px">
+                <label for="wDesc">Describe the problem</label>
+                <p class="hint" id="wDescHint">Include relevant dates, names of staff you dealt with, prior correspondence details and attempted resolution. Do not include full account, credit card or Social Security numbers.</p>
+                <textarea class="input" id="wDesc" name="desc" maxlength="3000" aria-describedby="wDescHint wDescCount wDescErr" required></textarea>
+                <p class="hint" id="wDescCount" aria-live="polite">0 of 3,000 characters</p>
+                <p class="err-msg" id="wDescErr"></p>
+              </div>
+              <div class="grid g2">
+                <div class="form-row"><label for="wDate">Relevant date <span class="hint">(optional)</span></label><input class="input" type="date" id="wDate" name="date"></div>
+                <div class="form-row"><label for="wAmt">Amount involved <span class="hint">(optional)</span></label><input class="input" id="wAmt" name="amount" inputmode="decimal" placeholder="$0.00"></div>
+              </div>
+              <div class="form-row"><label for="wWant">What action or outcome are you looking for?</label><input class="input" id="wWant" name="want" placeholder="For example, refund of a $35 fee"></div>
+              <div class="form-row"><label for="wFile">Supporting documentation <span class="hint">(optional)</span></label><p class="hint" id="wFileHint">Legible copies in PDF, JPG or PNG, up to 10 MB each. Do not upload unredacted confidential identifiers.</p><input class="input" type="file" id="wFile" multiple accept=".pdf,.jpg,.jpeg,.png" aria-describedby="wFileHint" style="padding-top:11px"></div>
+            </fieldset>
+
+            <fieldset data-step="3" hidden>
+              <legend><h2 style="font-size:1.375rem" class="step-h" tabindex="-1">How can we reach you?</h2></legend>
+              <div class="grid g2" style="margin-top:12px">
+                <div class="form-row"><label for="wName">Full name</label><input class="input" id="wName" name="name" autocomplete="name" aria-describedby="wNameErr" required><p class="err-msg" id="wNameErr"></p></div>
+                <div class="form-row"><label for="wEmail">Email</label><input class="input" id="wEmail" name="email" type="email" autocomplete="email" aria-describedby="wEmailErr" required><p class="err-msg" id="wEmailErr"></p></div>
+                <div class="form-row"><label for="wPhone">Telephone <span class="hint">(optional)</span></label><input class="input" id="wPhone" name="phone" type="tel" autocomplete="tel"></div>
+                <div class="form-row"><label for="wLang">Preferred language</label><select class="input" id="wLang" name="lang"><option>English</option><option>Español</option><option>Other (we will arrange an interpreter)</option></select></div>
+              </div>
+              <div class="form-row"><label for="wAddr">Mailing address <span class="hint">(optional)</span></label><input class="input" id="wAddr" name="address" autocomplete="street-address" placeholder="Street, city, state and ZIP"></div>
+            </fieldset>
+
+            <fieldset data-step="4" hidden>
+              <legend><h2 style="font-size:1.375rem" class="step-h" tabindex="-1">Review and submit</h2></legend>
+              <div class="review" id="reviewBox" style="margin-top:12px"></div>
+              <label class="choice" style="margin-top:20px"><input type="checkbox" id="wCert" aria-describedby="wCertErr"><span><b>I certify this information is true to the best of my knowledge.</b><span>CUD may share your complaint with the credit union to investigate and resolve it.</span></span></label>
+              <p class="err-msg" id="wCertErr" style="margin-top:8px"></p>
+            </fieldset>
+
+            <div class="wiz-actions">
+              <button class="btn btn-ghost" type="button" id="wBack"><svg class="ico ico-sm"><use href="#i-left"/></svg>Back</button>
+              <button class="btn btn-primary" type="submit" id="wNext">Continue<svg class="ico ico-sm"><use href="#i-chev"/></svg></button>
+            </div>
+          </form>
+          <div id="wDone" hidden></div>
+        </div>
+
+        <aside class="sticky" aria-label="Help with your complaint">
+          <div class="card pad">
+            <h2 style="font-size:1.0625rem;margin-bottom:10px" data-i18n="compNextH">What Happens Next</h2>
+            <ul id="compNextList" style="padding-left:18px;color:var(--muted);font-size:.9375rem;display:grid;gap:8px">
+              <li>A CUD analyst will review your complaint within five business days.</li>
+              <li>You will receive an email with a complaint tracking number.</li>
+              <li>CUD aims to resolve your complaint within 50 business days.</li>
+              <li>You will receive a final outcome in writing via email.</li>
+            </ul>
+            <hr style="border:none;border-top:1px solid var(--border);margin:18px 0">
+            <h2 style="font-size:1.0625rem;margin-bottom:6px">Prefer to talk?</h2>
+            <p style="font-size:.9375rem;color:var(--muted)">Call <a href="tel:+15128379236">512-837-9236</a>, Monday to Friday, 8 a.m. to 5 p.m. Central, or review <a href="#/complaint">Complaint Process FAQs</a>.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 2.5 Static CUD Authority Notice below the form -->
+      <aside class="authority-box" aria-labelledby="h-cud-auth">
+        <h2 id="h-cud-auth" data-i18n="compAuthH">CUD Authority</h2>
+        <p id="compAuthText" data-i18n="compAuthP">Please note: Complaints caused by error or misunderstanding are often resolved voluntarily by the credit union. The Credit Union Department (CUD) does not have the authority to resolve every type of problem or issue that may arise. Many complaints stem from factual or contractual disputes between a credit union and a complainant or member. CUD cannot resolve contract disputes or undocumented factual disputes. As a regulator, CUD does not own, operate, or control the credit unions it regulates, and it does not establish their operating policies or procedures. CUD cannot overturn individual lending decisions, dictate the services a credit union offers, or resolve complaints about service or disagreements over policies and procedures that are not addressed by state or federal law, regulation, or rule. If a complaint brings a specific violation to CUD's attention, CUD will take steps to ensure the credit union complies with applicable laws and regulations. CUD cannot investigate matters subject to a pending lawsuit, provide legal assistance, represent a complainant or member in settling claims, or recover damages. If the consumer and credit union cannot reach a mutually agreeable settlement, a court may be the appropriate venue for a legal remedy. CUD recommends consulting an attorney for guidance regarding potential legal remedies.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS -->
+<section class="route" data-route="/status" data-title="Check complaint status" aria-labelledby="h-status">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li aria-current="page">Check complaint status</li></ol></nav>
+    <h1 id="h-status" tabindex="-1">Check complaint status</h1>
+    <p class="lede">Enter the tracking number from your confirmation email. It starts with CUD.</p>
+  </div></div>
+  <div class="band" style="padding-top:36px">
+    <div class="wrap layout-side">
+      <div>
+        <form id="stForm" class="card pad" novalidate>
+          <div class="form-row" style="margin-bottom:12px"><label for="stId">Tracking number</label><p class="hint" id="stHint">Example: CUD-2026-0487</p><input class="input" id="stId" autocomplete="off" aria-describedby="stHint stErr" style="text-transform:uppercase;max-width:360px"><p class="err-msg" id="stErr"></p></div>
+          <button class="btn btn-primary" type="submit">Check status</button>
+        </form>
+        <div id="stOut" aria-live="polite" style="margin-top:24px"></div>
+      </div>
+      <section class="card pad"><h2 style="font-size:1.0625rem;margin-bottom:8px">Lost your number?</h2><p style="color:var(--muted);font-size:.9375rem">Email <a href="mailto:complaints@cud.texas.gov">complaints@cud.texas.gov</a> with your name and the credit union, and we will look it up.</p></section>
+    </div>
+  </div>
+</section>
+
+<!-- FORMS & PUBLICATIONS -->
+<section class="route" data-route="/forms" data-title="Forms and publications" aria-labelledby="h-forms">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li aria-current="page">Forms and publications</li></ol></nav>
+    <h1 id="h-forms" tabindex="-1">Forms and publications</h1>
+    <p class="lede">Applications, notices, bulletins, reports and press releases. Star an item to save it for later.</p>
+  </div></div>
+  <div class="band" style="padding-top:32px">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="form-row"><label for="docQ">Search documents</label><input class="input" id="docQ" type="search" placeholder="Title or keyword"></div>
+        <div class="form-row" style="max-width:220px"><label for="docSort">Sort by</label><select class="input" id="docSort"><option value="new">Newest first</option><option value="az">Title A to Z</option></select></div>
+      </div>
+      <div class="popular" role="group" aria-label="Filter by category" id="docCats" style="margin-bottom:12px"></div>
+      <p class="results-meta" id="docCount" role="status" aria-live="polite"></p>
+      <h2 class="sr-only">Documents</h2>
+      <div class="card" id="docList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="route" data-route="/rules" data-title="Laws and rules" aria-labelledby="h-rules">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li aria-current="page">Laws and rules</li></ol></nav>
+    <h1 id="h-rules" tabindex="-1">Laws and rules</h1>
+    <p class="lede">Read proposed rules and tell the Commission what you think before the comment period closes.</p>
+  </div></div>
+  <div class="band" style="padding-top:36px">
+    <div class="wrap">
+      <h2 class="h-sec" style="font-size:1.375rem;margin-bottom:16px">Open for public comment</h2>
+      <div class="grid" id="ruleList" style="margin-bottom:48px"></div>
+      <div class="grid g2">
+        <div class="card pad aud"><h2 style="font-size:1.25rem">Statutes and rules</h2><ul>
+          <li><a href="https://statutes.capitol.texas.gov/Docs/FI/htm/FI.121.htm" rel="noopener" target="_blank"><span>Texas Finance Code, Title 3, Subtitle D <span class="sr-only">(opens in new tab)</span></span><svg class="ico ico-sm"><use href="#i-ext"/></svg></a></li>
+          <li><a href="https://texreg.sos.state.tx.us/" rel="noopener" target="_blank"><span>Texas Administrative Code, Title 7, Part 6 <span class="sr-only">(opens in new tab)</span></span><svg class="ico ico-sm"><use href="#i-ext"/></svg></a></li>
+          <li><a href="#/forms?c=Laws%20%26%20rules"><span>Regulatory timeframes</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+          <li><a href="#/forms?c=Laws%20%26%20rules"><span>Cybersecurity resources</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+        </ul></div>
+        <div class="card pad aud"><h2 style="font-size:1.25rem">Recently adopted</h2><ul>
+          <li><a href="#/forms"><span>§91.121 Electronic operations, adopted Aug 21, 2026</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+          <li><a href="#/forms"><span>§91.803 Investments, adopted May 15, 2026</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+          <li><a href="#/forms"><span>Periodic review of Chapter 93, completed Feb 2026</span><svg class="ico ico-sm"><use href="#i-chev"/></svg></a></li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMISSION MEETINGS HUB (3 & 3.1) -->
+<section class="route" data-route="/meetings" data-title="Commission Meetings" aria-labelledby="h-meet">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li aria-current="page" data-i18n="meetHubTitle">Commission Meetings</li></ol></nav>
+    <h1 id="h-meet" tabindex="-1" data-i18n="meetHubTitle">Commission Meetings</h1>
+    <p class="lede" data-i18n="meetHubLede">Central public record for Credit Union Commission and committee meetings. Each record groups the meeting date and time, meeting packet, approved minutes, and YouTube recording in one place. Notices post at least 72 hours ahead under the Texas Open Meetings Act.</p>
+  </div></div>
+  <div class="band" style="padding-top:36px">
+    <div class="wrap layout-side">
+      <div>
+        <!-- Sorting and Archive Filter Controls (Figure 10) -->
+        <form class="meet-filters" id="meetFilterForm" aria-label="Filter Commission meetings">
+          <h2 id="h-meet-filters">Filters</h2>
+          <div class="meet-filter-row">
+            <div class="form-row">
+              <label for="mfMonth">Month</label>
+              <select class="input" id="mfMonth">
+                <option value="">All</option>
+                <option value="01">January</option><option value="02">February</option><option value="03">March</option>
+                <option value="04">April</option><option value="05">May</option><option value="06">June</option>
+                <option value="07">July</option><option value="08">August</option><option value="09">September</option>
+                <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="mfYear">Year</label>
+              <select class="input" id="mfYear"></select>
+            </div>
+            <div class="form-row">
+              <label for="mfBody">Meeting Body</label>
+              <select class="input" id="mfBody">
+                <option value="">All Commission &amp; Committees</option>
+                <option value="Commission">Credit Union Commission</option>
+                <option value="Audit Committee">Audit Committee</option>
+                <option value="Rules Committee">Rules Committee</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary" type="submit">Apply</button>
+              <button class="btn btn-ghost" type="button" id="mfReset">Reset</button>
+            </div>
+          </div>
+        </form>
+
+        <p class="results-meta" id="meetStatus" role="status" aria-live="polite"></p>
+
+        <!-- Current & Upcoming Meetings -->
+        <div id="meetCurrentWrap">
+          <div class="meet-sec-h">
+            <h2 id="h-meet-current">Current and Upcoming Meetings</h2>
+            <span class="tag info">Open to the public</span>
+          </div>
+          <div id="meetCurrentList"></div>
+        </div>
+
+        <!-- Archived Meetings -->
+        <div id="meetArchiveWrap">
+          <div class="meet-sec-h" id="meetArchiveAnchor">
+            <h2 id="h-meet-archive">Archived Meetings</h2>
+            <span style="font-size:.875rem;color:var(--muted)" id="meetArchiveSub">Grouped by year and month</span>
+          </div>
+          <div id="meetArchiveList"></div>
+        </div>
+
+        <!-- Additional Agency Events & Office Closures -->
+        <div style="margin-top:44px">
+          <div class="meet-sec-h" style="border-bottom-color:var(--border-strong)">
+            <h2 style="font-size:1.25rem">Outreach Events and Office Closures</h2>
+          </div>
+          <div class="card" style="padding:4px 20px" id="evList"></div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Meeting Material Archives by Year (Figure 11) + Attending in Person -->
+      <aside style="display:grid;gap:20px">
+        <section class="card pad" aria-labelledby="h-arch-box" style="background:var(--surface)">
+          <h2 id="h-arch-box" style="font-size:1.1875rem;margin-bottom:4px">Meeting Material Archives</h2>
+          <p style="font-size:.875rem;color:var(--muted)">Browse meeting packets, approved minutes, and video recordings by year.</p>
+          <ul class="arch-nav" id="meetArchYears"></ul>
+        </section>
+
+        <section class="card pad" aria-labelledby="h-attend-box">
+          <h2 id="h-attend-box" style="font-size:1.0625rem;margin-bottom:8px">Attending in person</h2>
+          <p style="color:var(--muted);font-size:.9375rem;margin-bottom:12px">914 E. Anderson Lane, Austin, TX 78752. Need an accommodation or interpreter? Contact us at least 48 hours before the meeting at <a href="tel:+15128379236">512-837-9236</a>.</p>
+          <a class="btn btn-ghost btn-sm" id="cudYtBtn" href="https://www.youtube.com/@TexasCUD" target="_blank" rel="noopener" style="width:100%"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-video"/></svg>CUD YouTube Channel <span class="sr-only">(opens in new tab)</span></a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLIC INFORMATION REQUESTS -->
+<section class="route" data-route="/public-information" data-title="Public Information Requests" aria-labelledby="h-pia">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li aria-current="page">Public Information Requests</li></ol></nav>
+    <h1 id="h-pia" tabindex="-1">Public Information Requests</h1>
+    <p class="lede" id="piaIntro">Under the Texas Public Information Act (Texas Government Code, Chapter 552), members of the public have the right to request access to public records maintained by the Credit Union Department.</p>
+  </div></div>
+  <div class="band" style="padding-top:36px">
+    <div class="wrap layout-side">
+      <div class="grid" style="gap:24px">
+        <section class="card pad">
+          <h2 class="h-sec" style="font-size:1.375rem;margin-bottom:10px">How to Submit a Request</h2>
+          <p style="margin-bottom:14px">A request for public information must be submitted in writing and describe existing records with enough detail for CUD staff to locate them. You may submit your written request by email, mail, in person, or by fax:</p>
+          <dl class="review" style="margin-top:12px">
+            <dl>
+              <dt>Email</dt><dd><a id="piaEmail" href="mailto:publicinfo@cud.texas.gov">publicinfo@cud.texas.gov</a></dd>
+              <dt>Mail or in person</dt><dd id="piaMail">Public Information Officer, Credit Union Department, 914 E. Anderson Lane, Austin, TX 78752</dd>
+              <dt>Fax</dt><dd id="piaFax">512-832-0278</dd>
+            </dl>
+          </dl>
+        </section>
+        <section class="card pad">
+          <h2 class="h-sec" style="font-size:1.25rem;margin-bottom:8px">Records Available Online Right Now</h2>
+          <p style="color:var(--muted);margin-bottom:12px">Before filing a formal request, check whether the record you need is already published online:</p>
+          <ul style="padding-left:20px;display:grid;gap:8px">
+            <li><a href="#/meetings">Commission Meeting Packets, Approved Minutes, and Video Recordings</a></li>
+            <li><a href="#/lookup">Directory of Texas State-Chartered Credit Unions</a></li>
+            <li><a href="#/forms?c=Reports">Quarterly Credit Union Statistics, Strategic Plans, and Annual Financial Reports</a></li>
+            <li><a href="#/rules">Proposed and Adopted Rules (7 TAC Part 6)</a></li>
+          </ul>
+          <p id="piaNotes" style="font-size:.875rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">Requests must be submitted in writing and ask for records or information already in existence. Certain confidential examination records and personal member records are exempt from disclosure under Texas Finance Code §126.002 and Chapter 552 of the Texas Government Code.</p>
+        </section>
+      </div>
+      <aside class="card pad">
+        <h2 style="font-size:1.0625rem;margin-bottom:8px">Questions about open records?</h2>
+        <p style="color:var(--muted);font-size:.9375rem;margin-bottom:12px">Call the Public Information Officer at <a href="tel:+15128379236">512-837-9236</a> or learn about your rights on the <a href="https://www.texasattorneygeneral.gov/open-government" target="_blank" rel="noopener">Office of the Attorney General Open Government page</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="route" data-route="/faq" data-title="Help and FAQ" aria-labelledby="h-faq">
+  <div class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li aria-current="page">Help and FAQ</li></ol></nav>
+    <h1 id="h-faq" tabindex="-1">Help and frequently asked questions</h1>
+    <p class="lede">Quick answers for members and credit unions.</p>
+  </div></div>
+  <div class="band" style="padding-top:32px">
+    <div class="wrap layout-side">
+      <div>
+        <div class="form-row"><label for="faqQ">Filter questions</label><input class="input" id="faqQ" type="search" placeholder="For example, fees"></div>
+        <p class="results-meta" id="faqCount" role="status" aria-live="polite"></p>
+        <div class="faq" id="faqList"></div>
+      </div>
+      <section class="card pad"><h2 style="font-size:1.0625rem;margin-bottom:8px">Still need help?</h2><p style="color:var(--muted);font-size:.9375rem;margin-bottom:14px">Our consumer assistance team answers questions about state-chartered credit unions.</p><a class="btn btn-primary" href="#/complaint" style="width:100%">Consumer complaints</a></section>
+    </div>
+  </div>
+</section>
+
+<section class="route" data-route="404" data-title="Page not found" aria-labelledby="h-404">
+  <div class="band"><div class="wrap"><h1 id="h-404" tabindex="-1" style="margin-bottom:12px">We could not find that page</h1><p class="lede" style="margin-bottom:20px">Try searching, or go back to the home page.</p><a href="#/" class="btn btn-primary">Go to home page</a></div></div>
+</section>
+
+<div class="wrap">
+  <div class="helpful" id="helpful"><span>Was this page helpful?</span>
+    <button class="btn btn-ghost btn-sm" type="button" data-helpful="yes"><svg class="ico ico-sm"><use href="#i-thumb"/></svg>Yes</button>
+    <button class="btn btn-ghost btn-sm" type="button" data-helpful="no"><svg class="ico ico-sm" style="transform:scaleY(-1)"><use href="#i-thumb"/></svg>No</button>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <b style="color:#fff;font-size:1.0625rem">Credit Union Department</b>
+        <p>An independent state agency that charters, supervises and regulates Texas state-chartered credit unions.</p>
+        <address class="f-contact" id="fContact">914 E. Anderson Lane<br>Austin, TX 78752<br>Phone <a href="tel:+15128379236">512-837-9236</a><br>Fax 512-832-0278<br><a href="mailto:info@cud.texas.gov">info@cud.texas.gov</a></address>
+      </div>
+      <div><h2>About</h2><ul><li><a href="#/">Mission and philosophy</a></li><li><a href="#/meetings">Credit Union Commission</a></li><li><a href="#/forms?c=Reports">Accreditation and reports</a></li><li><a href="#/public-information">Public information requests</a></li></ul></div>
+      <div><h2>Services</h2><ul><li><a href="#/complaint">Consumer complaints</a></li><li><a href="#/status">Complaint status</a></li><li><a href="#/lookup">Find a credit union</a></li><li><a href="#/forms">Forms and publications</a></li><li><a href="#/rules">Laws and rules</a></li></ul></div>
+      <div><h2>Stay informed</h2><ul><li><a href="#/faq">Help and FAQ</a></li><li><a href="#/meetings">Commission meetings</a></li><li><a href="CUD_Admin_Portal.html">Staff sign in</a></li></ul>
+        <form class="f-sub" id="footSub" novalidate><label for="footEmail" class="sr-only">Email address for alerts</label><input id="footEmail" type="email" placeholder="Email for alerts" autocomplete="email"><button class="btn btn-sm" type="submit">Subscribe</button></form>
+      </div>
+    </div>
+    <div class="f-bot">
+      <ul><li><a href="#/">Accessibility policy</a></li><li><a href="#/">Website policies</a></li><li><a href="#/public-information">Texas Public Information Act</a></li><li><a href="#/">Compact with Texans</a></li><li><a href="https://www.texas.gov" rel="noopener">Texas.gov</a></li><li><a href="https://sao.fraud.texas.gov/" rel="noopener">Report fraud, waste or abuse</a></li></ul>
+      <span>© 2026 Credit Union Department</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Search dialog -->
+<dialog id="searchDlg" class="search-dlg" aria-label="Search the site">
+  <div class="s-input"><svg class="ico" style="color:var(--muted)"><use href="#i-search"/></svg>
+    <input id="sQ" type="text" role="combobox" aria-expanded="true" aria-controls="sList" aria-autocomplete="list" aria-label="Search pages, forms, credit unions and answers" placeholder="Search pages, forms, credit unions, answers" autocomplete="off">
+    <button class="icon-btn" type="button" data-close style="border:none" aria-label="Close search"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="s-results" id="sList" role="listbox" aria-label="Results"></div>
+  <p class="s-results sr-only" id="sStatus" role="status" aria-live="polite"></p>
+  <div class="s-foot"><span><span class="kbd">↑</span> <span class="kbd">↓</span> to move</span><span><span class="kbd">Enter</span> to open</span><span><span class="kbd">Esc</span> to close</span></div>
+</dialog>
+
+<!-- Language dialog -->
+<dialog id="langDlg" aria-labelledby="langH">
+  <div class="dlg-head"><h2 id="langH">Language <span lang="es">/ Idioma</span></h2><button class="icon-btn" type="button" data-close aria-label="Close" style="border:none"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body">
+    <h3 class="lang-sec" id="langRevH">Reviewed by CUD staff</h3>
+    <div class="lang-grid notranslate" role="group" aria-labelledby="langRevH">
+      <button class="lang-opt" type="button" data-lang="en" lang="en"><b>English</b><span>Official version</span></button>
+      <button class="lang-opt" type="button" data-lang="es" lang="es"><b>Español</b><span>Revisado por el personal</span></button>
+    </div>
+    <h3 class="lang-sec" id="langMtH" style="margin-top:22px">Machine translated by Google Translate</h3>
+    <div class="form-row" style="margin-bottom:10px">
+      <label for="mtSel">Choose another language</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select class="input notranslate" id="mtSel" style="flex:1;min-width:200px" aria-describedby="mtNote"></select>
+        <button class="btn btn-primary" type="button" id="mtGo">Translate</button>
+      </div>
+    </div>
+    <p class="hint" id="mtNote">Automated translations may not be exact. The English version is the official version. Choosing a language sends this page's text to Google. Do not use it for pages where you enter personal information.</p>
+  </div>
+</dialog>
+
+<!-- Accessibility dialog -->
+<dialog id="a11yDlg" aria-labelledby="a11yH">
+  <div class="dlg-head"><h2 id="a11yH" data-i18n="a11yH">Display and accessibility</h2><button class="icon-btn" type="button" data-close aria-label="Close" style="border:none"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body">
+    <div class="opt"><div><b id="o1">Text size</b><span>Applies to the whole site.</span></div><div class="seg" role="group" aria-labelledby="o1" data-pref="size"><button type="button" data-v="100">A</button><button type="button" data-v="115" style="font-size:1.05rem">A</button><button type="button" data-v="130" style="font-size:1.2rem">A</button></div></div>
+    <div class="opt"><div><b id="o2">Color theme</b><span>Match your device or choose one.</span></div><div class="seg" role="group" aria-labelledby="o2" data-pref="theme"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div></div>
+    <div class="opt"><div><b id="o3">High contrast</b><span>Black text, strong borders, underlined links.</span></div><button class="switch" role="switch" aria-checked="false" aria-labelledby="o3" data-pref="contrast"></button></div>
+    <div class="opt"><div><b id="o4">Readable spacing</b><span>More space between lines and letters.</span></div><button class="switch" role="switch" aria-checked="false" aria-labelledby="o4" data-pref="spacing"></button></div>
+    <div class="opt"><div><b id="o5">Reduce motion</b><span>Turns off animations.</span></div><button class="switch" role="switch" aria-checked="false" aria-labelledby="o5" data-pref="motion"></button></div>
+  </div>
+  <div class="dlg-foot"><button class="btn btn-text" type="button" id="a11yReset">Reset to defaults</button><button class="btn btn-primary" type="button" data-close>Done</button></div>
+</dialog>
+
+<!-- Saved drawer -->
+<dialog id="savedDlg" class="drawer" aria-labelledby="savedH">
+  <div class="dlg-head"><h2 id="savedH">Saved items</h2><button class="icon-btn" type="button" data-close aria-label="Close" style="border:none"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-body" id="savedBody"></div>
+</dialog>
+
+<!-- Alerts dialog -->
+<dialog id="alertsDlg" aria-labelledby="alH">
+  <form id="alForm" novalidate>
+    <div class="dlg-head"><h2 id="alH">Email alerts</h2><button class="icon-btn" type="button" data-close aria-label="Close" style="border:none"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body">
+      <div class="form-row"><label for="alEmail">Email address</label><input class="input" id="alEmail" type="email" autocomplete="email" aria-describedby="alErr" required><p class="err-msg" id="alErr"></p></div>
+      <fieldset class="form-row"><legend>Topics</legend><div class="choices">
+        <label class="choice"><input type="checkbox" name="t" value="rules" checked><span><b>Proposed and adopted rules</b></span></label>
+        <label class="choice"><input type="checkbox" name="t" value="bulletins" checked><span><b>Regulatory bulletins and memos</b></span></label>
+        <label class="choice"><input type="checkbox" name="t" value="meetings"><span><b>Commission meeting notices</b></span></label>
+        <label class="choice"><input type="checkbox" name="t" value="press"><span><b>Press releases and consumer alerts</b></span></label>
+      </div></fieldset>
+      <div class="form-row" style="margin-bottom:0"><label for="alFreq">How often</label><select class="input" id="alFreq"><option>As soon as posted</option><option>Weekly digest</option></select></div>
+    </div>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Subscribe</button></div>
+  </form>
+</dialog>
+
+<!-- Comment dialog -->
+<dialog id="cmtDlg" aria-labelledby="cmtH">
+  <form id="cmtForm" novalidate>
+    <div class="dlg-head"><h2 id="cmtH">Submit a public comment</h2><button class="icon-btn" type="button" data-close aria-label="Close" style="border:none"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body">
+      <p id="cmtRule" class="callout" style="margin-bottom:18px"></p>
+      <div class="grid g2"><div class="form-row"><label for="cmtName">Name</label><input class="input" id="cmtName" autocomplete="name" aria-describedby="cmtNameErr"><p class="err-msg" id="cmtNameErr"></p></div><div class="form-row"><label for="cmtOrg">Organization <span class="hint">(optional)</span></label><input class="input" id="cmtOrg" autocomplete="organization"></div></div>
+      <div class="form-row" style="margin-bottom:0"><label for="cmtText">Your comment</label><p class="hint" id="cmtHint">Comments are public records and may be published.</p><textarea class="input" id="cmtText" aria-describedby="cmtHint cmtTextErr"></textarea><p class="err-msg" id="cmtTextErr"></p></div>
+    </div>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Submit comment</button></div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="content.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k,d){try{var v=localStorage.getItem('cud.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem('cud.'+k,JSON.stringify(v))}catch(e){}}};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(msg){var t=document.createElement('div');t.className='toast';t.innerHTML='<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>'+esc(msg)+'</span>';$('#toasts').appendChild(t);setTimeout(function(){t.remove()},4200)}
+var TODAY=new Date();TODAY.setHours(0,0,0,0);
+
+/* ---------- Data ---------- */
+/* Per CUD design direction: "File a Complaint" is omitted from primary nav until CUD confirms placement. */
+var ALL_NAV=[['/','Home','navHome'],['/lookup','Find a credit union','navLookup'],['/complaint','File a complaint','navComp'],['/forms','Forms and publications','navForms'],['/rules','Laws and rules','navRules'],['/meetings','Commission meetings','navMeet'],['/faq','Help','navHelp']];
+var showComplaintNav=false;
+function activeNav(){return ALL_NAV.filter(function(n){return n[0]!=='/complaint'||showComplaintNav})}
+var MEETINGS=[
+ {id:'m0',title:'Credit Union Commission Meeting - March 19, 2027',d:'2027-03-19',time:'09:00',timeNote:'9:00 a.m. or upon adjournment of Committee meeting',committee:'Commission',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'',youtubeUrl:'',status:'Current'},
+ {id:'m1',title:'Audit Committee Meeting - March 19, 2027',d:'2027-03-19',time:'08:30',timeNote:'8:30 a.m.',committee:'Audit Committee',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'',youtubeUrl:'',status:'Current'},
+ {id:'m2',title:'Rules Committee Meeting - January 29, 2027',d:'2027-01-29',time:'09:30',timeNote:'9:30 a.m.',committee:'Rules Committee',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752 and YouTube Livestream',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'',youtubeUrl:'https://www.youtube.com/@TexasCUD',status:'Current'},
+ {id:'m3',title:'Credit Union Commission Meeting - December 4, 2026',d:'2026-12-04',time:'09:00',timeNote:'9:00 a.m. or upon adjournment of the Audit Committee meeting',committee:'Commission',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'uploads/cud-meeting-minutes-sample.pdf',youtubeUrl:'https://www.youtube.com/@TexasCUD',status:'Archived'},
+ {id:'m4',title:'Audit Committee Meeting - December 4, 2026',d:'2026-12-04',time:'08:30',timeNote:'8:30 a.m.',committee:'Audit Committee',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'uploads/cud-meeting-minutes-sample.pdf',youtubeUrl:'https://www.youtube.com/@TexasCUD',status:'Archived'},
+ {id:'m5',title:'Audit Committee Meeting - October 16, 2026',d:'2026-10-16',time:'09:00',timeNote:'9:00 a.m.',committee:'Audit Committee',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'uploads/cud-meeting-minutes-sample.pdf',youtubeUrl:'https://www.youtube.com/@TexasCUD',status:'Archived'},
+ {id:'m6',title:'Credit Union Commission Meeting - July 17, 2026',d:'2026-07-17',time:'09:00',timeNote:'9:00 a.m.',committee:'Commission',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'uploads/cud-meeting-minutes-sample.pdf',youtubeUrl:'https://www.youtube.com/@TexasCUD',status:'Archived'},
+ {id:'m7',title:'Credit Union Commission Meeting - March 20, 2026',d:'2026-03-20',time:'09:00',timeNote:'9:00 a.m.',committee:'Commission',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'uploads/cud-meeting-minutes-sample.pdf',youtubeUrl:'https://www.youtube.com/@TexasCUD',status:'Archived'},
+ {id:'m8',title:'Credit Union Commission Meeting - November 7, 2025',d:'2025-11-07',time:'09:00',timeNote:'9:00 a.m.',committee:'Commission',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'uploads/cud-meeting-minutes-sample.pdf',youtubeUrl:'https://www.youtube.com/@TexasCUD',status:'Archived'},
+ {id:'m9',title:'Credit Union Commission Meeting - July 18, 2025',d:'2025-07-18',time:'09:00',timeNote:'9:00 a.m.',committee:'Commission',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'uploads/cud-meeting-minutes-sample.pdf',youtubeUrl:'https://www.youtube.com/@TexasCUD',status:'Archived'},
+ {id:'m10',title:'Credit Union Commission Meeting - November 1, 2024',d:'2024-11-01',time:'09:00',timeNote:'9:00 a.m.',committee:'Commission',type:'Open',where:'914 E. Anderson Lane, Austin, TX 78752',packetUrl:'uploads/cud-meeting-packet-sample.pdf',minutesUrl:'uploads/cud-meeting-minutes-sample.pdf',youtubeUrl:'https://www.youtube.com/@TexasCUD',status:'Archived'}
+];
+var COMP_PAGE={
+ helpPhases:[
+  {text:'attempted resolution with the credit union, as appropriate, and investigation by the Credit Union Department, when necessary.'},
+  {text:'CUD has 50 calendar days to investigate submitted complaints.'}
+ ],
+ regulators:[
+  {name:'Consumer Financial Protection Bureau',url:'https://www.consumerfinance.gov/'},
+  {name:'Federal Deposit Insurance Corporation',url:'https://www.fdic.gov/'},
+  {name:'Office of the Comptroller of the Currency',url:'https://www.occ.treas.gov/'},
+  {name:'Federal Reserve Board',url:'https://www.federalreserve.gov/consumerscommunities.htm'},
+  {name:'Directory of State Banking Departments',url:'https://www.csbs.org/directory-state-banking-departments'},
+  {name:'Federal Trade Commission',url:'https://www.ftc.gov/'},
+  {name:'U.S. Department of Housing and Urban Development',url:'https://www.hud.gov/'}
+ ],
+ prepItems:[
+  {text:'Your name, mailing address, email address (if you have one), and telephone number.'},
+  {text:'The full name and address or city of the credit union involved in your complaint.'},
+  {text:'Relevant dates and the names of those you dealt with at the credit union, including attempted-resolution details.'},
+  {text:'A copy of any prior written correspondence you have already had with the credit union regarding the issue and any reply that you received.'},
+  {text:'A clear and detailed description of your complaint.'},
+  {text:'A brief description of what action you want the credit union to take to resolve the problem.'},
+  {text:'Legible copies of supporting documentation (if you have it). Do not send original statements or documents.'}
+ ],
+ nextSteps:[
+  {text:'A CUD analyst will review your complaint within five business days.'},
+  {text:'You will receive an email with a complaint tracking number.'},
+  {text:'CUD aims to resolve your complaint within 50 business days.'},
+  {text:'You will receive a final outcome in writing via email.'}
+ ],
+ faqs:[
+  {id:'cf0',q:'I do not want to use the online form. Can I file a complaint another way?',a:'CUD is required to accept complaints in writing. The Department can send a paper form if a consumer prefers that option. The consumer should include supporting documentation when returning the form.'},
+  {id:'cf1',q:'Will CUD contact my credit union for information?',a:'An investigation requires information from both parties. CUD will contact the credit union and request information and documentation to support its response.'},
+  {id:'cf2',q:'Why is documentation important?',a:'CUD reviews both sides of an issue. Supporting documentation helps CUD understand and evaluate the concern, particularly when the credit union provides records supporting its position.'},
+  {id:'cf3',q:'When will I receive an answer?',a:'CUD will acknowledge a complaint within five business days. A response may take up to 50 days; some matters may be resolved sooner.'}
+ ]
+};
+var CUS=[
+ ['Lone Star Community Credit Union','Austin','State',1420,118000],['Rio Grande Valley Credit Union','McAllen','State',612,54000],['Hill Country Educators Credit Union','San Marcos','State',284,26500],
+ ['Gulf Coast Teachers Credit Union','Corpus Christi','State',938,71200],['Panhandle Plains Credit Union','Amarillo','State',176,15800],['Piney Woods Credit Union','Lufkin','State',92,9400],
+ ['Big Bend Federal Credit Union','Alpine','Federal',61,5200],['Brazos Valley Schools Credit Union','Bryan','State',455,38900],['Trinity River Federal Credit Union','Fort Worth','Federal',2310,190000],
+ ['Permian Basin Energy Credit Union','Midland','State',733,48100],['Coastal Bend Health Credit Union','Corpus Christi','State',148,12300],['Concho Valley Credit Union','San Angelo','State',211,19700],
+ ['Red River Federal Credit Union','Wichita Falls','Federal',388,33600],['Alamo City Public Employees Credit Union','San Antonio','State',1675,142000],['Bayou City Postal Federal Credit Union','Houston','Federal',84,7100],
+ ['Central Texas Telco Credit Union','Waco','State',326,27400],['Big Thicket Credit Union','Beaumont','State',58,4900],['North Texas Municipal Credit Union','Dallas','State',2980,236000]
+].map(function(r,i){return {id:i,name:r[0],city:r[1],type:r[2],assets:r[3],members:r[4]}});
+var DOCS=[
+ {t:'Application to Amend Bylaws',c:'Charter & bylaws',ty:'PDF',sz:'180 KB',d:'2026-08-12',a:'Credit unions'},
+ {t:'Application for a Field of Membership Expansion',c:'Charter & bylaws',ty:'PDF',sz:'240 KB',d:'2026-06-03',a:'Credit unions'},
+ {t:'Application to Charter a Texas Credit Union',c:'Charter & bylaws',ty:'PDF',sz:'1.1 MB',d:'2025-11-20',a:'Credit unions'},
+ {t:'Merger Plan and Application',c:'Mergers',ty:'PDF',sz:'620 KB',d:'2026-03-14',a:'Credit unions'},
+ {t:'Notice of Merger to Members',c:'Mergers',ty:'Word',sz:'45 KB',d:'2026-03-14',a:'Credit unions'},
+ {t:'Closed Account Notification',c:'Notices',ty:'Online',sz:'Web form',d:'2026-01-09',a:'Credit unions'},
+ {t:'Consumer Complaint Notice for Lobby Posting',c:'Notices',ty:'PDF',sz:'95 KB',d:'2025-12-01',a:'Credit unions'},
+ {t:'Regulatory Bulletin RB 2026-03: Third-Party Risk',c:'Bulletins',ty:'PDF',sz:'310 KB',d:'2026-09-18',a:'Credit unions'},
+ {t:'Informational Memorandum IM 2026-02: Flood Insurance',c:'Bulletins',ty:'PDF',sz:'150 KB',d:'2026-07-02',a:'Credit unions'},
+ {t:'Department Fee and Penalty Matrix',c:'Laws & rules',ty:'PDF',sz:'480 KB',d:'2026-01-15',a:'Credit unions'},
+ {t:'Regulatory Timeframes',c:'Laws & rules',ty:'PDF',sz:'320 KB',d:'2025-12-31',a:'Credit unions'},
+ {t:'Cybersecurity Resources',c:'Laws & rules',ty:'PDF',sz:'610 KB',d:'2026-04-22',a:'Credit unions'},
+ {t:'Credit Union Statistics, Q2 2026',c:'Reports',ty:'Excel',sz:'820 KB',d:'2026-09-30',a:'Public'},
+ {t:'Annual Financial Report, FY 2025',c:'Reports',ty:'PDF',sz:'2.4 MB',d:'2025-11-15',a:'Public'},
+ {t:'Strategic Plan 2027 to 2031',c:'Reports',ty:'PDF',sz:'1.8 MB',d:'2026-06-01',a:'Public'},
+ {t:'Texas Credit Union Director’s Guide',c:'Reports',ty:'PDF',sz:'1.2 MB',d:'2025-10-01',a:'Credit unions'},
+ {t:'Commissioner appointed to Credit Union Commission',c:'Press',ty:'Web',sz:'Press release',d:'2026-10-02',a:'Public'},
+ {t:'Disaster declaration guidance for Gulf Coast counties',c:'Press',ty:'Web',sz:'Press release',d:'2026-09-08',a:'Public'},
+ {t:'CUD warns members about text message impersonation scams',c:'Press',ty:'Web',sz:'Consumer alert',d:'2026-08-19',a:'Public'},
+ {t:'A Guide to Consumer Assistance',c:'Consumer',ty:'PDF',sz:'260 KB',d:'2026-02-10',a:'Public'},
+ {t:'List of Texas State-Chartered Credit Unions',c:'Consumer',ty:'PDF',sz:'1.4 MB',d:'2026-10-01',a:'Public'}
+].map(function(d,i){d.id='d'+i;return d});
+var RULES=[
+ {id:'r1',cite:'7 TAC §91.701',title:'Loans: lending limits and loan participation',sum:'Raises the aggregate member business loan limit and clarifies documentation for participations purchased from other credit unions.',open:'2026-10-02',close:'2026-11-16',comments:14},
+ {id:'r2',cite:'7 TAC §91.5001',title:'Overdraft and nonsufficient funds fee disclosures',sum:'Requires a plain-language fee summary before a member opts in to overdraft coverage.',open:'2026-10-16',close:'2026-11-30',comments:31},
+ {id:'r3',cite:'7 TAC §97.113',title:'Remote examination and records access',sum:'Allows examiners to request electronic records through a secure portal and sets response timeframes.',open:'2026-09-25',close:'2026-10-30',comments:6}
+];
+var EVENTS=[
+ {d:'2026-11-05',t:'Audit Committee meeting',k:'Commission',where:'Austin HQ and online',time:'10:00'},
+ {d:'2026-11-11',t:'Agency closed: Veterans Day',k:'Holiday',where:'All offices',time:''},
+ {d:'2026-11-26',t:'Agency closed: Thanksgiving',k:'Holiday',where:'November 26 and 27',time:''},
+ {d:'2026-12-04',t:'Credit Union Commission quarterly meeting',k:'Commission',where:'914 E. Anderson Lane, Austin, and livestream',time:'09:00'},
+ {d:'2026-12-10',t:'Webinar: Overdraft fee disclosure proposal',k:'Outreach',where:'Online',time:'14:00'},
+ {d:'2027-01-21',t:'New director orientation',k:'Outreach',where:'Austin HQ',time:'09:30'}
+];
+var NEWS=[
+ {c:'Press release',t:'Commissioner appointed to the Credit Union Commission',p:'The Governor appointed a public member to the nine-member Commission for a term ending in 2032.',d:'2026-10-02'},
+ {c:'Consumer alert',t:'Watch for text messages pretending to be your credit union',p:'Your credit union will never ask for your PIN or a one-time passcode by text. Here is what to do if you responded.',d:'2026-08-19'}
+];
+var TOPICS=[['Fees or charges','Unexpected fees, overdraft or NSF charges'],['Account access or closure','Frozen, closed or restricted accounts'],['Loans and credit','Applications, payments, collections, repossession'],['Deposits and transfers','Holds, direct deposit, wires, mobile deposits'],['Privacy and records','Access to records, data sharing, identity theft'],['Fraud or scams','Unauthorized transactions or impersonation'],['Member service','Treatment by staff, communication problems'],['Something else','Tell us in the next step']];
+var FAQ=[
+ ['How do I know if my credit union is state chartered?','Use <a href="#/lookup">Find a credit union</a>. If the name includes "Federal" or "FCU", it is federally chartered and regulated by the National Credit Union Administration (NCUA).'],
+ ['My credit union is federal. Who can help?','Contact the NCUA Consumer Assistance Center at <a href="https://mycreditunion.gov" rel="noopener">MyCreditUnion.gov</a> or 1-800-755-1030.'],
+ ['Do I have to contact my credit union before filing a complaint?','We recommend it, because most issues are resolved fastest that way. You can still file with CUD if you have not, and we will explain the next steps.'],
+ ['How long does a complaint take?','Most complaints are resolved within 60 days. You can check progress any time on <a href="#/status">Check complaint status</a>.'],
+ ['Can CUD get my money back?','CUD makes sure credit unions follow the law. When a credit union made an error, we can ask it to correct it, which may include a refund. We cannot act as your lawyer or decide private contract disputes.'],
+ ['Are my deposits insured?','Most Texas credit unions are federally insured by the NCUA up to $250,000 per member, per ownership category. Look for the NCUA sign at your branch.'],
+ ['How do I comment on a proposed rule?','Open <a href="#/rules">Laws and rules</a>, choose the proposal and select Submit a comment before the deadline.'],
+ ['Can I get help in Spanish?','Yes. Select Language at the top of any page and choose Español. Other languages are available through Google Translate. When you file a complaint, choose your preferred language and we will arrange an interpreter if needed.']
+];
+var DEMO={
+ 'CUD-2026-0487':{cu:'Lone Star Community Credit Union',topic:'Account access or closure',filed:'2026-10-14',stage:2,analyst:'M. Ortiz'},
+ 'CUD-2026-0451':{cu:'Gulf Coast Teachers Credit Union',topic:'Fees or charges',filed:'2026-09-02',stage:4,analyst:'R. Chen'}
+};
+
+/* ---------- i18n (key content) ---------- */
+var ES={skip:'Saltar al contenido principal',gov:'Un sitio web oficial del Estado de Texas.',govHow:'Así es como lo sabe',govA:'Los sitios oficiales usan texas.gov.',govAt:'Una dirección .texas.gov pertenece a una organización gubernamental oficial de Texas.',govB:'Los sitios seguros usan HTTPS.',govBt:'Un candado o https:// significa que su conexión es segura.',a11y:'Accesibilidad',brandSub:'Protegemos a los socios de cooperativas de crédito de Texas desde 1969',searchSite:'Buscar en el sitio',noticeT:'Periodo de comentarios abierto:',noticeB:'Las enmiendas propuestas a 7 TAC §91.701 y §91.5001 aceptan comentarios públicos hasta el 31 de enero de 2027.',noticeL:'Leer y comentar',heroEye:'Regulador estatal de cooperativas de crédito con licencia de Texas',heroH:'¿Cómo podemos ayudarle hoy?',heroP:'Verifique si su cooperativa de crédito tiene licencia estatal, consulte recursos para consumidores y cooperativas, o encuentre los formularios, reglas y actas de reuniones de la Comisión.',search:'Buscar',popular:'Populares:',chipFind:'Buscar cooperativa',chipBylaw:'Enmienda de estatutos',chipStatus:'Ver estado de una queja',chipMeet:'Reuniones de la Comisión',t1:'Quejas de los consumidores',glanceE:'Cooperativas de crédito de Texas de un vistazo',glanceH:'Cooperativas de crédito',statsL:'Estadísticas e informes',s1:'Cooperativas con licencia estatal',s2:'Socios atendidos',s3:'Activos totales supervisados',s4:'Acreditada por NASCUS desde',asof:'Cifras a partir de los informes del tercer trimestre de 2026.',audE:'Encuentre lo que le corresponde',audH:'Recursos por público',a1:'Consumidores y socios',a1d:'Conozca sus derechos y obtenga ayuda cuando no pueda resolver un problema con su cooperativa.',a2:'Cooperativas de crédito',a2d:'Solicitudes, boletines regulatorios, reglas y tarifas para instituciones con licencia de Texas.',a3:'Público y prensa',a3d:'Reuniones de la Comisión, comunicados de prensa, información pública e informes de desempeño.',newsE:'Lo último',newsH:'Noticias y anuncios',allNews:'Todas las noticias',evE:'Calendario',evH:'Próximos eventos',allEv:'Calendario completo',aboutE:'Acerca del Departamento',aboutH:'Regulación firme, justa y uniforme',aboutP:'El Departamento de Cooperativas de Crédito supervisa, regula y examina las cooperativas con licencia estatal de Texas para proteger el interés público y los intereses financieros de los socios.',aboutP2:'El Departamento está dirigido por la Comisión de Cooperativas de Crédito de nueve miembros: cuatro de la industria y cinco del público.',f1:'La Legislatura creó la licencia de cooperativas de crédito de Texas.',f2:'El Departamento se estableció como agencia estatal independiente.',f3:'Acreditado continuamente por NASCUS, reacreditado en noviembre de 2021.',f4:'Continuará al menos hasta 2033 tras la revisión Sunset de 2021.',ctaH:'Reciba avisos cuando se publiquen reglas, boletines o reuniones',ctaP:'Elija sus temas. Cancele cuando quiera.',ctaB:'Suscribirse a avisos por correo',a11yH:'Pantalla y accesibilidad',heroPh:'Pruebe "licencia", "fusión", "queja" o el nombre de una cooperativa',navHome:'Inicio',navLookup:'Buscar cooperativa',navComp:'Presentar queja',navForms:'Formularios y publicaciones',navRules:'Leyes y reglas',navMeet:'Reuniones de la Comisión',navHelp:'Ayuda',compOvCrumb:'Quejas de los consumidores',compOvTitle:'Quejas de los consumidores',compOvIntro:'Conozca cómo el Departamento revisa las quejas sobre cooperativas con licencia estatal de Texas, consulte otras agencias y presente una queja en línea.',compHelpH:'¿Cómo puede ayudar el CUD?',compHelpP:'El proceso comienza cuando usted presenta una queja en línea. El proceso de atención de quejas del CUD puede incluir dos fases:',compRegH:'Otros reguladores y agencias',compRegP:'Otros reguladores o agencias pueden responder preguntas o resolver asuntos con mayor rapidez. Algunos temas están fuera del alcance del CUD.',compActH:'Tomar acción',compSubmitLbl:'Presentar una queja',compFaqH:'Preguntas frecuentes sobre el proceso de quejas',compPrepEye:'Lo que necesita antes de comenzar',compPrepH:'Antes de presentar una queja, esto es lo que necesitará',compPrepP:'Antes de iniciar el proceso de queja, recomendamos intentar resolver el problema directamente con su cooperativa de crédito. Si no logra resolverlo, reúna la siguiente información:',compPrepNote:'Nota: No incluya números personales o confidenciales, como su número de Seguro Social, tarjeta de crédito o número de cuenta completo.',compNextH:'Qué sucede después',compAuthH:'Autoridad del CUD',meetHubTitle:'Reuniones de la Comisión',meetHubLede:'Registro público central de las reuniones de la Comisión de Cooperativas de Crédito y sus comités, con paquete de reunión, actas aprobadas y grabación en YouTube.'};
+/* ---------- Site content published from the Staff Portal / MySQL ---------- */
+var IS_PREVIEW=!!document.querySelector('.customer-preview-bar');
+var C=(IS_PREVIEW&&store.get('previewOverride',null))|| (function(){try{return IS_PREVIEW&&JSON.parse(localStorage.getItem('cud-preview-content')||'null')}catch(e){return null}})() || window.CUD_CONTENT;
+function safeUrl(u){u=String(u||'').trim();return /^(https?:\/\/|uploads\/|#\/|mailto:|tel:)/i.test(u)?u:''}
+function mdLinks(s){return esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(m,t,u){var raw=u.replace(/&amp;/g,'&');return safeUrl(raw)?'<a href="'+u+'"'+(/^https?:/i.test(raw)?' rel="noopener"':'')+'>'+t+'</a>':m})}
+function tx(o,k){return lang==='es'&&o&&o[k+'_es']?o[k+'_es']:(o?o[k]:'')}
+function useEs(k,v,ves){if(ves)ES[k]=ves;else if(EN0[k]!==v)delete ES[k]}
+var EN0={};$$('[data-i18n]').forEach(function(el){EN0[el.getAttribute('data-i18n')]=el.textContent});
+function setTxt(el,v,ves){if(!el||v==null)return;el.textContent=v;var k=el.getAttribute('data-i18n');if(k)useEs(k,v,ves)}
+function keyed(prefix,i,v,ves){var k=prefix+(i+1);useEs(k,v,ves);return ' data-i18n="'+k+'"'}
+if(C){
+  if(C.news)NEWS=C.news.slice().sort(function(a,b){return String(b.d).localeCompare(a.d)});
+  if(C.meetings&&C.meetings.length)MEETINGS=C.meetings.slice();
+  if(C.events)EVENTS=C.events.filter(function(e){return pd(e.d)>=TODAY}).sort(function(a,b){return (a.d+(a.time||'')).localeCompare(b.d+(b.time||''))});
+  if(C.rules)RULES=C.rules.filter(function(r){return pd(r.close)>=TODAY});
+  if(C.docs)DOCS=C.docs;
+  if(C.faq)FAQ=C.faq.map(function(f){return [f.q,mdLinks(f.a),f.q_es||'',f.a_es?mdLinks(f.a_es):'']});
+  if(C.cus)CUS=C.cus.map(function(c,i){return {id:i,name:c.name,city:c.city,type:c.type,assets:+c.assets||0,members:+c.members||0}});
+  var cn=C.notice;
+  if(cn){
+    $('#notice').hidden=!cn.show;
+    setTxt($('[data-i18n="noticeT"]'),cn.label,cn.label_es);setTxt($('[data-i18n="noticeB"]'),cn.text,cn.text_es);
+    var nl=$('[data-i18n="noticeL"]');setTxt(nl,cn.linkText,cn.linkText_es);nl.setAttribute('href',safeUrl(cn.linkHref)||'#/');nl.hidden=!cn.linkText;
+  }
+  var ch=C.home;
+  if(ch){
+    showComplaintNav=!!ch.showComplaintInNav;
+    setTxt($('[data-i18n="heroEye"]'),ch.eyebrow,ch.eyebrow_es);setTxt($('[data-i18n="heroH"]'),ch.heading,ch.heading_es);setTxt($('[data-i18n="heroP"]'),ch.intro,ch.intro_es);
+    if(ch.glanceEyebrow)setTxt($('[data-i18n="glanceE"]'),ch.glanceEyebrow,ch.glanceEyebrow_es);
+    if(ch.glanceHeading)setTxt($('[data-i18n="glanceH"]'),ch.glanceHeading,ch.glanceHeading_es);
+    setTxt($('[data-i18n="asof"]'),ch.statsNote,ch.statsNote_es);setTxt($('[data-i18n="aboutH"]'),ch.aboutHeading,ch.aboutHeading_es);setTxt($('[data-i18n="aboutP"]'),ch.about,ch.about_es);setTxt($('[data-i18n="aboutP2"]'),ch.about2,ch.about2_es);
+    if(ch.stats)$('#ledger').innerHTML=ch.stats.map(function(x,i){return '<div><dt'+keyed('s',i,x.label,x.label_es)+'>'+esc(x.label)+'</dt><dd>'+esc(x.value)+'</dd></div>'}).join('');
+    if(ch.facts)$('#facts').innerHTML=ch.facts.map(function(x,i){return '<li><b>'+esc(x.year)+'</b><span'+keyed('f',i,x.text,x.text_es)+'>'+esc(x.text)+'</span></li>'}).join('');
+  }
+  var ccp=C.complaint;
+  if(ccp){
+    Object.keys(ccp).forEach(function(k){COMP_PAGE[k]=ccp[k]});
+    setTxt($('[data-i18n="compOvTitle"]'),ccp.pageTitle,ccp.pageTitle_es);
+    setTxt($('[data-i18n="compOvCrumb"]'),ccp.pageTitle,ccp.pageTitle_es);
+    setTxt($('[data-i18n="compOvIntro"]'),ccp.pageIntro,ccp.pageIntro_es);
+    setTxt($('[data-i18n="compHelpH"]'),ccp.helpHeading,ccp.helpHeading_es);
+    setTxt($('[data-i18n="compHelpP"]'),ccp.helpIntro,ccp.helpIntro_es);
+    setTxt($('[data-i18n="compRegH"]'),ccp.regulatorsHeading,ccp.regulatorsHeading_es);
+    setTxt($('[data-i18n="compRegP"]'),ccp.regulatorsIntro,ccp.regulatorsIntro_es);
+    setTxt($('[data-i18n="compActH"]'),ccp.actionHeading,ccp.actionHeading_es);
+    setTxt($('[data-i18n="compSubmitLbl"]'),ccp.submitLabel,ccp.submitLabel_es);
+    setTxt($('[data-i18n="compFaqH"]'),ccp.faqsHeading,ccp.faqsHeading_es);
+    setTxt($('[data-i18n="compPrepEye"]'),ccp.prepEyebrow,ccp.prepEyebrow_es);
+    setTxt($('[data-i18n="compPrepH"]'),ccp.prepHeading,ccp.prepHeading_es);
+    setTxt($('[data-i18n="compPrepP"]'),ccp.prepIntro,ccp.prepIntro_es);
+    setTxt($('[data-i18n="compPrepNote"]'),ccp.prepNote,ccp.prepNote_es);
+    setTxt($('[data-i18n="compNextH"]'),ccp.nextHeading,ccp.nextHeading_es);
+    setTxt($('[data-i18n="compAuthH"]'),ccp.authorityHeading,ccp.authorityHeading_es);
+    setTxt($('[data-i18n="compAuthP"]'),ccp.authorityText,ccp.authorityText_es);
+  }
+  var cpi=C.public_info;
+  if(cpi){
+    if(cpi.heading)$('#h-pia').textContent=cpi.heading;
+    if(cpi.intro)$('#piaIntro').textContent=cpi.intro;
+    if(cpi.email){$('#piaEmail').textContent=cpi.email;$('#piaEmail').setAttribute('href','mailto:'+cpi.email)}
+    if(cpi.mailTo)$('#piaMail').textContent=cpi.mailTo;
+    if(cpi.fax)$('#piaFax').textContent=cpi.fax;
+    if(cpi.notes)$('#piaNotes').textContent=cpi.notes;
+  }
+  var cc=C.contact;
+  if(cc){
+    $('#fContact').innerHTML=esc(cc.street)+'<br>'+esc(cc.city)+(cc.phone?'<br>Phone <a href="tel:+1'+String(cc.phone).replace(/\D/g,'')+'">'+esc(cc.phone)+'</a>':'')+(cc.fax?'<br>Fax '+esc(cc.fax):'')+(cc.email?'<br><a href="mailto:'+esc(cc.email)+'">'+esc(cc.email)+'</a>':'');
+    if(cc.youtubeUrl&&safeUrl(cc.youtubeUrl))$('#cudYtBtn').setAttribute('href',safeUrl(cc.youtubeUrl));
+  }
+}
+var EN={};
+$$('[data-i18n]').forEach(function(el){EN[el.getAttribute('data-i18n')]=el.textContent});
+$$('[data-i18n-ph]').forEach(function(el){EN[el.getAttribute('data-i18n-ph')]=el.getAttribute('placeholder')});
+ALL_NAV.forEach(function(n){EN[n[2]]=n[1]});
+var lang=store.get('lang','en');
+function L(k){return (lang==='es'?ES[k]:EN[k])||EN[k]||k}
+function applyLang(){
+  document.documentElement.lang=lang;
+  $$('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');var v=lang==='es'?ES[k]:EN[k];if(v)el.textContent=v});
+  $$('[data-i18n-ph]').forEach(function(el){var k=el.getAttribute('data-i18n-ph');el.setAttribute('placeholder',lang==='es'?ES[k]:EN[k])});
+  var mt=mtLang();
+  $('#langLbl').textContent=mt?MT_NAMES[mt]:lang==='es'?'Español':'English';
+  $$('.lang-opt').forEach(function(b){b.setAttribute('aria-pressed',String(!mt&&b.getAttribute('data-lang')===lang))});
+  buildNav();
+  renderComplaintPage();
+}
+var MT_LANGS=[['vi','Tiếng Việt (Vietnamese)'],['zh-CN','简体中文 (Chinese, Simplified)'],['zh-TW','繁體中文 (Chinese, Traditional)'],['ar','العربية (Arabic)'],['ko','한국어 (Korean)'],['tl','Tagalog'],['hi','हिन्दी (Hindi)'],['ur','اردو (Urdu)'],['fa','فارسی (Persian)'],['fr','Français (French)'],['de','Deutsch (German)'],['pt','Português (Portuguese)'],['ru','Русский (Russian)'],['ne','नेपाली (Nepali)'],['te','తెలుగు (Telugu)'],['gu','ગુજરાતી (Gujarati)'],['ja','日本語 (Japanese)'],['sw','Kiswahili (Swahili)']];
+var MT_NAMES={};MT_LANGS.forEach(function(l){MT_NAMES[l[0]]=l[1].replace(/ \(.*\)$/,'')});
+function mtLang(){var m=document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([^;]+)/);return m&&MT_NAMES[decodeURIComponent(m[1])]?decodeURIComponent(m[1]):''}
+function setMtCookie(code){var host=location.hostname;var v=code?'/en/'+code:'';var exp=code?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  document.cookie='googtrans='+v+';path=/'+exp;if(host.indexOf('.')>-1)document.cookie='googtrans='+v+';path=/;domain=.'+host.split('.').slice(-2).join('.')+exp}
+$('#mtSel').innerHTML='<option value="">Select a language</option>'+MT_LANGS.map(function(l){return '<option value="'+l[0]+'" lang="'+l[0]+'">'+l[1]+'</option>'}).join('');
+function reloadKeepingFocus(){$('#langDlg').close();location.reload()}
+$$('.lang-opt').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-lang');
+  if(mtLang()){setMtCookie('');lang=v;store.set('lang',lang);reloadKeepingFocus();return}
+  if(v===lang){$('#langDlg').close();return}
+  lang=v;store.set('lang',lang);applyLang();renderNews();renderHomeEvents();renderMeetings();renderEvents();renderRules();renderDocs();renderFaq();$('#langDlg').close();
+  toast(lang==='es'?'Sitio en español.':'Site shown in English.')})});
+$('#mtGo').addEventListener('click',function(){var code=$('#mtSel').value;if(!code){$('#mtSel').focus();return}
+  if(lang!=='en'){lang='en';store.set('lang','en')}setMtCookie(code);reloadKeepingFocus()});
+$('#mtOff').addEventListener('click',function(){setMtCookie('');location.reload()});
+(function startMt(){var code=mtLang();if(!code)return;
+  $('#mtName').textContent=MT_NAMES[code];$('#mtBar').hidden=false;$('#mtSel').value=code;
+  if(lang!=='en'){lang='en';store.set('lang','en')}
+  window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:MT_LANGS.map(function(l){return l[0]}).join(','),autoDisplay:false},'google_translate_element')};
+  var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';s.async=true;
+  s.onerror=function(){$('#mtBar').querySelector('p').textContent='Google Translate could not load. Check your connection, or show the original English page.'};
+  document.head.appendChild(s)})();
+
+/* ---------- Navigation and routing ---------- */
+function buildNav(){
+  var cur=(location.hash.replace(/^#/,'').split('?')[0])||'/';
+  if(cur==='/complaint-form')cur='/complaint';
+  var nav=activeNav();
+  $('#navList').innerHTML=nav.map(function(n){return '<li><a href="#'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+esc(L(n[2]))+'</a></li>'}).join('');
+  $('#mnav').innerHTML=nav.map(function(n){return '<a href="#'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+esc(L(n[2]))+'</a>'}).join('')+(!showComplaintNav?'<a href="#/complaint"'+(cur==='/complaint'?' aria-current="page"':'')+'>'+esc(L('t1'))+'</a>':'')+'<a href="CUD_Admin_Portal.html">Staff sign in</a>';
+}
+var menuBtn=$('#menuBtn');
+menuBtn.addEventListener('click',function(){var o=menuBtn.getAttribute('aria-expanded')==='true';menuBtn.setAttribute('aria-expanded',String(!o));$('#mnav').classList.toggle('open',!o);menuBtn.setAttribute('aria-label',o?'Menu':'Close menu')});
+function closeMenu(){menuBtn.setAttribute('aria-expanded','false');$('#mnav').classList.remove('open');menuBtn.setAttribute('aria-label','Menu')}
+
+function params(){var q=location.hash.split('?')[1]||'';var o={};q.split('&').forEach(function(p){if(!p)return;var kv=p.split('=');o[decodeURIComponent(kv[0])]=decodeURIComponent(kv[1]||'')});return o}
+var first=true;
+function route(){
+  var path=(location.hash.replace(/^#/,'').split('?')[0])||'/';
+  var sec=$('.route[data-route="'+path+'"]')||$('.route[data-route="404"]');
+  $$('.route').forEach(function(r){r.classList.toggle('on',r===sec)});
+  document.title=(path==='/'?'':sec.getAttribute('data-title')+' | ')+'Credit Union Department';
+  buildNav();closeMenu();
+  $('#helpful').hidden=false;$$('#helpful button').forEach(function(b){b.disabled=false});
+  var p=params();
+  if(path==='/forms'){if(p.c){docState.cat=p.c}renderDocs()}
+  if(path==='/lookup'&&p.q){$('#cuQ').value=p.q;renderCU()}
+  if(path==='/meetings'){
+    if(p.year){$('#mfYear').value=p.year;meetFilter.year=p.year;renderMeetings()}
+  }
+  if(!first){window.scrollTo(0,0);var h=sec.querySelector('h1');if(h)h.focus()}
+  first=false;
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- Dialogs ---------- */
+var lastOpener=null;
+$$('[data-open]').forEach(function(b){b.addEventListener('click',function(){openDlg(b.getAttribute('data-open'),b)})});
+function openDlg(id,opener){var d=document.getElementById(id);lastOpener=opener||document.activeElement;if(id==='savedDlg')renderSaved();if(id==='searchDlg'){$('#sQ').value='';renderSearch('')}d.showModal();var f=id==='searchDlg'?$('#sQ'):d.querySelector('input:not([type=checkbox]):not([type=radio]),button[data-v],.switch,button');if(f)f.focus()}
+$$('dialog').forEach(function(d){
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  d.addEventListener('close',function(){if(lastOpener&&document.contains(lastOpener))lastOpener.focus()});
+  $$('[data-close]',d).forEach(function(b){b.addEventListener('click',function(){d.close()})});
+});
+
+/* ---------- Search ---------- */
+var INDEX=[];
+function buildIndex(){
+  INDEX=[];
+  ALL_NAV.forEach(function(n){if(n[0]!=='/')INDEX.push({g:'Pages',t:n[0]==='/complaint'?'Consumer complaints':n[1],s:'Page',h:'#'+n[0],k:n[1]+' complaint consumer assistance'})});
+  INDEX.push({g:'Pages',t:'Submit a complaint online',s:'Guided complaint form',h:'#/complaint-form',k:'submit file complaint form online'});
+  INDEX.push({g:'Pages',t:'Check complaint status',s:'Page',h:'#/status',k:'track tracking status complaint number'});
+  INDEX.push({g:'Pages',t:'Public information requests',s:'Texas Public Information Act',h:'#/public-information',k:'open records pia public information act request'});
+  INDEX.push({g:'Pages',t:'Email alerts',s:'Sign up for updates',h:'alerts',k:'subscribe email newsletter alerts'});
+  INDEX.push({g:'Pages',t:'Display and accessibility settings',s:'Text size, contrast, dark mode',h:'a11y',k:'accessibility text size contrast dark mode font'});
+  MEETINGS.forEach(function(m){INDEX.push({g:'Commission meetings',t:m.title,s:(m.committee||'Commission')+' · Packet, Minutes & Video',h:'#/meetings?year='+encodeURIComponent(String(m.d).slice(0,4)),k:m.title+' '+(m.committee||'')+' packet minutes recording youtube'})});
+  DOCS.forEach(function(d){INDEX.push({g:'Forms and publications',t:d.t,s:d.c+' · '+d.ty,h:'#/forms?c='+encodeURIComponent(d.c),k:d.t+' '+d.c})});
+  CUS.forEach(function(c){INDEX.push({g:'Credit unions',t:c.name,s:c.city+' · '+(c.type==='State'?'Regulated by CUD':'Regulated by NCUA'),h:'#/lookup?q='+encodeURIComponent(c.name),k:c.name+' '+c.city})});
+  FAQ.forEach(function(f){INDEX.push({g:'Answers',t:f[0],s:'Help and FAQ',h:'#/faq',k:f[0]+' '+f[1].replace(/<[^>]+>/g,'')})});
+  (COMP_PAGE.faqs||[]).forEach(function(f){INDEX.push({g:'Answers',t:f.q,s:'Complaint Process FAQs',h:'#/complaint',k:f.q+' '+f.a})});
+  RULES.forEach(function(r){INDEX.push({g:'Rules',t:r.cite+': '+r.title,s:'Open for comment',h:'#/rules',k:r.cite+' '+r.title+' '+r.sum})});
+}
+var sSel=0,sItems=[];
+function renderSearch(q){
+  q=q.trim().toLowerCase();
+  var words=q.split(/\s+/).filter(Boolean);
+  sItems=(words.length?INDEX.filter(function(i){var k=(i.t+' '+i.k).toLowerCase();return words.every(function(w){return k.indexOf(w)>-1})}):INDEX.filter(function(i){return i.g==='Pages'})).slice(0,24);
+  sSel=0;var html='',g='';
+  sItems.forEach(function(it,i){if(it.g!==g){g=it.g;html+='<div class="s-group" role="presentation">'+esc(g)+'</div>'}html+='<a class="s-item" role="option" id="so'+i+'" href="'+(it.h.charAt(0)==='#'?it.h:'#')+'" data-i="'+i+'" aria-selected="'+(i===0)+'"><svg class="ico" aria-hidden="true" style="color:var(--muted)"><use href="#'+({Pages:'i-chev','Commission meetings':'i-cal','Forms and publications':'i-doc','Credit unions':'i-building',Answers:'i-help',Rules:'i-gavel'}[it.g]||'i-chev')+'"/></svg><span>'+esc(it.t)+'<small>'+esc(it.s)+'</small></span></a>'});
+  if(!sItems.length)html='<p class="empty">No results for "'+esc(q)+'". Try a shorter word, or <a href="#/faq">browse help topics</a>.</p>';
+  $('#sList').innerHTML=html;
+  $('#sQ').setAttribute('aria-activedescendant',sItems.length?'so0':'');
+  $('#sStatus').textContent=sItems.length+' results';
+}
+function goItem(it){$('#searchDlg').close();if(it.h==='alerts')return openDlg('alertsDlg');if(it.h==='a11y')return openDlg('a11yDlg');location.hash=it.h.slice(1)}
+$('#sQ').addEventListener('input',function(e){renderSearch(e.target.value)});
+$('#sQ').addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!sItems.length)return;sSel=(sSel+(e.key==='ArrowDown'?1:-1)+sItems.length)%sItems.length;$$('.s-item').forEach(function(a,i){a.setAttribute('aria-selected',String(i===sSel))});var el=$('#so'+sSel);el.scrollIntoView({block:'nearest'});$('#sQ').setAttribute('aria-activedescendant','so'+sSel)}
+  if(e.key==='Enter'&&sItems[sSel]){e.preventDefault();goItem(sItems[sSel])}
+});
+$('#sList').addEventListener('click',function(e){var a=e.target.closest('.s-item');if(!a)return;e.preventDefault();goItem(sItems[+a.getAttribute('data-i')])});
+document.addEventListener('keydown',function(e){
+  var tag=(e.target.tagName||'').toLowerCase();var typing=tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable;
+  if((e.key==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!typing)){e.preventDefault();if(!$('#searchDlg').open)openDlg('searchDlg',document.activeElement)}
+});
+$('#heroSearch').addEventListener('submit',function(e){e.preventDefault();openDlg('searchDlg',$('#heroQ'));$('#sQ').value=$('#heroQ').value;renderSearch($('#heroQ').value)});
+
+/* ---------- Accessibility prefs ---------- */
+var prefs=store.get('prefs',{size:'100',theme:'light',contrast:false,spacing:false,motion:false});
+function applyPrefs(){
+  var r=document.documentElement;
+  r.style.setProperty('--root-fs',prefs.size+'%');
+  if(prefs.theme==='auto'){r.removeAttribute('data-theme');r.setAttribute('data-auto-dark','');if(window.matchMedia('(prefers-color-scheme: dark)').matches)r.setAttribute('data-theme','dark')}else{r.removeAttribute('data-auto-dark');r.setAttribute('data-theme',prefs.theme)}
+  prefs.contrast?r.setAttribute('data-contrast','high'):r.removeAttribute('data-contrast');
+  prefs.spacing?r.setAttribute('data-spacing','wide'):r.removeAttribute('data-spacing');
+  prefs.motion?r.setAttribute('data-motion','reduce'):r.removeAttribute('data-motion');
+  $$('[data-pref]').forEach(function(g){var k=g.getAttribute('data-pref');if(g.classList.contains('switch'))g.setAttribute('aria-checked',String(!!prefs[k]));else $$('button',g).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===String(prefs[k])))})});
+  store.set('prefs',prefs);
+}
+$$('[data-pref]').forEach(function(g){var k=g.getAttribute('data-pref');
+  if(g.classList.contains('switch'))g.addEventListener('click',function(){prefs[k]=!prefs[k];applyPrefs()});
+  else $$('button',g).forEach(function(b){b.addEventListener('click',function(){prefs[k]=b.getAttribute('data-v');applyPrefs()})});
+});
+$('#a11yReset').addEventListener('click',function(){prefs={size:'100',theme:'light',contrast:false,spacing:false,motion:false};applyPrefs();toast('Display settings reset')});
+try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyPrefs)}catch(e){}
+
+/* ---------- Notice ---------- */
+var noticeKey=$('#notice').textContent.replace(/\s+/g,' ').trim();
+if(store.get('noticeX','')===noticeKey)$('#notice').hidden=true;
+$('#noticeX').addEventListener('click',function(){$('#notice').hidden=true;store.set('noticeX',noticeKey);$('#main').focus()});
+
+/* ---------- Dates ---------- */
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function pd(s){var p=String(s||'2026-01-01').split('-');return new Date(+p[0],(+p[1]||1)-1,+p[2]||1)}
+function fmt(s){var d=pd(s);return MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()}
+function fmtL(s){var d=pd(s);return MONL[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()}
+function days(s){return Math.round((pd(s)-TODAY)/864e5)}
+function t12(t){if(!t)return 'All day';if(!/^\d{1,2}:\d{2}/.test(t))return t;var h=+t.split(':')[0],m=t.split(':')[1];return ((h%12)||12)+':'+m+(h<12?' a.m.':' p.m.')}
+
+/* ---------- Home: news and events ---------- */
+function renderNews(){$('#newsGrid').innerHTML=NEWS.map(function(n){return '<article class="card news"><div class="meta"><span class="tag info">'+esc(tx(n,'c'))+'</span><time datetime="'+esc(n.d)+'">'+fmt(n.d)+'</time></div><h3><a href="#/forms?c=Press">'+esc(tx(n,'t'))+'</a></h3><p>'+esc(tx(n,'p'))+'</p></article>'}).join('')}
+renderNews();
+function evRow(e,i){var d=pd(e.d);return '<div class="ev"><div class="date" aria-hidden="true"><b>'+d.getDate()+'</b><span>'+MON[d.getMonth()]+'</span></div><div><h3>'+esc(tx(e,'t'))+'</h3><p><time datetime="'+esc(e.d)+'">'+fmtL(e.d)+'</time> · '+esc(t12(e.time))+' · '+esc(tx(e,'where'))+'</p></div>'+(e.k!=='Holiday'?'<button class="btn btn-ghost btn-sm" type="button" data-ics="'+i+'"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-cal"/></svg>Add to calendar<span class="sr-only">: '+esc(tx(e,'t'))+'</span></button>':'')+'</div>'}
+function renderHomeEvents(){
+  var upcoming=EVENTS.slice(0,3);
+  $('#homeEvents').innerHTML=upcoming.length?upcoming.map(function(e){return evRow(e,EVENTS.indexOf(e))}).join(''):'<p class="empty">No upcoming events posted.</p>';
+}
+renderHomeEvents();
+
+/* ---------- Commission Meetings Hub & Archives (3 & 3.1) ---------- */
+var meetFilter={month:'',year:'',body:''};
+function isArchivedMeeting(m){
+  if(m.status==='Current')return false;
+  if(m.status==='Archived')return true;
+  return pd(m.d)<TODAY;
+}
+function meetYears(){
+  var yrs={};
+  MEETINGS.forEach(function(m){var y=String(m.d||'').slice(0,4);if(/^\d{4}$/.test(y))yrs[y]=(yrs[y]||0)+(isArchivedMeeting(m)?1:0)});
+  return Object.keys(yrs).sort(function(a,b){return b.localeCompare(a)});
+}
+function renderMeetYearControls(){
+  var yrs=meetYears();
+  var curVal=$('#mfYear').value||meetFilter.year;
+  $('#mfYear').innerHTML='<option value="">All years</option>'+yrs.map(function(y){return '<option value="'+y+'"'+(y===curVal?' selected':'')+'>'+y+'</option>'}).join('');
+  var archYrs=yrs.filter(function(y){return MEETINGS.some(function(m){return isArchivedMeeting(m)&&String(m.d).slice(0,4)===y})});
+  $('#meetArchYears').innerHTML='<li><button type="button" class="arch-btn" data-arch-yr="" aria-pressed="'+(meetFilter.year==='')+'"><span>All Meeting Records</span><span class="tag">'+MEETINGS.length+'</span></button></li>'+
+    archYrs.map(function(y){
+      var cnt=MEETINGS.filter(function(m){return isArchivedMeeting(m)&&String(m.d).slice(0,4)===y}).length;
+      return '<li><button type="button" class="arch-btn" data-arch-yr="'+y+'" aria-pressed="'+(meetFilter.year===y)+'"><span>'+y+' Archives</span><span class="tag">'+cnt+'</span></button></li>';
+    }).join('');
+}
+function renderMeetTableGroup(monthLabel,items){
+  return '<div class="meet-month-group"><h3 class="meet-month-h">'+esc(monthLabel)+'</h3><div class="table-wrap"><table class="meet-tbl"><caption class="sr-only">Commission meetings for '+esc(monthLabel)+'</caption>'+
+    '<colgroup><col class="c-title"><col class="c-time"><col class="c-doc"><col class="c-doc"><col class="c-doc"></colgroup>'+
+    '<thead><tr><th scope="col">Title</th><th scope="col">Meeting Date &amp; Time</th><th scope="col" class="doc-col">Meeting Packet</th><th scope="col" class="doc-col">Minutes</th><th scope="col" class="doc-col">Recording</th></tr></thead><tbody>'+
+    items.map(function(m){
+      var tmText=tx(m,'timeNote')||t12(m.time);
+      var pkt=safeUrl(m.packetUrl);
+      var min=safeUrl(m.minutesUrl);
+      var yt=safeUrl(m.youtubeUrl);
+      var mTitle=tx(m,'title')||m.title;
+      return '<tr>'+
+        '<td data-label="Meeting"><span class="meet-title">'+esc(mTitle)+'</span><span class="meet-sub">'+esc((m.type||'Open')+' Meeting · '+(tx(m,'where')||m.where||''))+'</span></td>'+
+        '<td data-label="Date &amp; Time"><b style="color:var(--ink);display:block">'+fmt(m.d)+'</b><span style="font-size:.8125rem;color:var(--muted)">'+esc(tmText)+'</span></td>'+
+        '<td class="doc-col" data-label="Meeting Packet">'+(pkt?'<a class="meet-doc-link" href="'+esc(pkt)+'" target="_blank" rel="noopener"><span class="meet-doc-ico" aria-hidden="true"><svg class="ico ico-sm"><use href="#i-doc"/></svg></span><span>Packet</span><span class="sr-only"> for '+esc(mTitle)+' (PDF)</span></a>':'<span class="meet-na">Not yet posted</span>')+'</td>'+
+        '<td class="doc-col" data-label="Minutes">'+(min?'<a class="meet-doc-link" href="'+esc(min)+'" target="_blank" rel="noopener"><span class="meet-doc-ico" aria-hidden="true"><svg class="ico ico-sm"><use href="#i-doc"/></svg></span><span>Minutes</span><span class="sr-only"> for '+esc(mTitle)+' (PDF)</span></a>':'<span class="meet-na">'+(isArchivedMeeting(m)?'Pending approval':'Upcoming')+'</span>')+'</td>'+
+        '<td class="doc-col" data-label="Recording">'+(yt?'<a class="meet-doc-link yt" href="'+esc(yt)+'" target="_blank" rel="noopener"><span class="meet-doc-ico" aria-hidden="true"><svg class="ico ico-sm"><use href="#i-video"/></svg></span><span>YouTube</span><span class="sr-only"> video recording for '+esc(mTitle)+'</span></a>':'<span class="meet-na">'+(isArchivedMeeting(m)?'Not recorded':'Upcoming')+'</span>')+'</td>'+
+      '</tr>';
+    }).join('')+
+    '</tbody></table></div></div>';
+}
+function groupMeetingsByMonth(list,asc){
+  var sorted=list.slice().sort(function(a,b){
+    var cmp=(a.d+(a.time||'')).localeCompare(b.d+(b.time||''));
+    return asc?cmp:-cmp;
+  });
+  var groups=[],map={};
+  sorted.forEach(function(m){
+    var d=pd(m.d),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),lbl=MONL[d.getMonth()]+' '+d.getFullYear();
+    if(!map[key]){map[key]={label:lbl,items:[]};groups.push(map[key])}
+    map[key].items.push(m);
+  });
+  return groups.map(function(g){return renderMeetTableGroup(g.label,g.items)}).join('');
+}
+function renderMeetings(){
+  renderMeetYearControls();
+  var filtered=MEETINGS.filter(function(m){
+    var yr=String(m.d||'').slice(0,4),mo=String(m.d||'').slice(5,7);
+    return (!meetFilter.year||yr===meetFilter.year)&&(!meetFilter.month||mo===meetFilter.month)&&(!meetFilter.body||(m.committee||'Commission')===meetFilter.body);
+  });
+  var current=filtered.filter(function(m){return !isArchivedMeeting(m)});
+  var archived=filtered.filter(isArchivedMeeting);
+  $('#meetStatus').textContent='Showing '+filtered.length+' meeting record'+(filtered.length===1?'':'s')+(meetFilter.year?' for '+meetFilter.year:'')+(meetFilter.body?' ('+meetFilter.body+')':'');
+  $('#meetCurrentWrap').hidden=!!meetFilter.year&&current.length===0&&archived.length>0;
+  $('#meetCurrentList').innerHTML=current.length?groupMeetingsByMonth(current,true):'<div class="card pad"><p style="color:var(--muted)">No upcoming meetings match the selected filters.</p></div>';
+  $('#meetArchiveSub').textContent=meetFilter.year?(meetFilter.year+' Archive Records'):'All archived records, newest first';
+  $('#meetArchiveList').innerHTML=archived.length?groupMeetingsByMonth(archived,false):'<div class="card pad"><p style="color:var(--muted)">No archived meeting records match the selected filters.</p></div>';
+}
+$('#meetFilterForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  meetFilter.month=$('#mfMonth').value;
+  meetFilter.year=$('#mfYear').value;
+  meetFilter.body=$('#mfBody').value;
+  renderMeetings();
+});
+['#mfMonth','#mfYear','#mfBody'].forEach(function(s){$(s).addEventListener('change',function(){
+  meetFilter.month=$('#mfMonth').value;meetFilter.year=$('#mfYear').value;meetFilter.body=$('#mfBody').value;renderMeetings();
+})});
+$('#mfReset').addEventListener('click',function(){
+  meetFilter={month:'',year:'',body:''};
+  $('#mfMonth').value='';$('#mfYear').value='';$('#mfBody').value='';
+  renderMeetings();$('#mfMonth').focus();
+});
+$('#meetArchYears').addEventListener('click',function(e){
+  var b=e.target.closest('[data-arch-yr]');if(!b)return;
+  var yr=b.getAttribute('data-arch-yr');
+  meetFilter.year=yr;meetFilter.month='';$('#mfMonth').value='';$('#mfYear').value=yr;
+  renderMeetings();
+  if(yr){var anc=$('#meetArchiveAnchor');if(anc)anc.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+
+function renderEvents(){
+  var nonComm=EVENTS.filter(function(e){return e.k!=='Commission'});
+  $('#evList').innerHTML=nonComm.length?nonComm.map(function(e){return evRow(e,EVENTS.indexOf(e))}).join(''):'<p class="empty">No outreach events or office closures scheduled.</p>';
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ics]');if(!b)return;var ev=EVENTS[+b.getAttribute('data-ics')];if(!ev)return;
+  var dt=ev.d.replace(/-/g,'');var tm=(ev.time||'09:00').replace(':','')+'00';var h=+tm.slice(0,2)+2;var end=(h<10?'0':'')+h+tm.slice(2);
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Credit Union Department//Events//EN','BEGIN:VEVENT','UID:'+dt+'-'+b.getAttribute('data-ics')+'@cud.texas.gov','DTSTAMP:20261217T120000Z','DTSTART;TZID=America/Chicago:'+dt+'T'+tm,'DTEND;TZID=America/Chicago:'+dt+'T'+end,'SUMMARY:'+ev.t,'LOCATION:'+ev.where,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=ev.t.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.ics';document.body.appendChild(a);a.click();a.remove();toast('Calendar file downloaded: '+ev.t)});
+
+/* ---------- Consumer Complaint Overview & Accessible FAQs (2.1 - 2.5) ---------- */
+function renderComplaintPage(){
+  if(COMP_PAGE.helpPhases)$('#compHelpPhases').innerHTML=COMP_PAGE.helpPhases.map(function(p){return '<li>'+esc(tx(p,'text')||p.text)+'</li>'}).join('');
+  if(COMP_PAGE.regulators)$('#compRegList').innerHTML=COMP_PAGE.regulators.map(function(r){
+    var u=safeUrl(r.url)||'#';
+    return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener"><span>'+esc(tx(r,'name')||r.name)+'<span class="sr-only"> (opens in new tab)</span></span><svg class="ico ico-sm" aria-hidden="true"><use href="#i-ext"/></svg></a></li>';
+  }).join('');
+  if(COMP_PAGE.prepItems)$('#compPrepList').innerHTML=COMP_PAGE.prepItems.map(function(p){return '<li>'+esc(tx(p,'text')||p.text)+'</li>'}).join('');
+  if(COMP_PAGE.nextSteps)$('#compNextList').innerHTML=COMP_PAGE.nextSteps.map(function(p){return '<li>'+esc(tx(p,'text')||p.text)+'</li>'}).join('');
+  if(COMP_PAGE.faqs){
+    $('#compFaqList').innerHTML=COMP_PAGE.faqs.map(function(f,i){
+      var bid='cfaq-b-'+i,pid='cfaq-p-'+i;
+      var q=tx(f,'q')||f.q,a=mdLinks(tx(f,'a')||f.a);
+      return '<div class="acc-item"><h3 style="font-size:1rem;margin:0"><button type="button" class="acc-btn" id="'+bid+'" aria-expanded="false" aria-controls="'+pid+'"><span>'+esc(q)+'</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="acc-panel" id="'+pid+'" role="region" aria-labelledby="'+bid+'" hidden><p>'+a+'</p></div></div>';
+    }).join('');
+  }
+}
+$('#compFaqList').addEventListener('click',function(e){
+  var btn=e.target.closest('.acc-btn');if(!btn)return;
+  var open=btn.getAttribute('aria-expanded')==='true';
+  btn.setAttribute('aria-expanded',String(!open));
+  var panel=document.getElementById(btn.getAttribute('aria-controls'));
+  if(panel)panel.hidden=open;
+});
+$('#compFaqList').addEventListener('keydown',function(e){
+  var btn=e.target.closest('.acc-btn');if(!btn)return;
+  var btns=$$('#compFaqList .acc-btn'),idx=btns.indexOf(btn);
+  if(e.key==='ArrowDown'){e.preventDefault();btns[(idx+1)%btns.length].focus()}
+  else if(e.key==='ArrowUp'){e.preventDefault();btns[(idx-1+btns.length)%btns.length].focus()}
+  else if(e.key==='Home'){e.preventDefault();btns[0].focus()}
+  else if(e.key==='End'){e.preventDefault();btns[btns.length-1].focus()}
+});
+
+/* ---------- Credit union lookup ---------- */
+var cuSort={k:'name',dir:1};
+function money(m){return m>=1000?'$'+(m/1000).toFixed(1)+'B':'$'+m+'M'}
+function cuFiltered(){
+  var q=$('#cuQ').value.trim().toLowerCase(),t=$('#cuType').value,s=$('#cuSize').value;
+  return CUS.filter(function(c){return (!q||(c.name+' '+c.city).toLowerCase().indexOf(q)>-1)&&(!t||c.type===t)&&(!s||(s==='s'?c.assets<100:s==='m'?c.assets>=100&&c.assets<=1000:c.assets>1000))})
+   .sort(function(a,b){var x=a[cuSort.k],y=b[cuSort.k];return (x>y?1:x<y?-1:0)*cuSort.dir});
+}
+function renderCU(){
+  var rows=cuFiltered();
+  $('#cuCount').textContent=rows.length+' of '+CUS.length+' credit unions';
+  $('#cuBody').innerHTML=rows.length?rows.map(function(c){return '<tr><td data-label="Credit union"><b style="color:var(--ink)">'+esc(c.name)+'</b></td><td data-label="City">'+esc(c.city)+'</td><td data-label="Regulator">'+(c.type==='State'?'<span class="tag ok"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg>CUD (state)</span>':'<span class="tag">NCUA (federal)</span>')+'</td><td class="num" data-label="Assets">'+money(c.assets)+'</td><td class="num" data-label="Members">'+c.members.toLocaleString()+'</td><td data-label="">'+(c.type==='State'?'<a href="#/complaint-form" data-cu="'+c.id+'">Submit a complaint<span class="sr-only"> about '+esc(c.name)+'</span></a>':'<a href="https://mycreditunion.gov" rel="noopener">Contact NCUA<span class="sr-only"> about '+esc(c.name)+'</span></a>')+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No credit unions match. Try a different name or <button class="btn-text" type="button" id="cuReset2">clear filters</button>.</td></tr>';
+  $$('#cuForm ~ .table-wrap thead th').forEach(function(th){var b=th.querySelector('[data-sort]');if(!b){return}var k=b.getAttribute('data-sort');if(k===cuSort.k){th.setAttribute('aria-sort',cuSort.dir>0?'ascending':'descending');b.querySelector('span')?b.querySelector('span').textContent=cuSort.dir>0?'↑':'↓':b.insertAdjacentHTML('beforeend',' <span aria-hidden="true">'+(cuSort.dir>0?'↑':'↓')+'</span>')}else{th.removeAttribute('aria-sort');var s=b.querySelector('span');if(s)s.remove()}});
+}
+['input','change'].forEach(function(ev){$('#cuForm').addEventListener(ev,renderCU)});
+$$('[data-sort]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-sort');cuSort.dir=cuSort.k===k?-cuSort.dir:(k==='name'||k==='city'?1:-1);cuSort.k=k;renderCU()})});
+function resetCU(){$('#cuQ').value='';$('#cuType').value='';$('#cuSize').value='';renderCU();$('#cuQ').focus()}
+$('#cuReset').addEventListener('click',resetCU);
+$('#cuBody').addEventListener('click',function(e){if(e.target.id==='cuReset2')resetCU();var a=e.target.closest('[data-cu]');if(a){var c=CUS[+a.getAttribute('data-cu')];$('#wCu').value=c.name;step=0;saveDraft();checkCu();showStep(false)}});
+$('#cuCsv').addEventListener('click',function(e){e.preventDefault();var rows=[['Credit union','City','Regulator','Assets ($M)','Members']].concat(cuFiltered().map(function(c){return [c.name,c.city,c.type==='State'?'CUD':'NCUA',c.assets,c.members]}));var csv=rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='texas-credit-unions.csv';a.click();toast('CSV downloaded')});
+
+/* ---------- Saved items ---------- */
+var saved=store.get('saved',[]);
+function isSaved(id){return saved.indexOf(id)>-1}
+function updSavedCount(){var n=saved.length;var c=$('#savedCount');c.textContent=n;c.hidden=!n;$('#savedBtn').setAttribute('aria-label','Saved items, '+n+' saved')}
+function toggleSave(id){var d=DOCS.filter(function(x){return x.id===id})[0];if(!d)return;if(isSaved(id)){saved=saved.filter(function(x){return x!==id});toast('Removed from saved: '+d.t)}else{saved.push(id);toast('Saved: '+d.t)}store.set('saved',saved);updSavedCount()}
+function renderSaved(){var items=DOCS.filter(function(d){return isSaved(d.id)});
+  $('#savedBody').innerHTML=items.length?'<p style="color:var(--muted);margin-bottom:12px;font-size:.9375rem">Saved on this device only.</p>'+items.map(function(d){return '<div class="doc" style="padding:14px 0"><div class="doc-ico" aria-hidden="true"><svg class="ico"><use href="#i-doc"/></svg></div><div><h3 style="font-size:.9375rem"><a href="#/forms?c='+encodeURIComponent(d.c)+'" data-closesaved>'+esc(d.t)+'</a></h3><div class="meta">'+esc(d.c)+' · '+esc(d.ty)+'</div></div><button class="icon-btn" type="button" data-unsave="'+esc(d.id)+'" aria-label="Remove '+esc(d.t)+' from saved"><svg class="ico ico-sm"><use href="#i-x"/></svg></button></div>'}).join(''):'<div class="empty"><svg class="ico" style="margin:0 auto 10px;width:32px;height:32px" aria-hidden="true"><use href="#i-star"/></svg><p><b style="color:var(--ink)">Nothing saved yet</b></p><p style="margin:6px 0 16px">Select the star next to any form or publication to keep it here.</p><a class="btn btn-primary" href="#/forms" data-closesaved>Browse forms</a></div>'}
+$('#savedBody').addEventListener('click',function(e){var u=e.target.closest('[data-unsave]');if(u){toggleSave(u.getAttribute('data-unsave'));renderSaved();renderDocs();var f=$('#savedBody button,#savedBody a');if(f)f.focus()}if(e.target.closest('[data-closesaved]'))$('#savedDlg').close()});
+
+/* ---------- Documents ---------- */
+var CATS=['All','Charter & bylaws','Mergers','Notices','Bulletins','Laws & rules','Reports','Press','Consumer'];
+var docState={cat:'All'};
+function renderDocs(){
+  $('#docCats').innerHTML=CATS.map(function(c){return '<button class="chip" type="button" aria-pressed="'+(c===docState.cat)+'" data-cat="'+esc(c)+'">'+esc(c==='All'?'All categories':c)+'</button>'}).join('');
+  var q=$('#docQ').value.trim().toLowerCase(),srt=$('#docSort').value;
+  var list=DOCS.filter(function(d){return (docState.cat==='All'||d.c===docState.cat)&&(!q||(d.t+' '+d.c).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return srt==='az'?a.t.localeCompare(b.t):b.d.localeCompare(a.d)});
+  $('#docCount').textContent=list.length+(list.length===1?' document':' documents')+(docState.cat!=='All'?' in '+docState.cat:'');
+  $('#docList').innerHTML=list.length?list.map(function(d){var s=isSaved(d.id);return '<div class="doc"><div class="doc-ico" aria-hidden="true"><svg class="ico"><use href="#i-doc"/></svg></div><div><h3><a href="'+(safeUrl(d.url)?esc(safeUrl(d.url))+'" target="_blank" rel="noopener':'#/forms" onclick="return false')+'">'+esc(tx(d,'t'))+'</a></h3><div class="meta"><span class="tag">'+esc(d.c)+'</span><span>'+esc(d.ty)+', '+esc(d.sz)+'</span><span>Updated <time datetime="'+esc(d.d)+'">'+fmt(d.d)+'</time></span></div></div><div class="doc-actions"><button class="icon-btn star" type="button" data-save="'+esc(d.id)+'" aria-pressed="'+s+'" aria-label="Save '+esc(d.t)+'"><svg class="ico"><use href="#i-star"/></svg></button><button class="btn btn-ghost btn-sm" type="button" data-dl="'+esc(d.id)+'"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-dl"/></svg>'+(d.ty==='Online'||d.ty==='Web'?'Open':'Download')+'<span class="sr-only"> '+esc(d.t)+'</span></button></div></div>'}).join(''):'<p class="empty">No documents match "'+esc(q)+'". <button class="btn-text" type="button" id="docReset">Show all documents</button></p>';
+}
+$('#docCats').addEventListener('click',function(e){var b=e.target.closest('[data-cat]');if(!b)return;docState.cat=b.getAttribute('data-cat');renderDocs();var nb=$('[data-cat="'+docState.cat.replace(/"/g,'\\"')+'"]');if(nb)nb.focus()});
+$('#docQ').addEventListener('input',renderDocs);$('#docSort').addEventListener('change',renderDocs);
+$('#docList').addEventListener('click',function(e){var s=e.target.closest('[data-save]');if(s){var id=s.getAttribute('data-save');toggleSave(id);s.setAttribute('aria-pressed',String(isSaved(id)))}var d=e.target.closest('[data-dl]');if(d){var doc=DOCS.filter(function(x){return x.id===d.getAttribute('data-dl')})[0];if(doc&&safeUrl(doc.url))window.open(safeUrl(doc.url),'_blank','noopener');else toast('This file is not available online yet. Call 512-837-9236 for a copy.')}if(e.target.id==='docReset'){$('#docQ').value='';docState.cat='All';renderDocs()}});
+
+/* ---------- Public API Helper (MySQL server with static preview fallback) ---------- */
+function pubPost(url,payload){
+  if(IS_PREVIEW)return Promise.reject(new Error('preview'));
+  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-CUD':'1'},body:JSON.stringify(payload)}).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||'Request failed');return j});
+  });
+}
+
+/* ---------- Rules ---------- */
+function renderRules(){
+  $('#ruleList').innerHTML=RULES.map(function(r){var left=days(r.close),total=Math.max(1,Math.round((pd(r.close)-pd(r.open))/864e5)),pct=Math.min(100,Math.max(0,Math.round((total-left)/total*100)));
+    return '<article class="card rule"><div><div class="meta"><span class="tag info">'+esc(r.cite)+'</span><span>'+(+r.comments||0)+' comments received</span></div><h3>'+esc(tx(r,'title'))+'</h3><p>'+esc(tx(r,'sum'))+'</p><p style="margin-top:10px;font-size:.875rem">Comment period: '+fmt(r.open)+' to <b style="color:var(--ink)">'+fmt(r.close)+'</b></p><div class="meter" role="img" aria-label="'+pct+'% of the comment period has passed"><i style="width:'+pct+'%"></i></div><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-cmt="'+esc(r.id)+'">Submit a comment<span class="sr-only"> on '+esc(r.cite)+'</span></button><button class="btn btn-ghost btn-sm" type="button" data-dl-rule="'+esc(r.id)+'">Read proposal (PDF)</button></div></div><div class="countdown"><b>'+left+'</b><span>'+(left===1?'day left':'days left')+'</span></div></article>'}).join('');
+}
+var cmtRule=null;
+$('#ruleList').addEventListener('click',function(e){var b=e.target.closest('[data-cmt]');if(b){cmtRule=RULES.filter(function(r){return r.id===b.getAttribute('data-cmt')})[0];$('#cmtRule').innerHTML='<b>'+esc(cmtRule.cite)+'</b>: '+esc(cmtRule.title)+'. Comments close '+fmtL(cmtRule.close)+'.';openDlg('cmtDlg',b)}var dl=e.target.closest('[data-dl-rule]');if(dl){var rr=RULES.filter(function(r){return r.id===dl.getAttribute('data-dl-rule')})[0];if(rr&&safeUrl(rr.url))window.open(safeUrl(rr.url),'_blank','noopener');else window.open('uploads/cud-meeting-packet-sample.pdf','_blank','noopener')}});
+function fieldErr(input,errEl,msg){input.setAttribute('aria-invalid',msg?'true':'false');errEl.innerHTML=msg?'<svg class="ico ico-sm" aria-hidden="true"><use href="#i-alert"/></svg>'+esc(msg):'';return !msg}
+$('#cmtForm').addEventListener('submit',function(e){e.preventDefault();var form=this;var nm=$('#cmtName').value.trim(),org=$('#cmtOrg').value.trim(),txt=$('#cmtText').value.trim();
+  var a=fieldErr($('#cmtName'),$('#cmtNameErr'),nm?'':'Enter your name');var b=fieldErr($('#cmtText'),$('#cmtTextErr'),txt.length<10?'Enter a comment of at least 10 characters':'');if(!a||!b){(a?$('#cmtText'):$('#cmtName')).focus();return}
+  pubPost('/api/rules/comment',{ruleId:cmtRule.id,name:nm,org:org,comment:txt}).then(function(res){cmtRule.comments=res.comments}).catch(function(){cmtRule.comments++}).then(function(){renderRules();$('#cmtDlg').close();form.reset();toast('Thank you. Your comment on '+cmtRule.cite+' was received.')});
+});
+
+/* ---------- Alerts ---------- */
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)}
+$('#alForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#alEmail').value.trim();if(!fieldErr($('#alEmail'),$('#alErr'),!v?'Enter your email address':!validEmail(v)?'Enter an email address like name@example.com':'')){$('#alEmail').focus();return}
+  var topics=$$('#alForm input[name=t]:checked').map(function(x){return x.value}),freq=$('#alFreq').value;
+  pubPost('/api/subscriptions',{email:v,topics:topics,frequency:freq}).catch(function(){}).then(function(){$('#alertsDlg').close();toast('Subscribed to '+topics.length+' topic'+(topics.length===1?'':'s')+' for '+v+'.')});
+});
+$('#footSub').addEventListener('submit',function(e){e.preventDefault();var form=this,v=$('#footEmail').value.trim();if(!validEmail(v)){openDlg('alertsDlg',$('#footEmail'));$('#alEmail').value=v;return}
+  pubPost('/api/subscriptions',{email:v,topics:['rules','bulletins','meetings','press'],frequency:'As soon as posted'}).catch(function(){}).then(function(){toast('Subscribed '+v+' to CUD email updates.');form.reset()});
+});
+
+/* ---------- FAQ ---------- */
+function renderFaq(){var q=$('#faqQ').value.trim().toLowerCase();var n=0;
+  $('#faqList').innerHTML=FAQ.map(function(f){var es=lang==='es'&&f[2],fq=es?f[2]:f[0],fa=es&&f[3]?f[3]:f[1];var hit=!q||(fq+' '+fa+' '+f[0]+' '+f[1]).toLowerCase().indexOf(q)>-1;if(hit)n++;return hit?'<details><summary>'+esc(fq)+'<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans">'+fa+'</div></details>':''}).join('')||'<p class="empty">No questions match. Try another word or <a href="#/complaint">visit Consumer Complaints</a>.</p>';
+  $('#faqCount').textContent=n+' of '+FAQ.length+' questions'}
+$('#faqQ').addEventListener('input',renderFaq);
+
+/* ---------- Complaint wizard (MySQL backed with local draft persistence) ---------- */
+$('#cuList').innerHTML=CUS.map(function(c){return '<option value="'+esc(c.name)+'">'+esc(c.city)+'</option>'}).join('');
+$('#topicChoices').innerHTML=TOPICS.map(function(t){return '<label class="choice"><input type="radio" name="topic" value="'+esc(t[0])+'"><span><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></span></label>'}).join('');
+var step=0,STEPS=5,blocked=false;
+var draft=store.get('draft',{});
+function saveDraft(){var f=$('#wiz');var d={step:step,cu:f.cu.value,contacted:(f.querySelector('[name=contacted]:checked')||{}).value||'',topic:(f.querySelector('[name=topic]:checked')||{}).value||'',desc:f.desc.value,date:f.date.value,amount:f.amount.value,want:f.want.value,name:f.name.value,email:f.email.value,phone:f.phone.value,address:f.address.value,lang:f.lang.value};store.set('draft',d);draft=d}
+function loadDraft(){var f=$('#wiz');if(!draft||!Object.keys(draft).length)return;['cu','desc','date','amount','want','name','email','phone','address','lang'].forEach(function(k){if(draft[k]&&f[k])f[k].value=draft[k]});['contacted','topic'].forEach(function(k){if(draft[k]){var r=f.querySelector('[name='+k+'][value="'+draft[k].replace(/"/g,'\\"')+'"]');if(r)r.checked=true}});step=Math.min(draft.step||0,STEPS-1);updCount();checkCu();contTip()}
+function findCu(v){v=v.trim().toLowerCase();return CUS.filter(function(c){return c.name.toLowerCase()===v})[0]}
+function checkCu(){var v=$('#wCu').value.trim(),c=findCu(v),box=$('#wCuCheck');blocked=false;
+  if(!v){box.innerHTML='';return}
+  if(c&&c.type==='Federal'){blocked=true;box.innerHTML='<div class="callout warn"><h3>'+esc(c.name)+' is federally chartered</h3><p>The National Credit Union Administration (NCUA) handles complaints about federal credit unions. File at <a href="https://mycreditunion.gov/consumer-assistance-center" rel="noopener">MyCreditUnion.gov</a> or call 1-800-755-1030.</p></div>'}
+  else if(c){box.innerHTML='<div class="callout ok"><h3>'+esc(c.name)+' is regulated by CUD</h3><p>Good news, we can review this complaint.</p></div>'}
+  else box.innerHTML='<div class="callout"><p>We could not match that name. You can continue, and an analyst will confirm who regulates it.</p></div>'}
+function contTip(){var v=(document.querySelector('[name=contacted]:checked')||{}).value;$('#wContTip').innerHTML=v==='No'?'<div class="callout" style="margin-top:4px"><h3>Tip: contact the credit union first</h3><p>Ask for their complaint or member services department and write down the date and who you spoke with. Many issues caused by error or misunderstanding are resolved voluntarily within a few days.</p></div>':''}
+function updCount(){var n=$('#wDesc').value.length;$('#wDescCount').textContent=n.toLocaleString()+' of 3,000 characters'}
+$('#wCu').addEventListener('change',function(){checkCu();saveDraft()});
+$('#wCu').addEventListener('input',function(){if(findCu(this.value))checkCu()});
+$('#wiz').addEventListener('change',function(e){if(e.target.name==='contacted')contTip();saveDraft()});
+$('#wDesc').addEventListener('input',function(){updCount();saveDraft()});
+function showStep(focus){
+  $$('#wiz fieldset[data-step]').forEach(function(f){f.hidden=+f.getAttribute('data-step')!==step});
+  if($('#compPrepBox'))$('#compPrepBox').hidden=step!==0||$('#wiz').hidden;
+  $$('#steps li').forEach(function(li,i){li.classList.toggle('done',i<step);if(i===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');li.setAttribute('aria-label',li.textContent+(i<step?', completed':i===step?', current step':''))});
+  $('#wBack').style.visibility=step?'visible':'hidden';
+  $('#wNext').innerHTML=step===STEPS-1?'Submit complaint':'Continue<svg class="ico ico-sm" aria-hidden="true"><use href="#i-chev"/></svg>';
+  if(step===STEPS-1)renderReview();
+  $('#errSum').hidden=true;
+  if(focus){var h=$('#wiz fieldset[data-step="'+step+'"] .step-h');h.focus();h.scrollIntoView({block:'center'})}
+}
+function renderReview(){var f=$('#wiz');var rows=[['Credit union',f.cu.value,0],['Contacted credit union',(f.querySelector('[name=contacted]:checked')||{}).value,0],['Topic',(f.querySelector('[name=topic]:checked')||{}).value,1],['What happened',f.desc.value,2],['Date',f.date.value?fmtL(f.date.value):'Not provided',2],['Amount',f.amount.value||'Not provided',2],['Outcome wanted',f.want.value||'Not provided',2],['Name',f.name.value,3],['Email',f.email.value,3],['Telephone',f.phone.value||'Not provided',3],['Mailing address',f.address.value||'Not provided',3],['Language',f.lang.value,3]];
+  $('#reviewBox').innerHTML='<dl>'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd style="display:flex;justify-content:space-between;gap:12px"><span style="white-space:pre-wrap">'+esc(r[1]||'')+'</span><button class="btn-text" type="button" data-goto="'+r[2]+'" style="min-height:0;padding:0">Change<span class="sr-only"> '+r[0]+'</span></button></dd>'}).join('')+'</dl>'}
+$('#reviewBox').addEventListener('click',function(e){var b=e.target.closest('[data-goto]');if(b){step=+b.getAttribute('data-goto');showStep(true)}});
+function validate(){var f=$('#wiz'),errs=[];
+  function chk(cond,input,errEl,msg){if(!fieldErr(input,errEl,cond?'':msg))errs.push([input.id,msg])}
+  if(step===0){chk(f.cu.value.trim(),f.cu,$('#wCuErr'),'Enter the name of the credit union');
+    var c=!!f.querySelector('[name=contacted]:checked');var r=f.querySelector('[name=contacted]');fieldErr(r,$('#wContErr'),c?'':'Choose whether you contacted the credit union');if(!c)errs.push([r.id||'',"Choose whether you contacted the credit union"]);
+    if(!errs.length&&blocked)errs.push(['wCu','CUD cannot review complaints about federal credit unions. Use the NCUA link above.'])}
+  if(step===1){var t=!!f.querySelector('[name=topic]:checked');fieldErr(f.querySelector('[name=topic]'),$('#wTopicErr'),t?'':'Choose a topic');if(!t)errs.push(['','Choose a topic'])}
+  if(step===2)chk(f.desc.value.trim().length>=20,f.desc,$('#wDescErr'),'Describe the problem in at least 20 characters');
+  if(step===3){chk(f.name.value.trim(),f.name,$('#wNameErr'),'Enter your full name');var em=f.email.value.trim();chk(validEmail(em),f.email,$('#wEmailErr'),em?'Enter an email address like name@example.com':'Enter your email address')}
+  if(step===4)chk($('#wCert').checked,$('#wCert'),$('#wCertErr'),'Confirm the information is true to continue');
+  if(errs.length){$('#errList').innerHTML=errs.map(function(e){return '<li><a href="#'+e[0]+'" data-f="'+e[0]+'">'+esc(e[1])+'</a></li>'}).join('');$('#errSum').hidden=false;$('#errSum').focus();return false}
+  $('#errSum').hidden=true;return true}
+$('#errList').addEventListener('click',function(e){var a=e.target.closest('[data-f]');if(!a)return;e.preventDefault();var id=a.getAttribute('data-f');var el=id?document.getElementById(id):$('#wiz fieldset[data-step="'+step+'"] input');if(el)el.focus()});
+$('#wBack').addEventListener('click',function(){if(step>0){step--;saveDraft();showStep(true)}});
+function showConfirmation(id){
+  var f=$('#wiz');
+  store.set('draft',{});draft={};f.reset();$('#wCuCheck').innerHTML='';$('#wContTip').innerHTML='';step=0;
+  f.hidden=true;$('#steps').hidden=true;if($('#compPrepBox'))$('#compPrepBox').hidden=true;
+  var nextHtml=(COMP_PAGE.nextSteps||[]).map(function(p){return '<li>'+esc(tx(p,'text')||p.text)+'</li>'}).join('');
+  $('#wDone').hidden=false;$('#wDone').innerHTML='<div class="card pad" style="border-color:var(--ok)"><div class="callout ok" style="margin-bottom:20px"><h2 tabindex="-1" id="doneH" style="font-size:1.375rem">Complaint received</h2><p>You will receive an email confirmation shortly. Keep this complaint tracking number:</p><p style="font-size:1.75rem;font-weight:700;color:var(--ink);letter-spacing:.02em;margin-top:6px">'+esc(id)+'</p></div><h3 style="font-size:1.0625rem;margin-bottom:8px">What Happens Next</h3><ul style="padding-left:18px;color:var(--muted);display:grid;gap:6px;margin-bottom:20px">'+nextHtml+'</ul><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#/status?id='+encodeURIComponent(id)+'">Track this complaint</a><button class="btn btn-ghost" type="button" id="printBtn">Print confirmation</button><button class="btn btn-text" type="button" id="newComp">Submit another complaint</button></div></div>';
+  $('#doneH').focus();
+}
+$('#wiz').addEventListener('submit',function(e){e.preventDefault();if(!validate())return;
+  if(step<STEPS-1){step++;saveDraft();showStep(true);return}
+  var f=$('#wiz');
+  var payload={cu:f.cu.value.trim(),contacted:(f.querySelector('[name=contacted]:checked')||{}).value||'Yes',topic:(f.querySelector('[name=topic]:checked')||{}).value||'General',desc:f.desc.value.trim(),date:f.date.value,amount:f.amount.value.trim(),want:f.want.value.trim(),name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),address:f.address.value.trim(),lang:f.lang.value};
+  var btn=$('#wNext');btn.disabled=true;
+  pubPost('/api/complaints',payload).then(function(res){
+    var subs=store.get('subs',{});subs[res.id]={cu:payload.cu,topic:payload.topic,filed:res.filed,stage:0,analyst:'Unassigned'};store.set('subs',subs);
+    showConfirmation(res.id);
+  }).catch(function(){
+    var subs=store.get('subs',{});var id='CUD-'+TODAY.getFullYear()+'-'+String(513+Object.keys(subs).length).padStart(4,'0');
+    var todayIso=TODAY.getFullYear()+'-'+String(TODAY.getMonth()+1).padStart(2,'0')+'-'+String(TODAY.getDate()).padStart(2,'0');
+    subs[id]={cu:payload.cu,topic:payload.topic,filed:todayIso,stage:0,analyst:'Unassigned'};store.set('subs',subs);
+    showConfirmation(id);
+  }).then(function(){btn.disabled=false});
+});
+$('#wDone').addEventListener('click',function(e){if(e.target.id==='printBtn')window.print();if(e.target.id==='newComp'){$('#wDone').hidden=true;$('#wiz').hidden=false;$('#steps').hidden=false;showStep(true)}});
+
+/* ---------- Status (MySQL backed with local fallback) ---------- */
+var STAGES=[['Received','We logged your complaint and emailed your tracking number.'],['Under review','A CUD analyst is reviewing your complaint (initial review within five business days).'],['Credit union response requested','CUD contacted the credit union and requested information and documentation to support its response.'],['Investigation & review','CUD is evaluating records from both parties (aiming to resolve within 50 days).'],['Closed','We sent your final outcome in writing via email.']];
+function renderStatusCard(id,r){
+  var stg=Math.min(4,Math.max(0,+r.stage||0));
+  $('#stOut').innerHTML='<div class="card pad"><div class="meta" style="margin-bottom:6px"><span class="tag '+(stg===4?'ok':'info')+'">'+STAGES[stg][0]+'</span><span>Filed '+fmt(r.filed)+'</span></div><h2 style="font-size:1.375rem">'+esc(id)+'</h2><p style="color:var(--muted)">'+esc(r.cu)+' · '+esc(r.topic||'')+' · Analyst: '+esc(r.analyst||'Assigned soon')+'</p><ol class="track">'+STAGES.map(function(s,i){return '<li class="'+(i<stg?'done':i===stg?'now':'')+'"'+(i===stg?' aria-current="step"':'')+'><span class="dot" aria-hidden="true">'+(i<stg?'<svg class="ico ico-sm"><use href="#i-check"/></svg>':'')+'</span><b>'+s[0]+'</b><span>'+s[1]+'</span><span class="sr-only">'+(i<stg?'Completed':i===stg?'Current stage':'Not started')+'</span></li>'}).join('')+'</ol></div>';
+}
+function lookupLocal(id){var subs=store.get('subs',{});return subs[id]||DEMO[id]}
+$('#stForm').addEventListener('submit',function(e){e.preventDefault();var id=$('#stId').value.trim().toUpperCase();
+  if(!fieldErr($('#stId'),$('#stErr'),!id?'Enter your tracking number':!/^CUD-\d{4}-\d{3,6}$/.test(id)?'Tracking numbers look like CUD-2026-0487':'')){$('#stId').focus();$('#stOut').innerHTML='';return}
+  if(IS_PREVIEW){
+    var loc=lookupLocal(id);
+    if(!loc){$('#stOut').innerHTML='<div class="callout warn"><h2 style="font-size:1.0625rem">We could not find '+esc(id)+'</h2><p>Check the number in your confirmation email. New complaints can take one business day to appear.</p></div>';return}
+    renderStatusCard(id,loc);return;
+  }
+  fetch('/api/complaints/status?id='+encodeURIComponent(id),{headers:{'X-CUD':'1'}}).then(function(r){
+    if(!r.ok)throw new Error('notfound');return r.json();
+  }).then(function(rec){renderStatusCard(id,rec)}).catch(function(){
+    var loc=lookupLocal(id);
+    if(loc)return renderStatusCard(id,loc);
+    $('#stOut').innerHTML='<div class="callout warn"><h2 style="font-size:1.0625rem">We could not find '+esc(id)+'</h2><p>Check the number in your confirmation email. New complaints can take one business day to appear.</p></div>';
+  });
+});
+
+/* ---------- Helpful ---------- */
+$('#helpful').addEventListener('click',function(e){var b=e.target.closest('[data-helpful]');if(!b)return;$$('#helpful button').forEach(function(x){x.disabled=true});toast(b.getAttribute('data-helpful')==='yes'?'Thanks for your feedback.':'Thanks. We will use this to improve the page.')});
+
+/* ---------- Init ---------- */
+$$('svg.ico:not([role])').forEach(function(s){s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false')});
+applyPrefs();applyLang();renderComplaintPage();renderMeetings();buildIndex();renderCU();renderDocs();renderRules();renderEvents();renderFaq();updSavedCount();loadDraft();showStep(false);
+if(params().id){$('#stId').value=params().id;setTimeout(function(){$('#stForm').requestSubmit()},30)}
+window.addEventListener('hashchange',function(){var p=params();if(p.id){$('#stId').value=p.id;$('#stForm').requestSubmit()}});
+route();
+})();
+</script>
+</body>
+</html>

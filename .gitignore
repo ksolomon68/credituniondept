@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment & credentials (never commit secrets)
+.env
+.env.*
+!.env.example
+data/initial-admin-password.txt
+data/users.json
+data/anthropic-api-key.txt
+
+# Local runtime state & databases
+data/audit.log
+data/history/
+data/cud.sqlite3*
+data/complaints.json
+data/subscriptions.json
+data/rule-comments.json
+data/*.tmp
+
+# Local workspace drafts / archives
+_original/
+.claude/
+__pycache__/
+*.pyc
+keisha.png
+logo.png
+indexnew.html
+*.docx
+cud-customer-preview.zip

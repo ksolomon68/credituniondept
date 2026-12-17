@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUD Staff Portal</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f172b; --text:#1d293d; --muted:#475569; --faint:#64748b;
+  --brand:#0c2764; --brand-h:#163a86; --brand-soft:#e8eefb; --link:#0b4ea2; --on-brand:#fff;
+  --bg:#f6f8fb; --surface:#f1f5f9; --card:#ffffff; --border:#e2e8f0; --border-strong:#cbd5e1; --field:#6b7a8d;
+  --tx-red:#bf0d3e; --err:#b42318; --err-bg:#fef3f2; --ok:#166534; --ok-bg:#ecfdf3; --warn:#93370d; --warn-bg:#fffaeb; --info:#1e40af; --info-bg:#eff4ff; --violet:#5b21b6; --violet-bg:#f3efff;
+  --focus:#f59e0b; --shadow:0 10px 15px -3px rgba(15,23,43,.08),0 4px 6px -4px rgba(15,23,43,.08);
+  --sb:256px;
+}
+:root[data-theme="dark"]{
+  --ink:#eef2fb; --text:#d7deea; --muted:#a9b4c6; --faint:#94a3b8;
+  --brand:#b9cdfa; --brand-h:#d3e0ff; --brand-soft:#16213d; --link:#9ec1ff; --on-brand:#0b1220;
+  --bg:#0b1220; --surface:#0f1a2e; --card:#111d33; --border:#22314f; --border-strong:#33446a; --field:#7a8fbd;
+  --err:#ffb4ab; --err-bg:#3a1414; --ok:#86efac; --ok-bg:#0f2a1c; --warn:#fcd34d; --warn-bg:#2d2208; --info:#a5c3ff; --info-bg:#14213d; --violet:#c4b5fd; --violet-bg:#221a3d;
+  --shadow:0 10px 15px -3px rgba(0,0,0,.45);
+}
+:root[data-motion="reduce"] *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--root-fs,100%);scroll-padding-top:76px}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:.9375rem;line-height:1.55;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:var(--link);text-underline-offset:3px}
+h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;background:var(--brand);color:var(--on-brand);padding:12px 18px;border-radius:8px;z-index:1000;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.ico{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico-sm{width:16px;height:16px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid transparent;font-weight:700;font-size:.875rem;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--brand);color:var(--on-brand)}
+.btn-primary:hover{background:var(--brand-h)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--border-strong)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-danger{background:var(--card);color:var(--err);border-color:var(--err)}
+.btn-text{background:none;border:none;color:var(--link);font-weight:700;cursor:pointer;padding:6px 4px}
+.btn-sm{min-height:34px;padding:4px 12px;font-size:.8125rem}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid transparent;background:none;color:var(--ink);cursor:pointer;position:relative}
+.icon-btn:hover{background:var(--surface);border-color:var(--border)}
+.dotc{position:absolute;top:6px;right:6px;min-width:16px;height:16px;border-radius:8px;background:var(--tx-red);color:#fff;font-size:.625rem;font-weight:700;display:grid;place-items:center;padding:0 3px;border:2px solid var(--card)}
+
+/* Sign-in */
+.signin{position:fixed;inset:0;z-index:3000;background:var(--bg);display:grid;place-items:center;padding:20px}
+.signin[hidden]{display:none}
+.signin .card{max-width:420px;width:100%;padding:36px 32px;text-align:left}
+.seal{width:64px;height:64px;border-radius:50%;background:#fff;display:block;margin-bottom:20px}
+:root[data-theme="dark"] .seal{box-shadow:0 0 0 2px #fff}
+.signin h1{font-size:1.5rem;margin-bottom:6px}
+.signin p{color:var(--muted)}
+.warnbox{font-size:.8125rem;color:var(--muted);border-top:1px solid var(--border);margin-top:24px;padding-top:16px}
+
+/* Shell */
+.shell{display:grid;grid-template-columns:var(--sb) 1fr;min-height:100vh}
+.sb{background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb-brand{display:flex;align-items:center;gap:10px;padding:18px 18px 14px;text-decoration:none;color:var(--ink)}
+.sb-brand .seal{width:40px;height:40px;margin:0;flex-shrink:0}
+.sb-brand b{display:block;font-size:.9375rem;line-height:1.2}
+.sb-brand span{font-size:.75rem;color:var(--muted)}
+.flagrule{height:3px;background:linear-gradient(90deg,#0c2764 0 33%,#fff 33% 66%,var(--tx-red) 66%);border-bottom:1px solid var(--border)}
+.sb nav{padding:8px 10px;flex:1}
+.sb h2{font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:14px 10px 6px}
+.sb ul{list-style:none}
+.ni{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:8px;color:var(--text);text-decoration:none;font-weight:700;font-size:.875rem;position:relative}
+.ni:hover{background:var(--surface);color:var(--ink)}
+.ni[aria-current="page"]{background:var(--brand-soft);color:var(--brand)}
+.ni[aria-current="page"]::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--brand)}
+.ni .ico{color:var(--muted)}
+.ni[aria-current="page"] .ico{color:var(--brand)}
+.badge{margin-left:auto;font-size:.6875rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.badge.hot{background:var(--err-bg);color:var(--err);border-color:transparent}
+.sb-foot{border-top:1px solid var(--border);padding:12px 14px;display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:.75rem;display:grid;place-items:center;flex-shrink:0}
+.sb-foot b{display:block;font-size:.875rem;color:var(--ink)}
+.sb-foot span{font-size:.75rem;color:var(--muted)}
+
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top-row{display:flex;align-items:center;gap:8px;height:60px;padding:0 24px}
+.menu-btn{display:none}
+.cmd{display:flex;align-items:center;gap:10px;height:40px;flex:1;max-width:460px;padding:0 10px 0 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--card);color:var(--muted);cursor:pointer;text-align:left}
+.cmd:hover{border-color:var(--ink)}
+.kbd{margin-left:auto;font-size:.6875rem;border:1px solid var(--border-strong);border-radius:4px;padding:1px 6px;color:var(--muted);white-space:nowrap}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:4px}
+.env{font-size:.75rem;font-weight:700;color:var(--warn);background:var(--warn-bg);padding:3px 10px;border-radius:999px;margin-right:6px}
+
+main{padding:28px 24px 64px;max-width:1360px;width:100%;margin:0 auto}
+.pg{display:none}.pg.on{display:block}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ph h1{font-size:1.625rem}
+.ph p{color:var(--muted);margin-top:2px}
+.ph-actions{display:flex;gap:8px;flex-wrap:wrap}
+h1:focus{outline:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px}
+.pad{padding:20px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.card-h h2{font-size:1rem}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.kpi{padding:18px 20px}
+.kpi dt{font-size:.8125rem;color:var(--muted);font-weight:700}
+.kpi dd{font-size:1.875rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.2;margin-top:4px}
+.kpi .d{font-size:.8125rem;color:var(--muted);margin-top:2px;display:flex;gap:6px;align-items:center}
+.up{color:var(--err)}.down{color:var(--ok)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);white-space:nowrap}
+.tag i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.t-ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.t-warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.t-err{background:var(--err-bg);color:var(--err);border-color:transparent}
+.t-info{background:var(--info-bg);color:var(--info);border-color:transparent}
+.t-vio{background:var(--violet-bg);color:var(--violet);border-color:transparent}
+.list{list-style:none}
+.li{display:flex;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border)}
+.li:last-child{border-bottom:none}
+.li .grow{flex:1;min-width:0}
+.li b{color:var(--ink);display:block;font-size:.875rem}
+.li small{color:var(--muted);font-size:.8125rem;display:block}
+.li button.rowlink{background:none;border:none;text-align:left;cursor:pointer;flex:1;min-width:0;padding:0}
+.li button.rowlink:hover b{text-decoration:underline}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.8125rem}
+
+/* Toolbar + table */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:4px}
+label,.label{font-weight:700;color:var(--ink);font-size:.8125rem}
+.input{min-height:40px;padding:8px 12px;border:1px solid var(--field);border-radius:8px;background:var(--card);font-size:.875rem;width:100%}
+textarea.input{min-height:120px;resize:vertical;line-height:1.55}
+.input:focus{border-color:var(--brand);outline:3px solid var(--focus);outline-offset:1px}
+.input[aria-invalid="true"]{border-color:var(--err);border-width:2px}
+.err-msg{color:var(--err);font-weight:700;font-size:.8125rem}
+.err-msg:empty{display:none}
+.search{position:relative;flex:1;min-width:200px;max-width:340px}
+.search .ico{position:absolute;left:11px;top:10px;color:var(--muted)}
+.search input{padding-left:38px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:14px;overflow-x:auto}
+.tab{background:none;border:none;border-bottom:3px solid transparent;padding:10px 12px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center;min-height:44px}
+.tab[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+.tab .badge{margin:0}
+.bulk{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--brand);background:var(--brand-soft);border-radius:10px;margin-bottom:12px;flex-wrap:wrap}
+.bulk[hidden]{display:none}
+.tw{overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--surface);white-space:nowrap}
+th button{background:none;border:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+tbody tr:hover{background:var(--surface)}
+tbody tr.sel{background:var(--brand-soft)}
+tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cb{width:18px;height:18px;accent-color:var(--brand);cursor:pointer}
+.rowbtn{background:none;border:none;text-align:left;cursor:pointer;color:var(--ink);font-weight:700;padding:0;min-height:24px}
+.rowbtn:hover{text-decoration:underline}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+.prio{display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:.8125rem}
+.prio svg{width:14px;height:14px}
+.p-High{color:var(--err)}.p-Medium{color:var(--warn)}.p-Low{color:var(--muted)}
+.due-over{color:var(--err);font-weight:700}
+
+/* Drawer & dialogs */
+dialog{margin:auto;border:none;border-radius:16px;padding:0;background:var(--card);color:var(--text);box-shadow:0 25px 50px -12px rgba(0,0,0,.35);max-width:min(640px,calc(100vw - 24px));width:100%}
+dialog::backdrop{background:rgba(11,18,32,.5)}
+dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:0;max-width:min(560px,100vw);display:none;flex-direction:column}
+dialog.drawer[open]{display:flex}
+dialog.wide{max-width:min(980px,calc(100vw - 24px))}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.dh h2{font-size:1.125rem}
+.db{padding:20px;overflow:auto;flex:1}
+.df{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.meta-grid .field{margin:0}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:.875rem;margin-bottom:18px}
+.kv dt{color:var(--muted)}
+.kv dd{color:var(--ink)}
+.sec{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin:20px 0 10px}
+.tl{list-style:none;border-left:2px solid var(--border);margin-left:6px}
+.tl li{position:relative;padding:0 0 14px 18px;font-size:.875rem}
+.tl li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--brand)}
+.tl li.note::before{border-color:var(--violet)}
+.tl b{color:var(--ink)}
+.tl small{display:block;color:var(--muted);font-size:.75rem}
+.quote{background:var(--surface);border-radius:10px;padding:14px 16px;font-size:.875rem;white-space:pre-wrap}
+.cmd-dlg{margin-top:10vh;max-width:min(640px,calc(100vw - 24px))}
+.cmd-in{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--border)}
+.cmd-in input{flex:1;border:none;background:none;min-height:56px;font-size:1.0625rem;outline:none}
+.cmd-list{max-height:min(55vh,420px);overflow:auto;padding:8px}
+.cmd-g{font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;padding:10px 10px 4px}
+.cmd-i{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.cmd-i[aria-selected="true"],.cmd-i:hover{background:var(--brand-soft)}
+.cmd-i small{color:var(--muted);margin-left:auto;font-size:.75rem}
+.pop{position:absolute;right:0;top:48px;width:min(380px,calc(100vw - 24px));background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);z-index:60}
+.pop[hidden]{display:none}
+.notif{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);font-size:.875rem;text-align:left;width:100%;background:none;border-left:none;border-right:none;border-top:none;cursor:pointer}
+.notif:hover{background:var(--surface)}
+.notif.unread{background:var(--info-bg)}
+.notif b{color:var(--ink);display:block}
+.notif small{color:var(--muted)}
+
+/* Editor checks */
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+.score{display:flex;align-items:baseline;gap:8px}
+.score b{font-size:2rem;color:var(--ink);line-height:1}
+.gauge{height:8px;border-radius:4px;background:var(--border);overflow:hidden;margin:8px 0 4px}
+.gauge i{display:block;height:100%;border-radius:4px}
+.checks{list-style:none;display:grid;gap:8px;font-size:.8125rem}
+.checks li{display:flex;gap:8px;align-items:flex-start}
+.checks .ico{width:16px;height:16px;margin-top:2px}
+.c-ok{color:var(--ok)}.c-bad{color:var(--err)}.c-warn{color:var(--warn)}
+.flow{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:.75rem;font-weight:700;color:var(--muted)}
+.flow span{padding:3px 9px;border-radius:999px;border:1px solid var(--border)}
+.flow span.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.flow span.done{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+
+/* Upload */
+.drop{border:2px dashed var(--border-strong);border-radius:12px;padding:28px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface)}
+.drop.over{border-color:var(--brand);background:var(--brand-soft)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:.875rem;cursor:pointer;font-weight:400;color:var(--text)}
+.chk input{width:18px;height:18px;accent-color:var(--brand);margin-top:1px}
+
+/* Charts */
+.bars{display:flex;align-items:flex-end;gap:10px;height:200px;padding:10px 4px 0;border-bottom:1px solid var(--border-strong)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.bar i{display:block;width:100%;max-width:44px;background:var(--brand);border-radius:6px 6px 0 0}
+.bar.cur i{background:var(--tx-red)}
+.bar b{font-size:.75rem;color:var(--ink)}
+.bar-l{display:flex;gap:10px;padding:6px 4px 0}
+.bar-l span{flex:1;text-align:center;font-size:.75rem;color:var(--muted)}
+.hb{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;font-size:.8125rem;padding:6px 0}
+.hb .tr{height:10px;background:var(--surface);border-radius:5px;overflow:hidden}
+.hb .tr i{display:block;height:100%;background:var(--brand);border-radius:5px}
+.hb b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Pipeline */
+.pipe{display:flex;gap:4px}
+.pipe i{flex:1;height:6px;border-radius:3px;background:var(--border)}
+.pipe i.on{background:var(--brand)}
+
+/* Members */
+.mem{padding:16px;display:flex;gap:12px;align-items:flex-start}
+.mem b{color:var(--ink);display:block}
+.mem small{color:var(--muted);display:block;font-size:.8125rem}
+
+/* Chat */
+.chat{display:flex;flex-direction:column;height:min(62vh,560px)}
+.msgs{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:82%;padding:12px 14px;border-radius:12px;font-size:.875rem;white-space:pre-wrap;line-height:1.55}
+.msg.ai{background:var(--surface);border:1px solid var(--border);align-self:flex-start}
+.msg.me{background:var(--brand);color:var(--on-brand);align-self:flex-end}
+.chat form{display:flex;gap:8px;padding:14px;border-top:1px solid var(--border)}
+.prompts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pchip{border:1px solid var(--border-strong);background:var(--card);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.8125rem;cursor:pointer;color:var(--ink);min-height:36px}
+.pchip:hover{border-color:var(--ink)}
+
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:none;background:none;min-height:32px;padding:0 12px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.8125rem;color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--border)}
+.opt:last-child{border-bottom:none}
+.opt b{display:block;color:var(--ink)}
+.opt span{font-size:.8125rem;color:var(--muted)}
+.switch{position:relative;width:48px;height:28px;flex-shrink:0;border-radius:999px;border:none;background:var(--field);cursor:pointer}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch[aria-checked="true"]{background:var(--brand)}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+
+.toasts{position:fixed;bottom:20px;right:20px;z-index:4000;display:flex;flex-direction:column;gap:8px;width:min(420px,calc(100vw - 32px))}
+.toast{background:#0f172b;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;font-size:.875rem;animation:tin .2s ease-out}
+.toast button{margin-left:auto;background:none;border:none;color:#9ec1ff;font-weight:700;cursor:pointer}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scrim{display:none}
+
+.upl:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+
+/* Website editor */
+.sform{display:grid;gap:14px;padding:20px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f2 .wide{grid-column:1/-1}
+.hint{font-size:.8125rem;color:var(--muted);font-weight:400}
+.check-row{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--ink);font-size:.875rem;cursor:pointer}
+.items{display:grid;gap:8px}
+.item{border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.item[hidden]{display:none}
+.item>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;border-radius:10px}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary:hover{background:var(--surface)}
+.item>summary b{display:block;color:var(--ink);font-size:.875rem}
+.item>summary small{display:block;color:var(--muted);font-size:.8125rem}
+.item[open]>summary{border-bottom:1px solid var(--border);border-radius:10px 10px 0 0}
+.item .chev{margin-left:auto;color:var(--muted);transition:transform .15s}
+.item[open] .chev{transform:rotate(180deg)}
+.item-body{padding:16px}
+.item .item{background:var(--surface)}
+.item-acts{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:12px}
+.dot-dirty{width:8px;height:8px;border-radius:50%;background:var(--warn);display:inline-block}
+.sitebar{position:sticky;bottom:16px;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:12px 16px;border:1px solid var(--brand);background:var(--card);border-radius:12px;box-shadow:var(--shadow)}
+.sitebar[hidden]{display:none}
+.sitebar b{color:var(--ink);margin-right:auto}
+
+@media (max-width:1100px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .split,.editor{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .sb{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:200;transform:translateX(-100%);transition:transform .22s ease;visibility:hidden;box-shadow:var(--shadow)}
+  .sb.open{transform:none;visibility:visible}
+  .scrim.open{display:block;position:fixed;inset:0;background:rgba(11,18,32,.5);z-index:150}
+  .menu-btn{display:grid}
+  .top-row{padding:0 12px}
+  .cmd .lbl,.cmd .kbd,.env{display:none}
+  .cmd{flex:0 0 40px;width:40px;padding:0;justify-content:center;border-color:transparent;background:none}
+  main{padding:20px 16px 56px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)!important}
+  .meta-grid{grid-template-columns:1fr}
+  .f2{grid-template-columns:1fr}
+  .sform{padding:16px}
+  .item-body{padding:12px}
+  .search{max-width:none}
+  .tcards thead{display:none}
+  .tcards tr{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--border)}
+  .tcards td{border:none;padding:2px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .tcards td.c-cb{grid-row:span 6;align-items:flex-start;padding-top:4px}
+  .tcards td[data-label]::before{content:attr(data-label)": ";color:var(--muted);font-size:.75rem;font-weight:700}
+  .tcards td.c-main::before{content:none}
+  .hb{grid-template-columns:110px 1fr 32px}
+  .ph h1{font-size:1.375rem}
+  .kv{grid-template-columns:110px 1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20c0-2.9-1.8-5.3-4.4-6.1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-eq" viewBox="0 0 24 24"><path d="M6 10h12M6 14h12"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-upl" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></symbol>
+</svg>
+
+<!-- Sign in -->
+<div class="signin" id="signin" role="dialog" aria-modal="true" aria-labelledby="siH">
+  <div class="card">
+    <img class="seal" src="assets/texas-seal.png" alt="" width="64" height="64">
+    <h1 id="siH">CUD Staff Portal</h1>
+    <p style="margin-bottom:24px">Sign in with your staff account.</p>
+    <form id="siForm" novalidate>
+      <div class="field" style="margin-bottom:14px"><label for="siUser">Username</label><input class="input" id="siUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" style="min-height:44px"></div>
+      <div class="field" style="margin-bottom:8px"><label for="siPass">Password</label><input class="input" id="siPass" name="password" type="password" autocomplete="current-password" style="min-height:44px"></div>
+      <p class="err-msg" id="siErr" role="alert" style="margin-bottom:10px"></p>
+      <button class="btn btn-primary" type="submit" id="siBtn" style="width:100%;min-height:48px"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-lock"/></svg>Sign in</button>
+    </form>
+    <p class="warnbox">This is a State of Texas information system. Use is monitored and limited to authorized personnel.</p>
+    <p style="margin-top:12px;font-size:.875rem"><a href="index.html">Back to public website</a></p>
+  </div>
+</div>
+
+<div class="shell" id="shell" inert>
+  <aside class="sb" id="sb" aria-label="Portal navigation">
+    <a class="sb-brand" href="#dash"><img class="seal" src="assets/texas-seal.png" alt="" width="40" height="40"><span><b>CUD Staff Portal</b><span>Credit Union Department</span></span></a>
+    <div class="flagrule" aria-hidden="true"></div>
+    <nav aria-label="Main"><div id="sbNav"></div></nav>
+    <div class="sb-foot"><span class="av" aria-hidden="true" id="meAv"></span><span style="flex:1;min-width:0"><b id="meName"></b><span>Staff Portal</span></span><button class="icon-btn" type="button" id="signOut" aria-label="Sign out"><svg class="ico ico-sm"><use href="#i-out"/></svg></button></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div style="min-width:0">
+    <header class="top">
+      <div class="top-row">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sb"><svg class="ico"><use href="#i-menu"/></svg></button>
+        <button class="cmd" id="cmdBtn" type="button" aria-label="Search and commands" aria-keyshortcuts="Control+K"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="lbl">Search cases, documents, or jump to...</span><span class="kbd" aria-hidden="true">Ctrl K</span></button>
+        <div class="top-r">
+          <span class="env" id="envBadge">MySQL ready</span>
+          <div style="position:relative">
+            <button class="icon-btn" id="newBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="newPop" aria-label="Create new"><svg class="ico"><use href="#i-plus"/></svg></button>
+            <div class="pop" id="newPop" hidden style="width:240px;padding:6px">
+              <button class="notif" type="button" data-new="post"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pen"/></svg>New announcement</button>
+              <button class="notif" type="button" data-new="doc"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-upl"/></svg>Upload document</button>
+              <button class="notif" type="button" data-new="case"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-inbox"/></svg>Log phone complaint</button>
+              <button class="notif" type="button" data-new="event" style="border-bottom:none"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-cal"/></svg>Schedule meeting</button>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="icon-btn" id="bellBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="bellPop" aria-label="Notifications"><svg class="ico"><use href="#i-bell"/></svg><span class="dotc" id="bellCount" aria-hidden="true">3</span></button>
+            <div class="pop" id="bellPop" hidden>
+              <div class="dh" style="padding:12px 16px"><h2 style="font-size:.9375rem">Notifications</h2><button class="btn-text" type="button" id="readAll">Mark all read</button></div>
+              <div id="notifList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+    <!-- DASHBOARD -->
+    <section class="pg" id="pg-dash" aria-labelledby="h-dash" data-title="Dashboard">
+      <div class="ph"><div><h1 id="h-dash" tabindex="-1">Good morning, Jordan</h1><p>Friday, October 23, 2026. Here is what needs your attention.</p></div><div class="ph-actions"><button class="btn btn-ghost" type="button" data-go="reports"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-chart"/></svg>Reports</button><button class="btn btn-primary" type="button" data-new="post"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New announcement</button></div></div>
+      <dl class="grid g4 kpis" style="margin-bottom:16px" id="dashKpis"></dl>
+      <div class="grid split" style="margin-bottom:16px">
+        <div class="card">
+          <div class="card-h"><h2>My work queue</h2><button class="btn-text" type="button" data-go="cases">All cases</button></div>
+          <ul class="list" id="queue"></ul>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Deadlines</h2><button class="btn-text" type="button" data-go="meetings">Calendar</button></div>
+          <ul class="list" id="deadlines"></ul>
+        </div>
+      </div>
+      <div class="grid g3">
+        <div class="card"><div class="card-h"><h2>Awaiting your review</h2><button class="btn-text" type="button" data-go="content">Content</button></div><ul class="list" id="reviewList"></ul></div>
+        <div class="card"><div class="card-h"><h2>Accessibility health</h2><button class="btn-text" type="button" data-go="docs">Documents</button></div><div class="pad" id="a11yHealth"></div></div>
+        <div class="card"><div class="card-h"><h2>Recent activity</h2><button class="btn-text" type="button" data-go="audit">Audit log</button></div><ul class="list" id="recent"></ul></div>
+      </div>
+    </section>
+
+    <!-- CASES -->
+    <section class="pg" id="pg-cases" aria-labelledby="h-cases" data-title="Complaints">
+      <div class="ph"><div><h1 id="h-cases" tabindex="-1">Complaints</h1><p>Consumer complaints about state-chartered credit unions. Target: review within 5 business days, resolve within 50 days.</p></div><div class="ph-actions"><button class="btn btn-ghost" type="button" id="caseCsv"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-dl"/></svg>Export CSV</button><button class="btn btn-primary" type="button" data-new="case"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Log complaint</button></div></div>
+      <div class="tabs" role="tablist" aria-label="Case views" id="caseTabs"></div>
+      <div class="toolbar">
+        <div class="search"><label for="caseQ" class="sr-only">Search complaints</label><svg class="ico ico-sm" aria-hidden="true"><use href="#i-search"/></svg><input class="input" id="caseQ" type="search" placeholder="Search ID, credit union, member"></div>
+        <label for="casePrio" class="sr-only">Priority</label><select class="input" id="casePrio" style="width:auto"><option value="">Any priority</option><option>High</option><option>Medium</option><option>Low</option></select>
+        <label for="caseAsg" class="sr-only">Assignee</label><select class="input" id="caseAsg" style="width:auto"><option value="">Anyone</option></select>
+        <label for="caseTopic" class="sr-only">Topic</label><select class="input" id="caseTopic" style="width:auto"><option value="">Any topic</option></select>
+      </div>
+      <div class="bulk" id="bulk" hidden role="region" aria-label="Bulk actions">
+        <b id="bulkN" style="color:var(--ink)"></b>
+        <label for="bulkAsg" class="sr-only">Assign selected to</label><select class="input" id="bulkAsg" style="width:auto;min-height:34px"><option value="">Assign to...</option></select>
+        <label for="bulkSt" class="sr-only">Set status of selected</label><select class="input" id="bulkSt" style="width:auto;min-height:34px"><option value="">Set status...</option></select>
+        <button class="btn btn-primary btn-sm" type="button" id="bulkApply">Apply</button>
+        <button class="btn-text" type="button" id="bulkClear">Clear selection</button>
+      </div>
+      <p id="caseCount" role="status" aria-live="polite" style="color:var(--muted);font-size:.875rem;margin-bottom:8px"></p>
+      <div class="tw"><table class="tcards"><caption class="sr-only">Complaints. Sortable columns have buttons in their headers.</caption>
+        <thead><tr><th scope="col" style="width:40px"><input type="checkbox" class="cb" id="cbAll" aria-label="Select all visible complaints"></th><th scope="col"><button type="button" data-cs="id">Case</button></th><th scope="col"><button type="button" data-cs="cu">Credit union</button></th><th scope="col">Topic</th><th scope="col"><button type="button" data-cs="prioN">Priority</button></th><th scope="col">Status</th><th scope="col">Assignee</th><th scope="col"><button type="button" data-cs="due">Due</button></th></tr></thead>
+        <tbody id="caseBody"></tbody></table></div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="pg" id="pg-content" aria-labelledby="h-content" data-title="Content">
+      <div class="ph"><div><h1 id="h-content" tabindex="-1">Announcements and pages</h1><p>Every item goes Draft, then Review, then Scheduled or Published. Two-person approval is required.</p></div><div class="ph-actions"><button class="btn btn-primary" type="button" data-new="post"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New announcement</button></div></div>
+      <div class="tabs" role="tablist" aria-label="Content status" id="ctTabs"></div>
+      <div class="card"><ul class="list" id="ctList"></ul></div>
+    </section>
+
+    <!-- DOCS -->
+    <section class="pg" id="pg-docs" aria-labelledby="h-docs" data-title="Documents">
+      <div class="ph"><div><h1 id="h-docs" tabindex="-1">Documents and PDFs</h1><p>Every file must pass Section 508 checks before it can be published.</p></div><div class="ph-actions"><button class="btn btn-ghost" type="button" id="scanAll"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Re-check all</button><button class="btn btn-primary" type="button" data-new="doc"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-upl"/></svg>Upload</button></div></div>
+      <dl class="grid g4 kpis" style="margin-bottom:16px" id="docKpis"></dl>
+      <div class="toolbar">
+        <div class="search"><label for="docQ" class="sr-only">Search documents</label><svg class="ico ico-sm" aria-hidden="true"><use href="#i-search"/></svg><input class="input" id="docQ" type="search" placeholder="Search documents"></div>
+        <label for="docSt" class="sr-only">508 status</label><select class="input" id="docSt" style="width:auto"><option value="">Any 508 status</option><option>Passes</option><option>Needs fixes</option><option>Not checked</option></select>
+      </div>
+      <div class="tw"><table class="tcards"><caption class="sr-only">Documents</caption><thead><tr><th scope="col">Document</th><th scope="col">Category</th><th scope="col">Section 508</th><th scope="col">Size</th><th scope="col">Updated</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="docBody"></tbody></table></div>
+    </section>
+
+    <!-- RULES -->
+    <section class="pg" id="pg-rules" aria-labelledby="h-rules" data-title="Rulemaking">
+      <div class="ph"><div><h1 id="h-rules" tabindex="-1">Rulemaking tracker</h1><p>From draft to adoption, with Texas Register and comment deadlines.</p></div></div>
+      <div class="card"><ul class="list" id="ruleList"></ul></div>
+    </section>
+
+    <!-- MEETINGS -->
+    <section class="pg" id="pg-meetings" aria-labelledby="h-meet" data-title="Meetings">
+      <div class="ph"><div><h1 id="h-meet" tabindex="-1">Meetings and calendar</h1><p>Open Meetings Act notice deadlines are calculated for you.</p></div><div class="ph-actions"><button class="btn btn-primary" type="button" data-new="event"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Schedule meeting</button></div></div>
+      <div class="grid split">
+        <div class="card"><div class="card-h"><h2>Upcoming</h2></div><ul class="list" id="meetList"></ul></div>
+        <div class="card"><div class="card-h"><h2>Notice deadline calculator</h2></div>
+          <form class="pad" id="calc" onsubmit="return false">
+            <div class="field" style="margin-bottom:12px"><label for="calcDate">Meeting date and time</label><input class="input" type="datetime-local" id="calcDate" value="2026-12-04T09:00"></div>
+            <div id="calcOut" aria-live="polite"></div>
+            <p style="font-size:.75rem;color:var(--muted);margin-top:12px">Confirm deadlines with General Counsel. Texas Register filing lead times can differ from on-site posting.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMISSION -->
+    <section class="pg" id="pg-comm" aria-labelledby="h-comm" data-title="Commission">
+      <div class="ph"><div><h1 id="h-comm" tabindex="-1">Credit Union Commission</h1><p>Nine members: four from the credit union industry, five from the public. Terms are staggered six-year terms.</p></div></div>
+      <div id="termAlert"></div>
+      <div class="grid g3" id="memGrid"></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="pg" id="pg-reports" aria-labelledby="h-rep" data-title="Reports">
+      <div class="ph"><div><h1 id="h-rep" tabindex="-1">Reports</h1><p>Complaint performance for legislative and Sunset reporting.</p></div><div class="ph-actions"><label for="repRange" class="sr-only">Date range</label><select class="input" id="repRange" style="width:auto"><option value="6">Last 6 months</option><option value="12">Last 12 months</option></select><button class="btn btn-ghost" type="button" id="repCsv"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-dl"/></svg>Export CSV</button></div></div>
+      <dl class="grid g4 kpis" style="margin-bottom:16px" id="repKpis"></dl>
+      <div class="grid split">
+        <div class="card"><div class="card-h"><h2 id="volH">Complaints received by month</h2><button class="btn-text" type="button" id="tblToggle" aria-expanded="false" aria-controls="volTable">Show as table</button></div><div class="pad"><div id="volChart" role="img"></div><table id="volTable" hidden style="margin-top:12px"></table></div></div>
+        <div class="card"><div class="card-h"><h2>By topic, open and closed</h2></div><div class="pad" id="topicChart"></div></div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="pg" id="pg-audit" aria-labelledby="h-audit" data-title="Audit log">
+      <div class="ph"><div><h1 id="h-audit" tabindex="-1">Audit log</h1><p>Every change is recorded and kept per the agency records retention schedule.</p></div></div>
+      <div class="tw"><table class="tcards"><caption class="sr-only">Audit log</caption><thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Item</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+    </section>
+
+    <!-- ASSISTANT -->
+    <section class="pg" id="pg-ai" aria-labelledby="h-ai" data-title="Drafting assistant">
+      <div class="ph"><div><h1 id="h-ai" tabindex="-1">Drafting assistant</h1><p>Starts drafts in plain language. A staff member must review everything before it is published or sent.</p></div></div>
+      <div class="prompts" id="prompts"></div>
+      <div class="card chat"><div class="msgs" id="msgs" tabindex="0" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <form id="chatForm"><label for="chatIn" class="sr-only">Message</label><input class="input" id="chatIn" placeholder="Ask for a draft, summary or plain-language rewrite" autocomplete="off"><button class="btn btn-primary" type="submit"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Send</button></form></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="pg" id="pg-settings" aria-labelledby="h-set" data-title="Settings">
+      <div class="ph"><div><h1 id="h-set" tabindex="-1">Settings</h1><p>Your preferences and team permissions.</p></div></div>
+      <div class="grid g2">
+        <div class="card"><div class="card-h"><h2>Display</h2></div>
+          <div class="opt"><div><b id="s1">Theme</b><span>Light, dark or match device.</span></div><div class="seg" role="group" aria-labelledby="s1" data-pref="theme"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div></div>
+          <div class="opt"><div><b id="s2">Text size</b><span>Applies to the whole portal.</span></div><div class="seg" role="group" aria-labelledby="s2" data-pref="size"><button type="button" data-v="100">100%</button><button type="button" data-v="115">115%</button><button type="button" data-v="130">130%</button></div></div>
+          <div class="opt"><div><b id="s3">Reduce motion</b><span>Turn off animations.</span></div><button class="switch" role="switch" aria-checked="false" aria-labelledby="s3" data-pref="motion"></button></div>
+        </div>
+        <div class="card"><div class="card-h"><h2>Notifications and security</h2></div>
+          <div class="opt"><div><b id="s4">Email me when a case is assigned</b><span>Sent to your agency inbox.</span></div><button class="switch" role="switch" aria-checked="true" aria-labelledby="s4"></button></div>
+          <div class="opt"><div><b id="s5">Daily SLA digest</b><span>Overdue and due-soon cases at 8 a.m.</span></div><button class="switch" role="switch" aria-checked="true" aria-labelledby="s5"></button></div>
+          <div class="opt"><div><b>Session timeout</b><span>Signs you out after 15 minutes idle, with a 2 minute warning.</span></div><button class="btn btn-ghost btn-sm" type="button" id="previewTimeout">Preview warning</button></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px"><div class="card-h"><h2>Roles and permissions</h2></div><div class="tw" style="border:none;border-radius:0 0 12px 12px"><table id="roleTable"><caption class="sr-only">What each role can do</caption></table></div></div>
+    </section>
+
+    <!-- WEBSITE EDITOR -->
+    <section class="pg" id="pg-site" aria-labelledby="h-site" data-title="Site editor">
+      <div class="ph"><div><h1 id="h-site" tabindex="-1">Site editor</h1><p>Edit what the public website shows, in English. Changes go live when you select Publish, and the Spanish site is translated for you.</p></div><div class="ph-actions"><button class="btn btn-ghost" type="button" id="siteEs"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-globe"/></svg>Update Spanish</button><a class="btn btn-ghost" href="index.html" target="_blank" rel="noopener"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-ext"/></svg>View website<span class="sr-only"> (opens in a new tab)</span></a></div></div>
+      <div class="tabs" role="tablist" aria-label="Website sections" id="siteTabs"></div>
+      <div id="sitePanel" role="tabpanel"></div>
+      <div class="sitebar" id="siteBar" role="region" aria-label="Publish changes" hidden><b id="siteBarT"></b><button class="btn btn-ghost" type="button" id="siteDiscard">Discard</button><button class="btn btn-primary" type="button" id="sitePub"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Publish to website</button></div>
+    </section>
+
+    <!-- WEBSITE HISTORY -->
+    <section class="pg" id="pg-sitehist" aria-labelledby="h-sitehist" data-title="Website history">
+      <div class="ph"><div><h1 id="h-sitehist" tabindex="-1">Website history</h1><p>Each time someone publishes, the version before it is kept. Restore one to undo a change.</p></div></div>
+      <div class="grid split">
+        <div class="card"><div class="card-h"><h2>Earlier versions</h2></div><ul class="list" id="histList"></ul></div>
+        <div class="card"><div class="card-h"><h2>Website activity</h2></div><ul class="list" id="actList"></ul></div>
+      </div>
+    </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Case drawer -->
+<dialog class="drawer" id="caseDlg" aria-labelledby="cdH"></dialog>
+
+<!-- Editor -->
+<dialog class="wide" id="edDlg" aria-labelledby="edH">
+  <form id="edForm" novalidate style="display:flex;flex-direction:column;max-height:92vh">
+    <div class="dh"><div><h2 id="edH">New announcement</h2><div class="flow" id="edFlow" style="margin-top:6px"></div></div><button class="icon-btn" type="button" data-close aria-label="Close editor"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="db editor">
+      <div>
+        <div class="field" style="margin-bottom:14px"><label for="edTitle">Title</label><input class="input" id="edTitle" aria-describedby="edTitleErr"><p class="err-msg" id="edTitleErr"></p></div>
+        <div class="field" style="margin-bottom:14px"><label for="edType">Type</label><select class="input" id="edType"><option>Press release</option><option>Consumer alert</option><option>Regulatory bulletin</option><option>Meeting notice</option><option>Web page</option></select></div>
+        <div class="field"><label for="edBody">Body</label><textarea class="input" id="edBody" style="min-height:260px" aria-describedby="edBodyErr"></textarea><p class="err-msg" id="edBodyErr"></p></div>
+        <div class="field" style="margin-top:14px;max-width:280px"><label for="edWhen">Publish on <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input class="input" type="datetime-local" id="edWhen"></div>
+      </div>
+      <aside aria-labelledby="qcH">
+        <div class="card pad" style="background:var(--surface)">
+          <h3 id="qcH" style="font-size:.9375rem;margin-bottom:10px">Plain language and accessibility</h3>
+          <div class="score"><b id="edGrade">0</b><span style="color:var(--muted);font-size:.8125rem">reading grade level</span></div>
+          <div class="gauge" aria-hidden="true"><i id="edGauge"></i></div>
+          <p style="font-size:.75rem;color:var(--muted);margin-bottom:14px">Target grade 8 or lower for public content.</p>
+          <ul class="checks" id="edChecks" aria-live="polite"></ul>
+          <button class="btn btn-ghost btn-sm" type="button" id="edFix" style="margin-top:14px;width:100%">Fix punctuation automatically</button>
+        </div>
+      </aside>
+    </div>
+    <div class="df"><button class="btn btn-ghost" type="button" id="edSave">Save draft</button><button class="btn btn-primary" type="submit" id="edSubmit">Submit for review</button></div>
+  </form>
+</dialog>
+
+<!-- Upload -->
+<dialog id="upDlg" aria-labelledby="upH">
+  <form id="upForm" novalidate>
+    <div class="dh"><h2 id="upH">Upload document</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="db">
+      <label class="drop" id="drop" for="upFile"><svg class="ico" style="margin:0 auto 8px;width:28px;height:28px" aria-hidden="true"><use href="#i-upl"/></svg><b style="color:var(--ink)">Drop a file here or browse</b><br><span style="font-size:.8125rem">PDF, DOCX or XLSX up to 25 MB</span><br><span id="upName" style="font-size:.875rem;color:var(--ink);font-weight:700"></span></label>
+      <input type="file" id="upFile" class="sr-only" accept=".pdf,.docx,.xlsx" aria-describedby="upFileErr">
+      <p class="err-msg" id="upFileErr" style="margin-top:6px"></p>
+      <div class="meta-grid" style="margin-top:16px">
+        <div class="field"><label for="upTitle">Document title</label><input class="input" id="upTitle" aria-describedby="upTitleErr"><p class="err-msg" id="upTitleErr"></p></div>
+        <div class="field"><label for="upCat">Category</label><select class="input" id="upCat"><option>Forms</option><option>Bulletins</option><option>Laws and rules</option><option>Reports</option><option>Consumer</option><option>Commission</option></select></div>
+      </div>
+      <fieldset><legend class="label" style="margin-bottom:8px">Author checklist (Section 508)</legend><div style="display:grid;gap:6px">
+        <label class="chk"><input type="checkbox" name="u508">Tagged PDF with correct reading order</label>
+        <label class="chk"><input type="checkbox" name="u508">Document title and language set in properties</label>
+        <label class="chk"><input type="checkbox" name="u508">Images have alt text, tables have header rows</label>
+        <label class="chk"><input type="checkbox" name="u508">No meaning conveyed by color alone</label>
+      </div></fieldset>
+    </div>
+    <div class="df"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Upload and check</button></div>
+  </form>
+</dialog>
+
+<!-- New case / event generic -->
+<dialog id="formDlg" aria-labelledby="fdH"><form id="fdForm" novalidate></form></dialog>
+
+<!-- Command palette -->
+<dialog class="cmd-dlg" id="cmdDlg" aria-label="Search and commands">
+  <div class="cmd-in"><svg class="ico" aria-hidden="true" style="color:var(--muted)"><use href="#i-search"/></svg><input id="cmdQ" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list" aria-label="Type a command or search" placeholder="Type a command or search" autocomplete="off"><span class="kbd">Esc</span></div>
+  <div class="cmd-list" id="cmdList" role="listbox" aria-label="Results"></div>
+</dialog>
+
+<!-- Timeout -->
+<dialog id="toDlg" role="alertdialog" aria-labelledby="toH" aria-describedby="toP" style="max-width:440px">
+  <div class="db"><h2 id="toH" style="font-size:1.125rem;margin-bottom:8px">Are you still there?</h2><p id="toP">For security, you will be signed out in <b id="toSec">2:00</b>. Unsaved changes will be kept as a draft.</p></div>
+  <div class="df"><button class="btn btn-ghost" type="button" id="toOut">Sign out now</button><button class="btn btn-primary" type="button" id="toStay">Stay signed in</button></div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k,d){try{var v=localStorage.getItem('cudp.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem('cudp.'+k,JSON.stringify(v))}catch(e){}}};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(msg,undo){var t=document.createElement('div');t.className='toast';t.innerHTML='<svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span>'+esc(msg)+'</span>'+(undo?'<button type="button">Undo</button>':'');if(undo)t.querySelector('button').onclick=function(){undo();t.remove()};$('#toasts').appendChild(t);setTimeout(function(){t.remove()},5000)}
+var TODAY=new Date();TODAY.setHours(0,0,0,0);
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function pd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmt(s){var d=pd(s);return MON[d.getMonth()]+' '+d.getDate()+(d.getFullYear()!==2026?', '+d.getFullYear():'')}
+function days(s){return Math.round((pd(s)-TODAY)/864e5)}
+function addDays(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function rel(n){return n<0?Math.abs(n)+(n===-1?' day overdue':' days overdue'):n===0?'Due today':n===1?'Due tomorrow':'Due in '+n+' days'}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function csv(rows){return rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')}).join('\n')}
+var ME='J. Williams';
+
+/* ---------- Data ---------- */
+var STAFF=['J. Williams','M. Ortiz','R. Chen','A. Patel','D. Nguyen','Unassigned'];
+var STATUSES=['New','Under review','Awaiting CU response','CU responded','Closed'];
+var STCLS={'New':'t-info','Under review':'t-vio','Awaiting CU response':'t-warn','CU responded':'t-info','Closed':'t-ok'};
+var PRN={High:3,Medium:2,Low:1};
+var CASES=[
+ ['CUD-2026-0512','Lone Star Community CU','Fees or charges','Maria G.','2026-10-23','New','High','Unassigned','Charged three overdraft fees for one transaction after opting out of overdraft coverage.'],
+ ['CUD-2026-0509','Alamo City Public Employees CU','Account access or closure','Terrence B.','2026-10-21','New','Medium','J. Williams','Account frozen for 12 days with no written notice. Direct deposit returned.'],
+ ['CUD-2026-0503','Gulf Coast Teachers CU','Loans and credit','Ana R.','2026-10-16','Under review','High','J. Williams','Vehicle repossessed while member says she was current on payments after a deferral.'],
+ ['CUD-2026-0498','North Texas Municipal CU','Privacy and records','Kevin L.','2026-10-12','Awaiting CU response','Medium','M. Ortiz','Requested account records twice in writing. No response after 30 days.'],
+ ['CUD-2026-0494','Permian Basin Energy CU','Deposits and transfers','Sandra P.','2026-10-08','Awaiting CU response','Low','R. Chen','Mobile check deposit held for 9 business days.'],
+ ['CUD-2026-0487','Lone Star Community CU','Account access or closure','James W.','2026-10-14','Under review','Medium','M. Ortiz','Account closed after a dispute with a branch employee. Member wants funds released.'],
+ ['CUD-2026-0482','Rio Grande Valley CU','Fraud or scams','Lucia M.','2026-09-29','CU responded','High','J. Williams','Member lost $2,400 after a text impersonating the credit union. Claim denied.'],
+ ['CUD-2026-0477','Brazos Valley Schools CU','Member service','Howard T.','2026-09-24','Under review','Low','A. Patel','Rude treatment at drive-through and refusal to cash a check.'],
+ ['CUD-2026-0471','Central Texas Telco CU','Fees or charges','Priya S.','2026-09-18','Awaiting CU response','Medium','D. Nguyen','Paper statement fee added without notice.'],
+ ['CUD-2026-0466','Hill Country Educators CU','Loans and credit','Robert D.','2026-09-11','CU responded','Medium','R. Chen','Loan payoff amount differs from quote by $312.'],
+ ['CUD-2026-0458','Concho Valley CU','Deposits and transfers','Emily F.','2026-09-02','Closed','Low','A. Patel','Wire transfer delayed two days.'],
+ ['CUD-2026-0451','Gulf Coast Teachers CU','Fees or charges','Carlos V.','2026-09-02','Closed','Medium','R. Chen','Annual fee charged on a closed credit card.'],
+ ['CUD-2026-0444','Coastal Bend Health CU','Privacy and records','Nina K.','2026-08-26','Closed','High','M. Ortiz','Statement mailed to former address after change of address was filed.'],
+ ['CUD-2026-0437','Panhandle Plains CU','Account access or closure','Gary H.','2026-08-19','Closed','Low','D. Nguyen','Debit card blocked while traveling.']
+].map(function(r){return {id:r[0],cu:r[1],topic:r[2],member:r[3],filed:r[4],status:r[5],prio:r[6],prioN:PRN[r[6]],asg:r[7],desc:r[8],due:addDays(r[4],r[5]==='New'?2:60),
+  log:[{t:'note',w:'System',d:r[4],m:'Complaint received through '+(r[0]==='CUD-2026-0509'?'phone':'online form')+'.'}].concat(r[5]!=='New'?[{t:'ev',w:r[7],d:addDays(r[4],1),m:'Acknowledged and assigned.'}]:[]).concat(r[5]==='Awaiting CU response'||r[5]==='CU responded'||r[5]==='Closed'?[{t:'ev',w:r[7],d:addDays(r[4],3),m:'Letter sent to credit union requesting response within 30 days.'}]:[]).concat(r[5]==='CU responded'||r[5]==='Closed'?[{t:'ev',w:'Credit union',d:addDays(r[4],20),m:'Response received with account history.'}]:[])}});
+CASES.forEach(function(c){if(c.status==='Under review')c.due=addDays(c.filed,30);if(c.id==='CUD-2026-0503')c.due='2026-10-22';if(c.id==='CUD-2026-0498')c.due='2026-10-20'});
+
+var CONTENT=[
+ {id:'p1',title:'Commissioner appointed to the Credit Union Commission',type:'Press release',status:'Published',author:'J. Williams',upd:'2026-10-02',body:'The Governor appointed a public member to the Credit Union Commission. The new commissioner will serve a term that ends in 2032.',views:1240},
+ {id:'p2',title:'Proposed amendments to 7 TAC §91.701, lending limits',type:'Regulatory bulletin',status:'Published',author:'A. Patel',upd:'2026-10-02',body:'The Commission proposed changes to member business lending limits. Comments are due November 16, 2026.',views:610},
+ {id:'p3',title:'Q3 2026 Commission meeting minutes',type:'Meeting notice',status:'Review',author:'D. Nguyen',upd:'2026-10-20',body:'Minutes of the September 2026 meeting of the Credit Union Commission, including actions on proposed rules and committee reports.'},
+ {id:'p4',title:'Holiday scams: protect your credit union account',type:'Consumer alert',status:'Draft',author:'J. Williams',upd:'2026-10-22',body:'Scammers often pretend to be your credit union and they may call, text, or email. Notwithstanding the aforementioned considerations, members are encouraged to exercise heightened vigilance in connection with unsolicited communications requesting authentication credentials.'},
+ {id:'p5',title:'Overdraft fee disclosure webinar, December 10',type:'Web page',status:'Scheduled',author:'R. Chen',upd:'2026-10-19',when:'2026-11-02T08:00',body:'Join CUD staff for a webinar on the proposed overdraft fee disclosure rule.'}
+];
+var DOCS=[
+ {n:'Application to Amend Bylaws',c:'Forms',s:'Passes',sz:'180 KB',u:'2026-08-12'},
+ {n:'Merger Plan and Application',c:'Forms',s:'Passes',sz:'620 KB',u:'2026-03-14'},
+ {n:'Regulatory Timeframes',c:'Laws and rules',s:'Needs fixes',sz:'320 KB',u:'2025-12-31',issue:'No tags, missing document title'},
+ {n:'Cybersecurity Resources',c:'Laws and rules',s:'Needs fixes',sz:'610 KB',u:'2026-04-22',issue:'2 images without alt text'},
+ {n:'Credit Union Statistics, Q2 2026',c:'Reports',s:'Passes',sz:'820 KB',u:'2026-09-30'},
+ {n:'Regulatory Bulletin RB 2026-03',c:'Bulletins',s:'Passes',sz:'310 KB',u:'2026-09-18'},
+ {n:'Commission Policy Manual',c:'Commission',s:'Not checked',sz:'2.1 MB',u:'2026-10-21'},
+ {n:'Fee and Penalty Matrix',c:'Laws and rules',s:'Passes',sz:'480 KB',u:'2026-01-15'},
+ {n:'A Guide to Consumer Assistance',c:'Consumer',s:'Passes',sz:'260 KB',u:'2026-02-10'},
+ {n:'Annual Financial Report, FY 2025',c:'Reports',s:'Passes',sz:'2.4 MB',u:'2025-11-15'}
+];
+var RULES=[
+ {cite:'7 TAC §91.701',t:'Loans: lending limits and participations',stage:3,next:'Comment period closes',d:'2026-11-16',cm:14},
+ {cite:'7 TAC §91.5001',t:'Overdraft and NSF fee disclosures',stage:3,next:'Comment period closes',d:'2026-11-30',cm:31},
+ {cite:'7 TAC §97.113',t:'Remote examination and records access',stage:3,next:'Comment period closes',d:'2026-10-30',cm:6},
+ {cite:'7 TAC §91.209',t:'Member business accounts, beneficial ownership',stage:1,next:'Commission approval to publish',d:'2026-12-04',cm:0},
+ {cite:'Chapter 95',t:'Four-year periodic rule review',stage:0,next:'Staff draft due to General Counsel',d:'2026-11-13',cm:0}
+];
+var STAGES=['Staff draft','Commission approval','Texas Register','Public comment','Adoption'];
+var MEET=[
+ {d:'2026-11-05',t:'Audit Committee meeting',time:'10:00',k:'Committee'},
+ {d:'2026-12-04',t:'Credit Union Commission quarterly meeting',time:'09:00',k:'Commission'},
+ {d:'2026-12-10',t:'Overdraft disclosure webinar',time:'14:00',k:'Outreach'},
+ {d:'2027-01-21',t:'New director orientation',time:'09:30',k:'Outreach'}
+];
+var MEMBERS=[['R. Castellano','Chair','Industry','2027-02-15'],['M. Thompson','Vice chair','Public','2029-02-15'],['J. Burgess','Member','Public','2027-02-15'],['S. Landry','Member','Industry','2029-02-15'],['P. Garrett','Member','Public','2031-02-15'],['K. Whitfield','Member','Industry','2031-02-15'],['L. Moreno','Member','Public','2029-02-15'],['T. Okafor','Member','Industry','2027-02-15'],['B. Delgado','Member','Public','2031-02-15']];
+var AUDIT=store.get('audit',null)||[
+ ['2026-10-23 08:42','J. Williams','Signed in','Portal'],['2026-10-22 16:10','J. Williams','Saved draft','Holiday scams: protect your credit union account'],['2026-10-22 11:05','M. Ortiz','Changed status to Awaiting CU response','CUD-2026-0498'],['2026-10-21 14:37','D. Nguyen','Uploaded','Commission Policy Manual'],['2026-10-20 09:12','D. Nguyen','Submitted for review','Q3 2026 Commission meeting minutes'],['2026-10-19 15:58','R. Chen','Scheduled','Overdraft fee disclosure webinar, December 10']
+];
+function audit(action,item){var d=new Date();var ts='2026-10-23 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');AUDIT.unshift([ts,ME,action,item]);store.set('audit',AUDIT.slice(0,80));if($('#pg-audit').classList.contains('on'))renderAudit();renderRecent()}
+
+/* ---------- Navigation ---------- */
+var NAV=[['Work',[['dash','Dashboard','i-grid'],['cases','Complaints','i-inbox'],['content','Content','i-pen'],['docs','Documents','i-doc']]],['Website',[['site','Site editor','i-globe'],['sitehist','Website history','i-clock']]],['Regulation',[['rules','Rulemaking','i-gavel'],['meetings','Meetings','i-cal'],['comm','Commission','i-users']]],['Insight',[['reports','Reports','i-chart'],['audit','Audit log','i-list'],['ai','Drafting assistant','i-spark'],['settings','Settings','i-gear']]]];
+function badges(){var open=CASES.filter(function(c){return c.status!=='Closed'}).length;var over=CASES.filter(function(c){return c.status!=='Closed'&&days(c.due)<0}).length;var rev=CONTENT.filter(function(c){return c.status==='Review'}).length;var fix=DOCS.filter(function(d){return d.s!=='Passes'}).length;return {cases:[open,over?'hot':''],content:[rev,''],docs:[fix,fix?'hot':'']}}
+function buildNav(cur){var b=badges();$('#sbNav').innerHTML=NAV.map(function(g){return '<h2>'+g[0]+'</h2><ul>'+g[1].map(function(n){var bd=b[n[0]];return '<li><a class="ni" href="#'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'><svg class="ico ico-sm" aria-hidden="true"><use href="#'+n[2]+'"/></svg>'+n[1]+(bd&&bd[0]?'<span class="badge '+bd[1]+'"><span class="sr-only">, </span>'+bd[0]+'<span class="sr-only">'+(n[0]==='cases'?' open':n[0]==='docs'?' need attention':' awaiting review')+'</span></span>':'')+'</a></li>'}).join('')+'</ul>'}).join('')}
+var cur='dash',firstRoute=true;
+function route(){var id=(location.hash||'#dash').slice(1).split('?')[0];if(!$('#pg-'+id))id='dash';cur=id;
+  $$('.pg').forEach(function(p){p.classList.toggle('on',p.id==='pg-'+id)});buildNav(id);closeSb();
+  document.title=$('#pg-'+id).getAttribute('data-title')+' | CUD Staff Portal';
+  ({dash:renderDash,cases:renderCases,content:renderContent,docs:renderDocs,rules:renderRules,meetings:renderMeet,comm:renderComm,reports:renderReports,audit:renderAudit,ai:renderAi,settings:renderSettings,site:renderSite,sitehist:renderSiteHist})[id]();
+  if(!firstRoute){window.scrollTo(0,0);$('#pg-'+id+' h1').focus()}firstRoute=false;
+  var q=(location.hash.split('?')[1]||'');if(q.indexOf('case=')===0)openCase(decodeURIComponent(q.slice(5)));
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){location.hash=g.getAttribute('data-go')}var n=e.target.closest('[data-new]');if(n){closePops();newItem(n.getAttribute('data-new'),n)}});
+
+/* Mobile sidebar */
+var sb=$('#sb'),menuBtn=$('#menuBtn');
+function openSb(){sb.classList.add('open');$('#scrim').classList.add('open');menuBtn.setAttribute('aria-expanded','true');var f=sb.querySelector('.ni');if(f)f.focus()}
+function closeSb(){if(!sb.classList.contains('open'))return;sb.classList.remove('open');$('#scrim').classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}
+menuBtn.addEventListener('click',openSb);$('#scrim').addEventListener('click',function(){closeSb();menuBtn.focus()});
+sb.addEventListener('keydown',function(e){if(e.key==='Escape'&&sb.classList.contains('open')){closeSb();menuBtn.focus()}});
+
+/* Popovers */
+function closePops(){$$('.pop').forEach(function(p){p.hidden=true});$$('[aria-haspopup]').forEach(function(b){b.setAttribute('aria-expanded','false')})}
+function togglePop(btn,pop){var open=pop.hidden;closePops();pop.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(open){var f=pop.querySelector('button');if(f)f.focus()}}
+$('#newBtn').addEventListener('click',function(e){e.stopPropagation();togglePop(this,$('#newPop'))});
+$('#bellBtn').addEventListener('click',function(e){e.stopPropagation();renderNotifs();togglePop(this,$('#bellPop'))});
+document.addEventListener('click',function(e){if(!e.target.closest('.pop'))closePops()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var open=$$('.pop').filter(function(p){return !p.hidden})[0];if(open){closePops();(open.id==='bellPop'?$('#bellBtn'):$('#newBtn')).focus()}}});
+
+/* Notifications */
+var NOTIFS=[{u:1,t:'2 complaints are past due',s:'CUD-2026-0503 and CUD-2026-0498',go:'cases'},{u:1,t:'Policy Manual has not passed 508 checks',s:'Uploaded by D. Nguyen, Oct 21',go:'docs'},{u:1,t:'3 Commission terms expire Feb 15, 2027',s:'Notify the Governor’s Appointments Office',go:'comm'},{u:0,t:'Q3 minutes submitted for your review',s:'D. Nguyen, Oct 20',go:'content'}];
+function renderNotifs(){var n=NOTIFS.filter(function(x){return x.u}).length;$('#bellCount').textContent=n;$('#bellCount').hidden=!n;$('#bellBtn').setAttribute('aria-label','Notifications, '+n+' unread');
+  $('#notifList').innerHTML=NOTIFS.map(function(x,i){return '<button class="notif'+(x.u?' unread':'')+'" type="button" data-n="'+i+'"><span><b>'+esc(x.t)+(x.u?'<span class="sr-only"> (unread)</span>':'')+'</b><small>'+esc(x.s)+'</small></span></button>'}).join('')}
+$('#notifList').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;var x=NOTIFS[+b.getAttribute('data-n')];x.u=0;renderNotifs();closePops();location.hash=x.go});
+$('#readAll').addEventListener('click',function(){NOTIFS.forEach(function(x){x.u=0});renderNotifs();toast('All notifications marked as read')});
+
+/* Dialog helpers */
+var opener=null;
+function openDlg(d,from){opener=from||document.activeElement;d.showModal()}
+$$('dialog').forEach(function(d){d.addEventListener('close',function(){if(opener&&document.contains(opener))opener.focus()});d.addEventListener('click',function(e){if(e.target===d&&d.id!=='toDlg')d.close();if(e.target.closest('[data-close]'))d.close()})});
+function fieldErr(input,errEl,msg){input.setAttribute('aria-invalid',msg?'true':'false');errEl.textContent=msg||'';return !msg}
+
+/* ---------- Dashboard ---------- */
+function kpis(el,items){$(el).innerHTML=items.map(function(k){return '<div class="card kpi"><dt>'+k[0]+'</dt><dd>'+k[1]+'</dd><dd class="d">'+(k[2]||'')+'</dd></div>'}).join('')}
+function renderDash(){
+  var open=CASES.filter(function(c){return c.status!=='Closed'});var over=open.filter(function(c){return days(c.due)<0});var mine=open.filter(function(c){return c.asg===ME});
+  kpis('#dashKpis',[['Open complaints',open.length,'<svg class="ico ico-sm up" aria-hidden="true"><use href="#i-up"/></svg><span>3 more than last week</span>'],['Past due',over.length,over.length?'<span class="up">Needs action today</span>':'<span class="down">All on time</span>'],['Assigned to me',mine.length,'<span>'+mine.filter(function(c){return c.prio==='High'}).length+' high priority</span>'],['Median days to close','34','<svg class="ico ico-sm down" aria-hidden="true"><use href="#i-down"/></svg><span>Down from 41 in Q2</span>']]);
+  var q=open.filter(function(c){return c.asg===ME||c.asg==='Unassigned'}).sort(function(a,b){return days(a.due)-days(b.due)}).slice(0,5);
+  $('#queue').innerHTML=q.map(function(c){var dd=days(c.due);return '<li class="li"><button class="rowlink" type="button" data-case="'+c.id+'"><b>'+c.id+' · '+esc(c.cu)+'</b><small>'+esc(c.topic)+' · '+esc(c.member)+'</small></button><span class="tag '+STCLS[c.status]+'">'+c.status+'</span><span style="font-size:.8125rem;min-width:110px;text-align:right" class="'+(dd<0?'due-over':'')+'">'+rel(dd)+'</span></li>'}).join('');
+  var dl=[].concat(RULES.filter(function(r){return days(r.d)>=0&&days(r.d)<45}).map(function(r){return [r.d,r.next+': '+r.cite,'rules']}),MEET.slice(0,2).map(function(m){return [addDays(m.d,-3),'Post notice: '+m.t,'meetings']}),[['2026-11-17','Notify Governor’s office of expiring terms','comm']]).sort(function(a,b){return a[0]<b[0]?-1:1}).slice(0,5);
+  $('#deadlines').innerHTML=dl.map(function(x){var n=days(x[0]);return '<li class="li"><svg class="ico ico-sm" aria-hidden="true" style="color:var(--muted)"><use href="#i-clock"/></svg><button class="rowlink" type="button" data-go="'+x[2]+'"><b>'+esc(x[1])+'</b><small>'+fmt(x[0])+'</small></button><span class="tag '+(n<=7?'t-warn':'')+'">'+(n===0?'Today':n+' days')+'</span></li>'}).join('');
+  var rv=CONTENT.filter(function(c){return c.status==='Review'});
+  $('#reviewList').innerHTML=rv.length?rv.map(function(c){return '<li class="li"><button class="rowlink" type="button" data-edit="'+c.id+'"><b>'+esc(c.title)+'</b><small>'+esc(c.type)+' from '+esc(c.author)+'</small></button></li>'}).join(''):'<li class="empty">Nothing waiting for review.</li>';
+  var pass=DOCS.filter(function(d){return d.s==='Passes'}).length;var pct=Math.round(pass/DOCS.length*100);
+  $('#a11yHealth').innerHTML='<div class="score" style="display:flex;align-items:baseline;gap:8px"><b style="font-size:2rem;color:var(--ink)">'+pct+'%</b><span style="color:var(--muted);font-size:.8125rem">of documents pass Section 508 checks</span></div><div class="gauge" aria-hidden="true"><i style="width:'+pct+'%;background:var(--ok)"></i></div><ul class="checks" style="margin-top:12px">'+DOCS.filter(function(d){return d.s!=='Passes'}).map(function(d){return '<li><svg class="ico '+(d.s==='Needs fixes'?'c-bad':'c-warn')+'" aria-hidden="true"><use href="#i-alert"/></svg><span><b style="color:var(--ink)">'+esc(d.n)+'</b><br>'+esc(d.issue||'Not checked yet')+'</span></li>'}).join('')+'</ul>';
+  renderRecent();
+}
+function renderRecent(){$('#recent').innerHTML=AUDIT.slice(0,5).map(function(a){return '<li class="li"><span class="av" aria-hidden="true" style="width:28px;height:28px;font-size:.6875rem">'+a[1].replace(/[^A-Z]/g,'').slice(0,2)+'</span><span class="grow"><b>'+esc(a[1])+' '+esc(a[2].charAt(0).toLowerCase()+a[2].slice(1))+'</b><small>'+esc(a[3])+' · '+a[0].slice(5)+'</small></span></li>'}).join('')}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-case]');if(c)openCase(c.getAttribute('data-case'),c);var ed=e.target.closest('[data-edit]');if(ed)openEditor(ed.getAttribute('data-edit'),ed)});
+
+/* ---------- Cases ---------- */
+var caseView='open',caseSort={k:'due',dir:1},selected={};
+STAFF.forEach(function(s){$('#caseAsg').insertAdjacentHTML('beforeend','<option>'+s+'</option>');$('#bulkAsg').insertAdjacentHTML('beforeend','<option>'+s+'</option>')});
+STATUSES.forEach(function(s){$('#bulkSt').insertAdjacentHTML('beforeend','<option>'+s+'</option>')});
+['Fees or charges','Account access or closure','Loans and credit','Deposits and transfers','Privacy and records','Fraud or scams','Member service'].forEach(function(t){$('#caseTopic').insertAdjacentHTML('beforeend','<option>'+t+'</option>')});
+var VIEWS=[['open','All open',function(c){return c.status!=='Closed'}],['mine','Mine',function(c){return c.asg===ME&&c.status!=='Closed'}],['unassigned','Unassigned',function(c){return c.asg==='Unassigned'}],['overdue','Past due',function(c){return c.status!=='Closed'&&days(c.due)<0}],['closed','Closed',function(c){return c.status==='Closed'}]];
+function caseRows(){var v=VIEWS.filter(function(x){return x[0]===caseView})[0][2];var q=$('#caseQ').value.trim().toLowerCase(),p=$('#casePrio').value,a=$('#caseAsg').value,t=$('#caseTopic').value;
+  return CASES.filter(function(c){return v(c)&&(!q||(c.id+' '+c.cu+' '+c.member+' '+c.desc).toLowerCase().indexOf(q)>-1)&&(!p||c.prio===p)&&(!a||c.asg===a)&&(!t||c.topic===t)}).sort(function(x,y){var A=x[caseSort.k],B=y[caseSort.k];return (A>B?1:A<B?-1:0)*caseSort.dir})}
+function renderCases(){
+  $('#caseTabs').innerHTML=VIEWS.map(function(v){var n=CASES.filter(v[2]).length;return '<button class="tab" role="tab" type="button" aria-selected="'+(v[0]===caseView)+'" data-view="'+v[0]+'">'+v[1]+'<span class="badge'+(v[0]==='overdue'&&n?' hot':'')+'">'+n+'</span></button>'}).join('');
+  var rows=caseRows();
+  $('#caseCount').textContent=rows.length+' complaint'+(rows.length===1?'':'s')+' shown';
+  $('#caseBody').innerHTML=rows.length?rows.map(function(c){var dd=days(c.due);return '<tr class="'+(selected[c.id]?'sel':'')+'"><td class="c-cb"><input type="checkbox" class="cb" data-sel="'+c.id+'"'+(selected[c.id]?' checked':'')+' aria-label="Select '+c.id+'"></td><td class="c-main"><button class="rowbtn mono" type="button" data-case="'+c.id+'">'+c.id+'</button></td><td class="c-main" style="color:var(--ink);font-weight:700">'+esc(c.cu)+'</td><td data-label="Topic">'+esc(c.topic)+'</td><td data-label="Priority"><span class="prio p-'+c.prio+'"><svg class="ico" aria-hidden="true"><use href="#'+(c.prio==='High'?'i-up':c.prio==='Medium'?'i-eq':'i-down')+'"/></svg>'+c.prio+'</span></td><td data-label="Status"><span class="tag '+STCLS[c.status]+'"><i aria-hidden="true"></i>'+c.status+'</span></td><td data-label="Assignee">'+(c.asg==='Unassigned'?'<span style="color:var(--muted)">Unassigned</span>':esc(c.asg))+'</td><td class="num '+(dd<0&&c.status!=='Closed'?'due-over':'')+'" data-label="Due">'+(c.status==='Closed'?'Closed':fmt(c.due)+(dd<0?' <span class="sr-only">(past due)</span><svg class="ico ico-sm" aria-hidden="true" style="display:inline;vertical-align:-3px"><use href="#i-alert"/></svg>':''))+'</td></tr>'}).join(''):'<tr><td colspan="8" class="empty">No complaints match these filters.</td></tr>';
+  $$('#pg-cases th').forEach(function(th){var b=th.querySelector('[data-cs]');if(!b)return;var k=b.getAttribute('data-cs');var s=b.querySelector('span');if(s)s.remove();if(k===caseSort.k){th.setAttribute('aria-sort',caseSort.dir>0?'ascending':'descending');b.insertAdjacentHTML('beforeend','<span aria-hidden="true">'+(caseSort.dir>0?'↑':'↓')+'</span>')}else th.removeAttribute('aria-sort')});
+  var n=Object.keys(selected).filter(function(k){return selected[k]}).length;$('#bulk').hidden=!n;$('#bulkN').textContent=n+' selected';
+  var vis=rows.map(function(r){return r.id});$('#cbAll').checked=vis.length&&vis.every(function(id){return selected[id]});
+}
+$('#caseTabs').addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(!b)return;caseView=b.getAttribute('data-view');renderCases();$('[data-view="'+caseView+'"]').focus()});
+$('#caseTabs').addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var i=VIEWS.findIndex(function(v){return v[0]===caseView});i=(i+(e.key==='ArrowRight'?1:-1)+VIEWS.length)%VIEWS.length;caseView=VIEWS[i][0];renderCases();$('[data-view="'+caseView+'"]').focus()});
+['#caseQ','#casePrio','#caseAsg','#caseTopic'].forEach(function(s){$(s).addEventListener('input',renderCases)});
+$$('[data-cs]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-cs');caseSort.dir=caseSort.k===k?-caseSort.dir:(k==='prioN'?-1:1);caseSort.k=k;renderCases()})});
+$('#caseBody').addEventListener('change',function(e){var s=e.target.getAttribute('data-sel');if(s){selected[s]=e.target.checked;renderCases();var el=$('[data-sel="'+s+'"]');if(el)el.focus()}});
+$('#cbAll').addEventListener('change',function(){var on=this.checked;caseRows().forEach(function(c){selected[c.id]=on});renderCases()});
+$('#bulkClear').addEventListener('click',function(){selected={};renderCases();$('#cbAll').focus()});
+$('#bulkApply').addEventListener('click',function(){var a=$('#bulkAsg').value,s=$('#bulkSt').value;if(!a&&!s){toast('Choose an assignee or status first');return}var ids=Object.keys(selected).filter(function(k){return selected[k]});var prev=ids.map(function(id){var c=getCase(id);return [c,c.asg,c.status]});
+  ids.forEach(function(id){var c=getCase(id);if(a){c.asg=a;c.log.push({t:'ev',w:ME,d:'2026-10-23',m:'Assigned to '+a+'.'})}if(s)setStatus(c,s,true)});
+  audit((a?'Assigned to '+a:'')+(a&&s?' and ':'')+(s?'Set status '+s:''),ids.length+' complaints');selected={};$('#bulkAsg').value='';$('#bulkSt').value='';renderCases();buildNav(cur);
+  toast('Updated '+ids.length+' complaint'+(ids.length===1?'':'s'),function(){prev.forEach(function(p){p[0].asg=p[1];p[0].status=p[2]});renderCases();buildNav(cur)})});
+$('#caseCsv').addEventListener('click',function(){download('cud-complaints.csv',csv([['Case','Credit union','Topic','Member','Filed','Status','Priority','Assignee','Due']].concat(caseRows().map(function(c){return [c.id,c.cu,c.topic,c.member,c.filed,c.status,c.prio,c.asg,c.due]}))),'text/csv');audit('Exported','Complaints CSV');toast('Exported '+caseRows().length+' complaints')});
+function getCase(id){return CASES.filter(function(c){return c.id===id})[0]}
+function setStatus(c,s,quiet){if(c.status===s)return;c.status=s;var td=iso(TODAY);c.log.push({t:'ev',w:ME,d:td,m:'Status changed to '+s+'.'});if(s==='Under review')c.due=addDays(c.filed,50);if(s==='Awaiting CU response')c.due=addDays(td,30);if(!quiet){audit('Changed status to '+s,c.id);api('PUT','/api/admin/complaints/'+encodeURIComponent(c.id),{status:s,due:c.due}).catch(function(){})}}
+
+var TEMPLATES={ack:'Dear {member},\n\nThank you for contacting the Credit Union Department. We received your complaint about {cu} on {filed} and assigned it number {id}.\n\nAn analyst is reviewing it now. We will contact you if we need more information, and we will tell you the outcome in writing.\n\nSincerely,\nConsumer Assistance\nCredit Union Department',
+ cu:'To the Compliance Officer, {cu}:\n\nThe Department received the enclosed complaint ({id}) from your member. Please review it and send a written response, with any supporting records, within 30 days.\n\nPlease tell us what steps you took to resolve the matter and whether the member was contacted.\n\nConsumer Assistance\nCredit Union Department',
+ close:'Dear {member},\n\nWe finished reviewing your complaint {id} about {cu}. Based on the records the credit union provided, we found [summary of findings].\n\n[Outcome and any corrective action.]\n\nIf you have questions, call us at 512-837-9236.\n\nSincerely,\nConsumer Assistance\nCredit Union Department'};
+function openCase(id,from){var c=getCase(id);if(!c)return;var d=$('#caseDlg');var dd=days(c.due);
+  d.innerHTML='<div class="dh"><div><p class="mono" style="color:var(--muted)">'+c.id+'</p><h2 id="cdH">'+esc(c.cu)+'</h2></div><button class="icon-btn" type="button" data-close aria-label="Close case"><svg class="ico"><use href="#i-x"/></svg></button></div>'+
+  '<div class="db"><div class="meta-grid"><div class="field"><label for="cdSt">Status</label><select class="input" id="cdSt">'+STATUSES.map(function(s){return '<option'+(s===c.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div><div class="field"><label for="cdAsg">Assignee</label><select class="input" id="cdAsg">'+STAFF.map(function(s){return '<option'+(s===c.asg?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div><div class="field"><label for="cdPr">Priority</label><select class="input" id="cdPr">'+['High','Medium','Low'].map(function(s){return '<option'+(s===c.prio?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div><div class="field"><span class="label">Due</span><p style="min-height:40px;display:flex;align-items:center" class="'+(dd<0&&c.status!=='Closed'?'due-over':'')+'">'+fmt(c.due)+' · '+(c.status==='Closed'?'Closed':rel(dd))+'</p></div></div>'+
+  '<dl class="kv"><dt>Member</dt><dd>'+esc(c.member)+'</dd><dt>Topic</dt><dd>'+esc(c.topic)+'</dd><dt>Filed</dt><dd>'+fmt(c.filed)+', 2026</dd></dl>'+
+  '<p class="sec">Member’s description</p><div class="quote">'+esc(c.desc)+'</div>'+
+  '<p class="sec">Draft a letter</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn btn-ghost btn-sm" type="button" data-tpl="ack">Acknowledge member</button><button class="btn btn-ghost btn-sm" type="button" data-tpl="cu">Request CU response</button><button class="btn btn-ghost btn-sm" type="button" data-tpl="close">Closing letter</button></div><label for="cdLetter" class="sr-only">Letter text</label><textarea class="input" id="cdLetter" placeholder="Choose a template or write a letter"></textarea><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn btn-ghost btn-sm" type="button" id="cdSend"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Send and log</button></div>'+
+  '<p class="sec">Timeline</p><ol class="tl" id="cdTl"></ol>'+
+  '<form id="cdNoteF" style="display:flex;gap:8px;margin-top:6px"><label for="cdNote" class="sr-only">Add internal note</label><input class="input" id="cdNote" placeholder="Add an internal note" autocomplete="off"><button class="btn btn-ghost btn-sm" type="submit">Add</button></form></div>'+
+  '<div class="df"><button class="btn btn-ghost" type="button" data-close>Close</button>'+(c.status!=='Closed'?'<button class="btn btn-primary" type="button" id="cdResolve"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Mark resolved</button>':'')+'</div>';
+  function tl(){$('#cdTl').innerHTML=c.log.slice().reverse().map(function(l){return '<li class="'+(l.t==='note'?'note':'')+'"><b>'+esc(l.w)+'</b> '+esc(l.m)+'<small>'+fmt(l.d)+(l.t==='note'?' · Internal note':'')+'</small></li>'}).join('')}
+  tl();
+  $('#cdSt').onchange=function(){setStatus(c,this.value);tl();renderAll();toast(c.id+' status: '+this.value)};
+  $('#cdAsg').onchange=function(){c.asg=this.value;c.log.push({t:'ev',w:ME,d:iso(TODAY),m:'Assigned to '+c.asg+'.'});audit('Assigned to '+c.asg,c.id);api('PUT','/api/admin/complaints/'+encodeURIComponent(c.id),{asg:c.asg}).catch(function(){});tl();renderAll();toast(c.id+' assigned to '+c.asg)};
+  $('#cdPr').onchange=function(){c.prio=this.value;c.prioN=PRN[c.prio];c.log.push({t:'ev',w:ME,d:iso(TODAY),m:'Priority set to '+c.prio+'.'});audit('Set priority '+c.prio,c.id);api('PUT','/api/admin/complaints/'+encodeURIComponent(c.id),{prio:c.prio}).catch(function(){});tl();renderAll()};
+  $$('[data-tpl]',d).forEach(function(b){b.onclick=function(){$('#cdLetter').value=TEMPLATES[b.getAttribute('data-tpl')].replace(/\{member\}/g,c.member).replace(/\{cu\}/g,c.cu).replace(/\{id\}/g,c.id).replace(/\{filed\}/g,fmt(c.filed));$('#cdLetter').focus()}});
+  $('#cdSend').onclick=function(){var v=$('#cdLetter').value.trim();if(!v){toast('Write or choose a letter first');$('#cdLetter').focus();return}var msg='Letter sent: '+v.split('\n')[0].slice(0,60);c.log.push({t:'ev',w:ME,d:iso(TODAY),m:msg});audit('Sent letter',c.id);api('PUT','/api/admin/complaints/'+encodeURIComponent(c.id),{note:msg,noteType:'ev'}).catch(function(){});$('#cdLetter').value='';tl();toast('Letter sent and added to the timeline')};
+  $('#cdNoteF').onsubmit=function(e){e.preventDefault();var v=$('#cdNote').value.trim();if(!v)return;c.log.push({t:'note',w:ME,d:iso(TODAY),m:v});audit('Added note',c.id);api('PUT','/api/admin/complaints/'+encodeURIComponent(c.id),{note:v,noteType:'note'}).catch(function(){});$('#cdNote').value='';tl()};
+  if($('#cdResolve'))$('#cdResolve').onclick=function(){setStatus(c,'Closed');renderAll();d.close();toast(c.id+' closed',function(){c.status='CU responded';renderAll()})};
+  if(!d.open)openDlg(d,from);
+}
+function renderAll(){buildNav(cur);if(cur==='cases')renderCases();if(cur==='dash')renderDash();if(cur==='reports')renderReports()}
+
+/* ---------- Content ---------- */
+var ctView='All';
+var CT_ST=['All','Draft','Review','Scheduled','Published'];
+var CT_CLS={Draft:'',Review:'t-vio',Scheduled:'t-info',Published:'t-ok'};
+function renderContent(){
+  $('#ctTabs').innerHTML=CT_ST.map(function(s){var n=s==='All'?CONTENT.length:CONTENT.filter(function(c){return c.status===s}).length;return '<button class="tab" role="tab" type="button" aria-selected="'+(s===ctView)+'" data-ct="'+s+'">'+(s==='Review'?'In review':s)+'<span class="badge">'+n+'</span></button>'}).join('');
+  var list=CONTENT.filter(function(c){return ctView==='All'||c.status===ctView});
+  $('#ctList').innerHTML=list.length?list.map(function(c){var g=grade(c.body);return '<li class="li"><button class="rowlink" type="button" data-edit="'+c.id+'"><b>'+esc(c.title)+'</b><small>'+esc(c.type)+' · '+esc(c.author)+' · Updated '+fmt(c.upd)+(c.when?' · Publishes '+fmt(c.when.slice(0,10)):'')+(c.views?' · '+c.views.toLocaleString()+' views':'')+'</small></button><span class="tag '+(g<=8?'t-ok':g<=11?'t-warn':'t-err')+'" title="Reading grade level">Grade '+g+'</span><span class="tag '+CT_CLS[c.status]+'">'+(c.status==='Review'?'In review':c.status)+'</span></li>'}).join(''):'<li class="empty">Nothing here yet.</li>';
+}
+$('#ctTabs').addEventListener('click',function(e){var b=e.target.closest('[data-ct]');if(!b)return;ctView=b.getAttribute('data-ct');renderContent();$('[data-ct="'+ctView+'"]').focus()});
+
+function syllables(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(w.length<=3)return 1;w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'').replace(/^y/,'');var m=w.match(/[aeiouy]{1,2}/g);return m?m.length:1}
+function stats(t){var sents=t.split(/[.!?]+\s|[.!?]+$/).map(function(s){return s.trim()}).filter(Boolean);var words=t.match(/[A-Za-z0-9'’]+/g)||[];var syl=words.reduce(function(a,w){return a+syllables(w)},0);return {s:Math.max(1,sents.length),w:words.length,syl:syl,sents:sents}}
+function grade(t){var s=stats(t);if(!s.w)return 0;return Math.max(0,Math.round(0.39*(s.w/s.s)+11.8*(s.syl/s.w)-15.59))}
+var editing=null;
+function openEditor(id,from){editing=id?CONTENT.filter(function(c){return c.id===id})[0]:null;var c=editing||{title:'',type:'Press release',body:'',status:'Draft'};
+  $('#edH').textContent=editing?'Edit '+c.type.toLowerCase():'New announcement';$('#edTitle').value=c.title;$('#edType').value=c.type;$('#edBody').value=c.body;$('#edWhen').value=c.when||'';
+  fieldErr($('#edTitle'),$('#edTitleErr'),'');fieldErr($('#edBody'),$('#edBodyErr'),'');
+  var steps=['Draft','Review','Scheduled','Published'];var idx=steps.indexOf(c.status);$('#edFlow').innerHTML=steps.map(function(s,i){return '<span class="'+(i<idx?'done':i===idx?'on':'')+'"'+(i===idx?' aria-current="step"':'')+'>'+(s==='Review'?'In review':s)+'</span>'}).join('<span aria-hidden="true" style="border:none;padding:0">›</span>');
+  var canApprove=c.status==='Review'&&c.author!==ME;
+  $('#edSubmit').textContent=c.status==='Review'?(canApprove?'Approve and publish':'Waiting for a second approver'):c.status==='Published'?'Update published page':'Submit for review';
+  $('#edSubmit').disabled=c.status==='Review'&&!canApprove;
+  checkText();openDlg($('#edDlg'),from);$('#edTitle').focus()}
+function checkText(){var t=$('#edBody').value,title=$('#edTitle').value;var g=grade(t),s=stats(t);
+  $('#edGrade').textContent=t.trim()?g:'0';var pct=Math.min(100,g/16*100);$('#edGauge').style.width=pct+'%';$('#edGauge').style.background=g<=8?'var(--ok)':g<=11?'var(--warn)':'var(--err)';
+  var long=s.sents.filter(function(x){return (x.match(/\S+/g)||[]).length>25}).length;
+  var dash=/\u2014|\u2013/.test(t+title);
+  var jargon=(t.match(/\b(notwithstanding|aforementioned|heretofore|pursuant to|in connection with|utilize|commence)\b/gi)||[]);
+  var click=/click here|read more/i.test(t);var caps=/\b[A-Z]{5,}\b/.test(t.replace(/\b(TAC|NCUA|NASCUS|CUD|HTTPS|FAQ)\b/g,''));
+  var items=[[g<=8,'Reading grade '+(t.trim()?g:'0')+(g<=8?', on target':', aim for 8 or lower')],[!long,long?long+' sentence'+(long>1?'s':'')+' over 25 words':'Sentences are a readable length'],[!dash,dash?'Remove em and en dashes (house style)':'No dashes, punctuation is clean'],[!jargon.length,jargon.length?'Replace legal jargon: '+jargon.slice(0,3).join(', '):'No legal jargon found'],[!click,click?'Use descriptive link text, not "click here"':'Link text is descriptive'],[!caps,caps?'Avoid all-caps words, screen readers may spell them out':'No all-caps text'],[s.w>=20||!t.trim(),t.trim()?s.w+' words':'Start writing to see checks']];
+  $('#edChecks').innerHTML=items.map(function(i){return '<li><svg class="ico '+(i[0]?'c-ok':'c-bad')+'" aria-hidden="true"><use href="#'+(i[0]?'i-check':'i-alert')+'"/></svg><span><span class="sr-only">'+(i[0]?'Pass: ':'Issue: ')+'</span>'+esc(i[1])+'</span></li>'}).join('');
+  $('#edFix').hidden=!dash;}
+['input','change'].forEach(function(ev){$('#edBody').addEventListener(ev,checkText);$('#edTitle').addEventListener(ev,checkText)});
+$('#edFix').addEventListener('click',function(){['#edBody','#edTitle'].forEach(function(s){$(s).value=$(s).value.replace(/\s*[\u2014\u2013]\s*/g,', ').replace(/,\s*,/g,',')});checkText();toast('Dashes replaced with commas. Review the wording.')});
+function saveEd(status){var t=$('#edTitle').value.trim(),b=$('#edBody').value.trim();var ok1=fieldErr($('#edTitle'),$('#edTitleErr'),t?'':'Enter a title'),ok2=fieldErr($('#edBody'),$('#edBodyErr'),b?'':'Write the body text');if(!ok1||!ok2){(ok1?$('#edBody'):$('#edTitle')).focus();return false}
+  var c=editing;if(!c){c={id:'p'+(CONTENT.length+1)+Date.now()%1000,author:ME};CONTENT.unshift(c)}
+  c.title=t;c.type=$('#edType').value;c.body=b;c.upd='2026-10-23';c.when=$('#edWhen').value||'';c.status=status;audit(status==='Draft'?'Saved draft':status==='Review'?'Submitted for review':status==='Scheduled'?'Approved and scheduled':'Published',t);return true}
+$('#edSave').addEventListener('click',function(){if(saveEd(editing&&editing.status!=='Draft'?editing.status:'Draft')){$('#edDlg').close();renderContent();renderAll();toast('Draft saved')}});
+$('#edForm').addEventListener('submit',function(e){e.preventDefault();var st=editing?editing.status:'Draft';var next=st==='Draft'?'Review':st==='Review'?($('#edWhen').value?'Scheduled':'Published'):st;
+  if(next==='Review'&&grade($('#edBody').value)>11&&!confirm('Reading grade is above 11. Submit anyway?'))return;
+  if(saveEd(next)){$('#edDlg').close();if(cur==='content')renderContent();renderAll();toast(next==='Review'?'Submitted for review. A second approver will be notified.':next==='Scheduled'?'Approved and scheduled':'Published to cud.texas.gov')}});
+
+/* ---------- Documents ---------- */
+function docCls(s){return s==='Passes'?'t-ok':s==='Needs fixes'?'t-err':'t-warn'}
+function renderDocs(){var pass=DOCS.filter(function(d){return d.s==='Passes'}).length,fix=DOCS.filter(function(d){return d.s==='Needs fixes'}).length,nc=DOCS.filter(function(d){return d.s==='Not checked'}).length;
+  kpis('#docKpis',[['Documents',DOCS.length,'Live on cud.texas.gov'],['Pass Section 508',pass,Math.round(pass/DOCS.length*100)+'% of library'],['Need fixes',fix,fix?'<span class="up">Blocked from publishing</span>':'None'],['Not checked',nc,nc?'Run a check':'All checked']]);
+  var q=$('#docQ').value.trim().toLowerCase(),st=$('#docSt').value;var list=DOCS.filter(function(d){return (!q||(d.n+' '+d.c).toLowerCase().indexOf(q)>-1)&&(!st||d.s===st)});
+  $('#docBody').innerHTML=list.length?list.map(function(d){var i=DOCS.indexOf(d);return '<tr><td class="c-main"><b style="color:var(--ink)">'+esc(d.n)+'</b>'+(d.issue?'<br><small style="color:var(--err)">'+esc(d.issue)+'</small>':'')+'</td><td data-label="Category">'+esc(d.c)+'</td><td data-label="Section 508"><span class="tag '+docCls(d.s)+'"><i aria-hidden="true"></i>'+d.s+'</span></td><td class="num" data-label="Size">'+d.sz+'</td><td class="num" data-label="Updated">'+fmt(d.u)+'</td><td>'+(d.s==='Passes'?'<button class="btn btn-ghost btn-sm" type="button" data-dver="'+i+'">Versions<span class="sr-only"> of '+esc(d.n)+'</span></button>':'<button class="btn btn-primary btn-sm" type="button" data-dfix="'+i+'">'+(d.s==='Not checked'?'Run check':'Fix and re-check')+'<span class="sr-only"> for '+esc(d.n)+'</span></button>')+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No documents match.</td></tr>'}
+['#docQ','#docSt'].forEach(function(s){$(s).addEventListener('input',renderDocs)});
+$('#docBody').addEventListener('click',function(e){var f=e.target.closest('[data-dfix]');if(f){var d=DOCS[+f.getAttribute('data-dfix')];f.disabled=true;f.textContent='Checking...';setTimeout(function(){var was=d.s;d.s=was==='Not checked'?'Needs fixes':'Passes';d.issue=d.s==='Needs fixes'?'Missing document language, 1 table without headers':'';d.u='2026-10-23';audit('Ran 508 check: '+d.s,d.n);renderDocs();buildNav(cur);toast(d.n+': '+d.s)},700)}
+  var v=e.target.closest('[data-dver]');if(v)toast('Prototype: version history opens here, with restore.')});
+$('#scanAll').addEventListener('click',function(){toast('Re-checking '+DOCS.length+' documents. You will get a notification when done.');audit('Started 508 re-check','All documents')});
+var upFile=null;
+$('#upFile').addEventListener('change',function(){upFile=this.files[0];$('#upName').textContent=upFile?upFile.name:'';if(upFile&&!$('#upTitle').value)$('#upTitle').value=upFile.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ')});
+var drop=$('#drop');['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){upFile=e.dataTransfer.files[0];$('#upName').textContent=upFile?upFile.name:'';if(upFile&&!$('#upTitle').value)$('#upTitle').value=upFile.name.replace(/\.[^.]+$/,'')});
+$('#upForm').addEventListener('submit',function(e){e.preventDefault();var ok1=fieldErr($('#upFile'),$('#upFileErr'),upFile?'':'Choose a file to upload');var ok2=fieldErr($('#upTitle'),$('#upTitleErr'),$('#upTitle').value.trim()?'':'Enter a title');if(!ok1){$('#drop').focus();return}if(!ok2){$('#upTitle').focus();return}
+  var n=$$('[name=u508]:checked').length;DOCS.unshift({n:$('#upTitle').value.trim(),c:$('#upCat').value,s:n===4?'Passes':'Needs fixes',issue:n===4?'':(4-n)+' checklist item'+(4-n>1?'s':'')+' not confirmed',sz:upFile.size?(upFile.size>1048576?(upFile.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(upFile.size/1024))+' KB'):'1 KB',u:'2026-10-23'});
+  audit('Uploaded',$('#upTitle').value.trim());$('#upDlg').close();this.reset();upFile=null;$('#upName').textContent='';location.hash='docs';renderDocs();buildNav('docs');toast('Uploaded. '+(n===4?'Automated check passed.':'Fix the open checklist items before publishing.'))});
+
+/* ---------- Rules ---------- */
+function renderRules(){$('#ruleList').innerHTML=RULES.map(function(r){var n=days(r.d);return '<li class="li" style="flex-wrap:wrap"><span class="grow" style="min-width:240px"><b><span class="mono">'+esc(r.cite)+'</span> · '+esc(r.t)+'</b><small>Next: '+esc(r.next)+', '+fmt(r.d)+(r.cm?' · '+r.cm+' public comments':'')+'</small><span class="pipe" role="img" aria-label="Stage '+(r.stage+1)+' of 5: '+STAGES[r.stage]+'" style="margin-top:8px;max-width:420px">'+STAGES.map(function(s,i){return '<i class="'+(i<=r.stage?'on':'')+'"></i>'}).join('')+'</span><small style="margin-top:4px">'+STAGES[r.stage]+'</small></span><span class="tag '+(n<=7?'t-warn':'')+'">'+(n<0?'Passed':n+' days')+'</span>'+(r.cm?'<button class="btn btn-ghost btn-sm" type="button" data-cm="'+esc(r.cite)+'">Comments<span class="sr-only"> on '+esc(r.cite)+'</span></button>':'')+'</li>'}).join('')}
+$('#ruleList').addEventListener('click',function(e){var b=e.target.closest('[data-cm]');if(b){location.hash='ai';setTimeout(function(){ask('Summarize public comments on '+b.getAttribute('data-cm'))},50)}});
+
+/* ---------- Meetings ---------- */
+function t12(t){var h=+t.split(':')[0];return ((h%12)||12)+':'+t.split(':')[1]+(h<12?' a.m.':' p.m.')}
+function renderMeet(){$('#meetList').innerHTML=MEET.map(function(m){var post=addDays(m.d,-3),n=days(post);return '<li class="li"><span class="grow"><b>'+esc(m.t)+'</b><small>'+fmt(m.d)+' at '+t12(m.time)+' · '+m.k+'</small></span><span class="tag '+(n<=7?'t-warn':'')+'">Notice by '+fmt(post)+'</span></li>'}).join('');calc()}
+function calc(){var v=$('#calcDate').value;if(!v){$('#calcOut').innerHTML='';return}var dt=new Date(v);var p72=new Date(dt.getTime()-72*3600e3),p7=new Date(dt.getTime()-7*864e5);
+  function f(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+  var wk=p72.getDay()===0||p72.getDay()===6;
+  $('#calcOut').innerHTML='<dl class="kv" style="grid-template-columns:1fr;gap:2px"><dt>Post public notice no later than</dt><dd style="font-weight:700;font-size:1rem">'+f(p72)+'</dd><dt style="margin-top:10px">Recommended Texas Register filing</dt><dd style="font-weight:700">'+f(p7)+'</dd></dl>'+(wk?'<p class="tag t-warn" style="margin-top:8px">Deadline falls on a weekend. Post on the prior business day.</p>':'')}
+$('#calcDate').addEventListener('input',calc);
+
+/* ---------- Commission ---------- */
+function renderComm(){var soon=MEMBERS.filter(function(m){return days(m[3])<180});
+  $('#termAlert').innerHTML=soon.length?'<div class="card pad" style="border-left:4px solid var(--warn);margin-bottom:16px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap"><svg class="ico" aria-hidden="true" style="color:var(--warn)"><use href="#i-alert"/></svg><div style="flex:1;min-width:220px"><b style="color:var(--ink)">'+soon.length+' terms expire February 15, 2027</b><p style="color:var(--muted);font-size:.875rem">Notify the Governor’s Appointments Office at least 90 days ahead, by November 17, 2026.</p></div><button class="btn btn-primary btn-sm" type="button" id="draftNotice">Draft notification</button></div>':'';
+  $('#memGrid').innerHTML=MEMBERS.map(function(m){var n=days(m[3]);return '<div class="card mem"><span class="av" aria-hidden="true">'+m[0].replace(/[^A-Z]/g,'')+'</span><span style="flex:1"><b>'+esc(m[0])+'</b><small>'+m[1]+' · '+m[2]+' member</small><small style="margin-top:6px">Term ends '+fmt(m[3])+'</small></span>'+(n<180?'<span class="tag t-warn">Expiring</span>':'')+'</div>'}).join('');
+  var b=$('#draftNotice');if(b)b.onclick=function(){location.hash='ai';setTimeout(function(){ask('Draft a notification to the Governor’s Appointments Office about expiring Commission terms')},50)}}
+
+/* ---------- Reports ---------- */
+var VOL=[['Nov',31,28],['Dec',27,30],['Jan',38,29],['Feb',35,33],['Mar',41,36],['Apr',39,40],['May',44,37],['Jun',42,45],['Jul',47,41],['Aug',45,44],['Sep',52,46],['Oct',49,38]];
+function renderReports(){var n=+$('#repRange').value;var v=VOL.slice(-n);var tot=v.reduce(function(a,x){return a+x[1]},0),cl=v.reduce(function(a,x){return a+x[2]},0);
+  kpis('#repKpis',[['Received',tot,'Last '+n+' months'],['Closed',cl,Math.round(cl/tot*100)+'% close rate'],['Median days to close','34','Target 60'],['Closed within 60 days','91%','<svg class="ico ico-sm down" aria-hidden="true"><use href="#i-up"/></svg><span>Up 6 points</span>']]);
+  var max=Math.max.apply(null,v.map(function(x){return x[1]}));
+  $('#volChart').setAttribute('aria-label','Bar chart of complaints received per month. Highest '+max+'. Current month '+v[v.length-1][0]+': '+v[v.length-1][1]+'. Use Show as table for all values.');
+  $('#volChart').innerHTML='<div class="bars" aria-hidden="true">'+v.map(function(x,i){return '<div class="bar'+(i===v.length-1?' cur':'')+'"><b>'+x[1]+'</b><i style="height:'+(x[1]/max*82)+'%"></i></div>'}).join('')+'</div><div class="bar-l" aria-hidden="true">'+v.map(function(x){return '<span>'+x[0]+'</span>'}).join('')+'</div><p style="font-size:.75rem;color:var(--muted);margin-top:8px">Current month to date shown in red.</p>';
+  $('#volTable').innerHTML='<caption class="sr-only">Complaints by month</caption><thead><tr><th scope="col">Month</th><th scope="col">Received</th><th scope="col">Closed</th></tr></thead><tbody>'+v.map(function(x){return '<tr><th scope="row" style="background:none;text-transform:none;font-size:.875rem;color:var(--ink)">'+x[0]+'</th><td class="num">'+x[1]+'</td><td class="num">'+x[2]+'</td></tr>'}).join('')+'</tbody>';
+  var tp={};CASES.forEach(function(c){tp[c.topic]=tp[c.topic]||[0,0];tp[c.topic][c.status==='Closed'?1:0]++});var arr=Object.keys(tp).map(function(k){return [k,tp[k][0],tp[k][1]]}).sort(function(a,b){return (b[1]+b[2])-(a[1]+a[2])});var m2=Math.max.apply(null,arr.map(function(a){return a[1]+a[2]}));
+  $('#topicChart').innerHTML='<p style="font-size:.75rem;color:var(--muted);margin-bottom:8px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--brand);vertical-align:0"></span> Open &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--border-strong);vertical-align:0"></span> Closed</p>'+arr.map(function(a){return '<div class="hb"><span>'+esc(a[0])+'</span><span class="tr" role="img" aria-label="'+a[1]+' open, '+a[2]+' closed" style="display:flex"><i style="width:'+(a[1]/m2*100)+'%"></i><i style="width:'+(a[2]/m2*100)+'%;background:var(--border-strong);border-radius:0"></i></span><b>'+(a[1]+a[2])+'</b></div>'}).join('')}
+$('#repRange').addEventListener('change',renderReports);
+$('#tblToggle').addEventListener('click',function(){var t=$('#volTable'),o=t.hidden;t.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'Hide table':'Show as table'});
+$('#repCsv').addEventListener('click',function(){download('cud-complaint-volume.csv',csv([['Month','Received','Closed']].concat(VOL.slice(-$('#repRange').value))),'text/csv');audit('Exported','Complaint volume report');toast('Report exported')});
+
+/* ---------- Audit ---------- */
+function renderAudit(){$('#auditBody').innerHTML=AUDIT.map(function(a){return '<tr><td class="num c-main">'+a[0]+'</td><td data-label="Who">'+esc(a[1])+'</td><td data-label="Action">'+esc(a[2])+'</td><td data-label="Item">'+esc(a[3])+'</td></tr>'}).join('')}
+
+/* ---------- Assistant ---------- */
+var PROMPTS=['Draft a consumer alert about text message scams','Rewrite this in plain language','Summarize public comments on 7 TAC §91.701','Draft an Open Meetings notice for December 4','Translate the complaint instructions to Spanish'];
+var chatInit=false;
+function renderAi(){$('#prompts').innerHTML=PROMPTS.map(function(p){return '<button class="pchip" type="button">'+esc(p)+'</button>'}).join('');if(!chatInit){chatInit=true;bot('Hello. I can start drafts, summaries and plain-language rewrites using CUD house style: plain language, no dashes, grade 8 reading level. I do not send or publish anything. You review and approve every draft.')}}
+function bot(t){var m=document.createElement('div');m.className='msg ai';m.textContent=t;$('#msgs').appendChild(m);$('#msgs').scrollTop=1e6}
+function ask(q){var m=document.createElement('div');m.className='msg me';m.textContent=q;$('#msgs').appendChild(m);$('#msgs').scrollTop=1e6;var l=q.toLowerCase(),r;
+  if(/scam|alert/.test(l))r='Draft: Watch out for text messages that pretend to be your credit union\n\nScammers are sending texts that look like they come from Texas credit unions. The texts ask you to confirm a payment or share a one-time code.\n\nYour credit union will never ask for your PIN, password or one-time code by text, email or phone.\n\nIf you get one of these messages:\n1. Do not reply or click any links.\n2. Call your credit union using the number on your card.\n3. If you shared information, ask them to lock your account.\n\nReading grade: 6. Open it in Content to edit and submit for review.';
+  else if(/comment/.test(l))r='Summary of 14 public comments on 7 TAC §91.701 (prototype sample):\n\n9 support raising the member business loan limit, mostly from credit unions under $500 million in assets.\n3 ask for a longer phase-in period of 12 months.\n2 raise safety and soundness concerns about concentration risk.\n\nSuggested staff response themes: phase-in timing, concentration limits, and examiner guidance.';
+  else if(/meeting|notice/.test(l))r='Draft notice:\n\nCredit Union Commission Meeting\nFriday, December 4, 2026, 9:00 a.m.\n914 E. Anderson Lane, Austin, Texas 78752\n\nThe Commission will consider proposed rules, committee reports and the agency budget. The meeting is open to the public and will be livestreamed.\n\nPost no later than Tuesday, December 1, 2026 at 9:00 a.m. Confirm agenda items with General Counsel.';
+  else if(/spanish|translate/.test(l))r='Borrador en español:\n\nCómo presentar una queja\nSi no puede resolver un problema con su cooperativa de crédito, puede presentar una queja ante el Departamento. Tenga a mano el nombre de la cooperativa, las fechas y cualquier documento.\n\nA native Spanish speaker should review this before publishing.';
+  else if(/governor|term/.test(l))r='Draft letter:\n\nTo the Governor’s Appointments Office:\n\nThree terms on the Credit Union Commission expire February 15, 2027: R. Castellano (industry), J. Burgess (public) and T. Okafor (industry). We are sending this notice 90 days ahead so the Office can begin the appointment process.\n\nPlease contact the Commissioner’s office with questions.';
+  else if(/plain|rewrite/.test(l))r='Paste the text you want rewritten. I will shorten sentences, replace legal terms with everyday words, remove dashes and aim for grade 8.';
+  else r='I can help with drafts, summaries, plain-language rewrites and translations. In the live app this connects to the agency’s approved AI service, and nothing leaves the state network without approval.';
+  setTimeout(function(){bot(r)},350)}
+$('#prompts').addEventListener('click',function(e){var b=e.target.closest('.pchip');if(b)ask(b.textContent)});
+$('#chatForm').addEventListener('submit',function(e){e.preventDefault();var v=$('#chatIn').value.trim();if(!v)return;$('#chatIn').value='';ask(v)});
+
+/* ---------- Settings / prefs ---------- */
+var prefs=store.get('prefs',{theme:'auto',size:'100',motion:false});
+function applyPrefs(){var r=document.documentElement;r.style.setProperty('--root-fs',prefs.size+'%');var dark=prefs.theme==='dark'||(prefs.theme==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);dark?r.setAttribute('data-theme','dark'):r.removeAttribute('data-theme');prefs.motion?r.setAttribute('data-motion','reduce'):r.removeAttribute('data-motion');
+  $$('[data-pref]').forEach(function(g){var k=g.getAttribute('data-pref');if(g.classList.contains('switch'))g.setAttribute('aria-checked',String(!!prefs[k]));else $$('button',g).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===String(prefs[k])))})});store.set('prefs',prefs)}
+$$('[data-pref]').forEach(function(g){var k=g.getAttribute('data-pref');if(g.classList.contains('switch'))g.addEventListener('click',function(){prefs[k]=!prefs[k];applyPrefs()});else $$('button',g).forEach(function(b){b.addEventListener('click',function(){prefs[k]=b.getAttribute('data-v');applyPrefs()})})});
+$$('.switch:not([data-pref])').forEach(function(s){s.addEventListener('click',function(){s.setAttribute('aria-checked',String(s.getAttribute('aria-checked')!=='true'))})});
+try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyPrefs)}catch(e){}
+function renderSettings(){var P=['View complaints','Edit and assign complaints','Draft content','Approve and publish','Upload documents','Manage users','Export reports'];var R=[['Web editor',[1,0,1,0,1,0,0]],['Complaint analyst',[1,1,0,0,0,0,1]],['Supervisor',[1,1,1,1,1,0,1]],['Administrator',[1,1,1,1,1,1,1]]];
+  $('#roleTable').innerHTML='<caption class="sr-only">What each role can do</caption><thead><tr><th scope="col">Permission</th>'+R.map(function(r){return '<th scope="col">'+r[0]+'</th>'}).join('')+'</tr></thead><tbody>'+P.map(function(p,i){return '<tr><th scope="row" style="background:none;text-transform:none;font-size:.875rem;color:var(--ink);letter-spacing:0">'+p+'</th>'+R.map(function(r){return '<td>'+(r[1][i]?'<svg class="ico ico-sm c-ok" role="img" aria-label="Allowed"><use href="#i-check"/></svg>':'<span style="color:var(--faint)" aria-label="Not allowed">None</span>')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>'}
+
+/* ---------- New items ---------- */
+function newItem(kind,from){
+  if(kind==='post')return openEditor(null,from);
+  if(kind==='doc'){openDlg($('#upDlg'),from);return}
+  var f=$('#fdForm');
+  if(kind==='case'){f.innerHTML='<div class="dh"><h2 id="fdH">Log a phone complaint</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div><div class="db"><div class="meta-grid"><div class="field"><label for="ncMem">Member name</label><input class="input" id="ncMem" aria-describedby="ncMemErr"><p class="err-msg" id="ncMemErr"></p></div><div class="field"><label for="ncCu">Credit union</label><input class="input" id="ncCu" aria-describedby="ncCuErr"><p class="err-msg" id="ncCuErr"></p></div><div class="field"><label for="ncTopic">Topic</label><select class="input" id="ncTopic">'+$('#caseTopic').innerHTML.replace('<option value="">Any topic</option>','')+'</select></div><div class="field"><label for="ncPr">Priority</label><select class="input" id="ncPr"><option>Medium</option><option>High</option><option>Low</option></select></div></div><div class="field"><label for="ncDesc">Summary of call</label><textarea class="input" id="ncDesc"></textarea></div></div><div class="df"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Create case</button></div>';
+    f.onsubmit=function(e){e.preventDefault();var a=fieldErr($('#ncMem'),$('#ncMemErr'),$('#ncMem').value.trim()?'':'Enter the member name'),b=fieldErr($('#ncCu'),$('#ncCuErr'),$('#ncCu').value.trim()?'':'Enter the credit union');if(!a||!b){(a?$('#ncCu'):$('#ncMem')).focus();return}
+      var payload={cu:$('#ncCu').value.trim(),topic:$('#ncTopic').value,name:$('#ncMem').value.trim(),email:'phone-intake@cud.texas.gov',prio:$('#ncPr').value,asg:ME,desc:$('#ncDesc').value.trim()||'Logged from phone call.'};
+      api('POST','/api/admin/complaints',payload).then(function(res){return loadCasesFromDb().then(function(){return res.id})}).catch(function(){
+        var id='CUD-'+TODAY.getFullYear()+'-0'+(513+CASES.length);
+        CASES.unshift({id:id,cu:payload.cu,topic:payload.topic,member:payload.name,filed:iso(TODAY),status:'New',prio:payload.prio,prioN:PRN[payload.prio],asg:ME,desc:payload.desc,due:addDays(iso(TODAY),5),log:[{t:'note',w:ME,d:iso(TODAY),m:'Complaint logged from phone call.'}]});
+        return id;
+      }).then(function(id){audit('Logged phone complaint',id);$('#formDlg').close();location.hash='cases';caseView='mine';renderAll();renderCases();toast(id+' created and assigned to you')})}}
+  if(kind==='event'){f.innerHTML='<div class="dh"><h2 id="fdH">Schedule a meeting</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div><div class="db"><div class="field" style="margin-bottom:12px"><label for="neT">Meeting name</label><input class="input" id="neT" aria-describedby="neTErr"><p class="err-msg" id="neTErr"></p></div><div class="meta-grid"><div class="field"><label for="neD">Date</label><input class="input" type="date" id="neD" value="2027-02-12"></div><div class="field"><label for="neTm">Start time</label><input class="input" type="time" id="neTm" value="09:00"></div></div><div class="field"><label for="neK">Type</label><select class="input" id="neK"><option>Commission</option><option>Committee</option><option>Outreach</option></select></div></div><div class="df"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Schedule</button></div>';
+    f.onsubmit=function(e){e.preventDefault();if(!fieldErr($('#neT'),$('#neTErr'),$('#neT').value.trim()?'':'Enter a meeting name')){$('#neT').focus();return}MEET.push({d:$('#neD').value,t:$('#neT').value.trim(),time:$('#neTm').value,k:$('#neK').value});MEET.sort(function(a,b){return a.d<b.d?-1:1});audit('Scheduled meeting',$('#neT').value.trim());$('#formDlg').close();location.hash='meetings';renderMeet();toast('Meeting scheduled. Notice deadline added to your dashboard.')}}
+  openDlg($('#formDlg'),from);var fi=f.querySelector('input');if(fi)fi.focus();
+}
+
+/* ---------- Command palette ---------- */
+var CMDS=[],cSel=0,cItems=[];
+function buildCmds(){CMDS=[];NAV.forEach(function(g){g[1].forEach(function(n){CMDS.push({g:'Go to',t:n[1],k:n[1],run:function(){location.hash=n[0]}})})});
+  [['New announcement','post'],['Upload document','doc'],['Log phone complaint','case'],['Schedule meeting','event']].forEach(function(a){CMDS.push({g:'Create',t:a[0],k:a[0],run:function(){newItem(a[1],$('#cmdBtn'))}})});
+  CMDS.push({g:'Create',t:'Toggle dark mode',k:'theme dark light',run:function(){prefs.theme=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';applyPrefs()}});
+  CASES.forEach(function(c){CMDS.push({g:'Complaints',t:c.id+' · '+c.cu,s:c.status,k:c.id+' '+c.cu+' '+c.member,run:function(){if(cur!=='cases')location.hash='cases';setTimeout(function(){openCase(c.id,$('#cmdBtn'))},30)}})});
+  DOCS.forEach(function(d){CMDS.push({g:'Documents',t:d.n,s:d.s,k:d.n,run:function(){location.hash='docs';setTimeout(function(){$('#docQ').value=d.n;renderDocs()},30)}})});}
+function renderCmd(q){q=q.trim().toLowerCase();var w=q.split(/\s+/).filter(Boolean);cItems=(w.length?CMDS.filter(function(c){var k=(c.t+' '+c.k).toLowerCase();return w.every(function(x){return k.indexOf(x)>-1})}):CMDS.filter(function(c){return c.g!=='Complaints'&&c.g!=='Documents'})).slice(0,30);cSel=0;var g='',h='';
+  cItems.forEach(function(c,i){if(c.g!==g){g=c.g;h+='<div class="cmd-g" role="presentation">'+g+'</div>'}h+='<div class="cmd-i" role="option" id="co'+i+'" data-i="'+i+'" aria-selected="'+(i===0)+'">'+esc(c.t)+(c.s?'<small>'+esc(c.s)+'</small>':'')+'</div>'});
+  $('#cmdList').innerHTML=h||'<p class="empty">No matches</p>';$('#cmdQ').setAttribute('aria-activedescendant',cItems.length?'co0':'')}
+function openCmd(){buildCmds();$('#cmdQ').value='';renderCmd('');openDlg($('#cmdDlg'),document.activeElement);$('#cmdQ').focus()}
+function runCmd(i){var c=cItems[i];if(!c)return;opener=null;$('#cmdDlg').close();c.run()}
+$('#cmdBtn').addEventListener('click',openCmd);
+$('#cmdQ').addEventListener('input',function(){renderCmd(this.value)});
+$('#cmdQ').addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!cItems.length)return;cSel=(cSel+(e.key==='ArrowDown'?1:-1)+cItems.length)%cItems.length;$$('.cmd-i').forEach(function(x,i){x.setAttribute('aria-selected',String(i===cSel))});$('#co'+cSel).scrollIntoView({block:'nearest'});this.setAttribute('aria-activedescendant','co'+cSel)}if(e.key==='Enter'){e.preventDefault();runCmd(cSel)}});
+$('#cmdList').addEventListener('click',function(e){var x=e.target.closest('.cmd-i');if(x)runCmd(+x.getAttribute('data-i'))});
+document.addEventListener('keydown',function(e){if(e.key==='k'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(!$('#cmdDlg').open&&$('#signin').hidden)openCmd()}});
+
+/* ---------- Server API ---------- */
+function api(method,url,body,file){
+  var h={'X-CUD':'1'};
+  if(file){h['Content-Type']='application/octet-stream';h['X-Filename']=encodeURIComponent(file.name)}else if(body)h['Content-Type']='application/json';
+  return fetch(url,{method:method,credentials:'same-origin',headers:h,body:file||(body?JSON.stringify(body):undefined)}).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(j){
+      if(!r.ok){var e=new Error(j.error||'Something went wrong. Try again.');e.status=r.status;if(r.status===401&&url!=='/api/login'&&url!=='/api/me')signOut(true);throw e}
+      return j})
+  },function(){throw new Error('Cannot reach the website server. Check your connection and try again.')})
+}
+
+/* ---------- Website editor ---------- */
+var SITE_CATS=['Charter & bylaws','Mergers','Notices','Bulletins','Laws & rules','Reports','Press','Consumer'];
+var LINK_HINT='Starts with https://, #/ for a page on this site (for example #/rules), or uploads/ for an uploaded file.';
+var SITE=[
+ {k:'notice',t:'Site notice',d:'The banner at the top of every public page.',f:[
+   {k:'show',t:'Show the notice on the website',ty:'bool'},
+   {k:'label',t:'Bold lead-in',hint:'For example: Comment period open:'},
+   {k:'text',t:'Message',ty:'area',req:1},
+   {k:'linkText',t:'Link text',hint:'Leave blank to show no link.'},
+   {k:'linkHref',t:'Link address',ty:'url',hint:LINK_HINT}]},
+ {k:'home',t:'Homepage',d:'Hero banner, Texas Credit Unions at a Glance statistics panel, navigation option, and About section.',f:[
+   {k:'showComplaintInNav',t:'Show "File a complaint" on the primary navigation bar (keep off until CUD confirms)',ty:'bool'},
+   {k:'eyebrow',t:'Small label above the hero heading',w:1},
+   {k:'heading',t:'Main hero heading',req:1,w:1},
+   {k:'intro',t:'Hero introduction',ty:'area',req:1},
+   {k:'glanceEyebrow',t:'Right-side panel label',hint:'Default: Texas Credit Unions at a Glance'},
+   {k:'glanceHeading',t:'Right-side panel heading',hint:'Default: Credit unions'},
+   {k:'stats',t:'Statistics (Texas Credit Unions at a Glance)',ty:'list',item:'statistic',title:'label',max:4,f:[{k:'label',t:'Label',req:1},{k:'value',t:'Figure',req:1,hint:'For example: 5.1M'}]},
+   {k:'statsNote',t:'Note under the statistics',w:1,hint:'For example: Figures as of Q3 2026 call report data.'},
+   {k:'aboutHeading',t:'About section heading',req:1,w:1},
+   {k:'about',t:'About, first paragraph',ty:'area'},
+   {k:'about2',t:'About, second paragraph',ty:'area'},
+   {k:'facts',t:'Timeline',ty:'list',item:'milestone',title:'year',f:[{k:'year',t:'Year',req:1},{k:'text',t:'What happened',req:1}]}]},
+ {k:'complaint',t:'Consumer complaints',d:'Complaint overview copy, external regulators, preparation checklist, follow-up timeframes, FAQs, and CUD Authority notice.',f:[
+   {k:'pageTitle',t:'Overview page title',req:1},
+   {k:'submitLabel',t:'Submission action button label',req:1},
+   {k:'pageIntro',t:'Overview page introduction',ty:'area',req:1},
+   {k:'helpHeading',t:'Introductory section heading',req:1,w:1,hint:'For example: How Can the CUD Help?'},
+   {k:'helpIntro',t:'Introductory section lead-in',ty:'area',req:1},
+   {k:'helpPhases',t:'Complaint process phases',ty:'list',item:'phase',title:'text',f:[{k:'text',t:'Phase description',ty:'area',req:1}]},
+   {k:'regulatorsHeading',t:'External regulators heading',req:1,w:1},
+   {k:'regulatorsIntro',t:'External regulators explanation',ty:'area',req:1},
+   {k:'regulators',t:'Approved external regulators and agencies',ty:'list',item:'agency',title:'name',f:[{k:'name',t:'Agency name',req:1,w:1},{k:'url',t:'Website URL',ty:'url',req:1,hint:'Starts with https://'}]},
+   {k:'prepEyebrow',t:'Form preparation small label',w:1},
+   {k:'prepHeading',t:'Form preparation heading (first section of complaint form)',req:1,w:1},
+   {k:'prepIntro',t:'Form preparation introduction',ty:'area',req:1},
+   {k:'prepItems',t:'What visitors need to gather',ty:'list',item:'requirement',title:'text',f:[{k:'text',t:'Requirement item',req:1,w:1}]},
+   {k:'prepNote',t:'Confidentiality note below preparation checklist',ty:'area'},
+   {k:'nextHeading',t:'Follow-up expectations heading',req:1,w:1},
+   {k:'nextSteps',t:'What Happens Next statements',ty:'list',item:'statement',title:'text',f:[{k:'text',t:'Statement',req:1,w:1}]},
+   {k:'faqsHeading',t:'Complaint Process FAQs heading',req:1,w:1},
+   {k:'faqs',t:'Complaint Process FAQs',ty:'list',item:'FAQ',title:'q',f:[{k:'q',t:'Question',req:1,w:1},{k:'a',t:'Answer',ty:'area',req:1}]},
+   {k:'authorityHeading',t:'CUD Authority notice heading',req:1,w:1},
+   {k:'authorityText',t:'CUD Authority notice text (displayed below the form)',ty:'area',req:1}]},
+ {k:'meetings',t:'Commission meetings',d:'Dedicated Commission Meetings hub and archives. Groups meeting date/time, packet, approved minutes, and YouTube recording.',list:1,item:'meeting record',title:'title',sub:'d',f:[
+   {k:'title',t:'Meeting title (plain-language title and date)',req:1,w:1,hint:'For example: Credit Union Commission Meeting - March 19, 2027'},
+   {k:'d',t:'Meeting date',ty:'date',req:1},
+   {k:'time',t:'Scheduled start time',ty:'time',req:1},
+   {k:'timeNote',t:'Display time / adjournment note',w:1,hint:'For example: 9:00 a.m. or upon adjournment of Audit Committee'},
+   {k:'committee',t:'Meeting body',ty:'sel',o:['Commission','Audit Committee','Rules Committee','Policy Committee']},
+   {k:'type',t:'Meeting type',ty:'sel',o:['Open','Special','Workshop']},
+   {k:'status',t:'Hub placement',ty:'sel',o:['Auto','Current','Archived'],ol:['Automatic (by date)','Current and Upcoming section','Archived Meetings section']},
+   {k:'where',t:'Location',req:1,w:1},
+   {k:'packetUrl',t:'Meeting Packet (PDF)',ty:'file',hint:'Upload the meeting packet PDF, or leave blank until available.'},
+   {k:'minutesUrl',t:'Approved Minutes (PDF)',ty:'file',hint:'Upload approved minutes PDF, or leave blank until approved.'},
+   {k:'youtubeUrl',t:'Recording on CUD YouTube channel',ty:'url',hint:'Paste the corresponding YouTube video or channel link (https://...).'}]},
+ {k:'news',t:'News',d:'Press releases and alerts. The website shows the newest first.',list:1,item:'news item',title:'t',sub:'d',f:[
+   {k:'t',t:'Headline',req:1,w:1},
+   {k:'c',t:'Category',ty:'sel',o:['Press release','Consumer alert','Regulatory notice','Announcement']},
+   {k:'d',t:'Date',ty:'date',req:1},
+   {k:'p',t:'Summary',ty:'area',req:1}]},
+ {k:'events',t:'Outreach & closures',d:'Webinars, outreach events and office closures.',list:1,item:'event',title:'t',sub:'d',f:[
+   {k:'t',t:'Event name',req:1,w:1},
+   {k:'d',t:'Date',ty:'date',req:1},
+   {k:'time',t:'Start time',ty:'time',hint:'Leave blank for all-day items.'},
+   {k:'k',t:'Type',ty:'sel',o:['Outreach','Holiday','Commission']},
+   {k:'where',t:'Location',req:1}]},
+ {k:'rules',t:'Proposed rules',d:'Rules open for public comment. A rule leaves the website after its comment period closes.',list:1,item:'rule',title:'cite',sub:'title',f:[
+   {k:'cite',t:'Citation',req:1,hint:'For example: 7 TAC §91.701'},
+   {k:'comments',t:'Comments received',ty:'num'},
+   {k:'title',t:'Title',req:1,w:1},
+   {k:'sum',t:'Summary',ty:'area',req:1},
+   {k:'open',t:'Comment period opens',ty:'date',req:1},
+   {k:'close',t:'Comment period closes',ty:'date',req:1}]},
+ {k:'docs',t:'Forms and publications',d:'Documents listed on the Forms and publications page.',list:1,item:'document',title:'t',sub:'c',f:[
+   {k:'t',t:'Title',req:1,w:1},
+   {k:'c',t:'Category',ty:'sel',o:SITE_CATS},
+   {k:'a',t:'Audience',ty:'sel',o:['Public','Credit unions']},
+   {k:'ty',t:'Format',ty:'sel',o:['PDF','Word','Excel','Online','Web']},
+   {k:'sz',t:'Size or note',hint:'For example: 480 KB. Filled in for you when you upload.'},
+   {k:'d',t:'Last updated',ty:'date',req:1},
+   {k:'url',t:'File or link',ty:'file',hint:'Upload a file, or paste a link. '+LINK_HINT}]},
+ {k:'faq',t:'Help and FAQ',d:'General questions and answers on the Help page, in the order shown here.',list:1,item:'question',title:'q',f:[
+   {k:'q',t:'Question',req:1,w:1},
+   {k:'a',t:'Answer',ty:'area',req:1,hint:'To add a link, write [link text](address). Example: [Find a credit union](#/lookup)'}]},
+ {k:'cus',t:'Credit union directory',d:'Credit unions listed in Find a credit union.',list:1,item:'credit union',title:'name',sub:'city',f:[
+   {k:'name',t:'Name',req:1,w:1},
+   {k:'city',t:'City',req:1},
+   {k:'type',t:'Charter',ty:'sel',o:['State','Federal'],ol:['State chartered (regulated by CUD)','Federal (regulated by NCUA)']},
+   {k:'assets',t:'Assets, in millions of dollars',ty:'num',hint:'For example: 1420 for $1.4 billion.'},
+   {k:'members',t:'Members',ty:'num'}]},
+ {k:'public_info',t:'Public information',d:'Texas Public Information Act request instructions and contacts.',f:[
+   {k:'heading',t:'Page heading',req:1,w:1},
+   {k:'intro',t:'Introduction',ty:'area',req:1},
+   {k:'email',t:'Public Information email',ty:'email'},
+   {k:'fax',t:'Fax',ty:'tel'},
+   {k:'mailTo',t:'Mailing / in-person address',w:1},
+   {k:'notes',t:'Statutory notes',ty:'area'}]},
+ {k:'contact',t:'Contact details',d:'Shown in the website footer and Commission Meetings sidebar.',f:[
+   {k:'street',t:'Street address',req:1},{k:'city',t:'City, state and ZIP',req:1},
+   {k:'phone',t:'Phone',ty:'tel'},{k:'fax',t:'Fax',ty:'tel'},
+   {k:'email',t:'Email',ty:'email'},{k:'youtubeUrl',t:'CUD YouTube channel URL',ty:'url',hint:'Starts with https://www.youtube.com/...'}]}
+];
+var site={content:null,draft:{},dirty:{},tab:'notice',open:{},q:''};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function secDef(k){return SITE.filter(function(s){return s.k===k})[0]}
+function anyDirty(){return Object.keys(site.dirty).some(function(k){return site.dirty[k]})}
+function safeUrl(u){return /^(https?:\/\/|uploads\/|#\/|mailto:|tel:)/i.test(String(u||'').trim())}
+function nid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function blank(fields){var o={id:nid()};fields.forEach(function(f){o[f.k]=f.ty==='bool'?false:f.ty==='list'?[]:f.ty==='sel'?f.o[0]:''});return o}
+function walk(path){var parts=path.split('|'),o=site.draft[site.tab];for(var i=0;i<parts.length-1;i++)o=o[parts[i]];return {obj:o,key:parts[parts.length-1]}}
+function longDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return s||'';return pd(s).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
+function stamp(s){var d=new Date(s);return isNaN(d)?s:d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})}
+function loadSite(){return api('GET','/api/content').then(function(c){site.content=c;SITE.forEach(function(s){if(!site.dirty[s.k])site.draft[s.k]=clone(c[s.k]!=null?c[s.k]:(s.list?[]:{}))})})}
+function renderSite(){
+  if(site.content)return drawSite();
+  $('#sitePanel').innerHTML='<div class="card"><p class="empty">Loading website content...</p></div>';
+  loadSite().then(drawSite).catch(function(e){$('#sitePanel').innerHTML='<div class="card"><p class="empty">'+esc(e.message)+'</p></div>'});
+}
+function fieldsHtml(fields,obj,prefix,titleKey){
+  return fields.map(function(f){
+    var p=prefix+f.k,id='sf-'+p.replace(/\|/g,'-'),v=obj[f.k],wide=f.w||/area|list|file|url|bool/.test(f.ty||'');
+    var hint=f.hint?'<p class="hint" id="'+id+'-h">'+esc(f.hint)+'</p>':'';
+    var desc=' aria-describedby="'+(f.hint?id+'-h ':'')+id+'-e"';
+    var attr=' id="'+id+'" data-p="'+p+'"'+desc+(f.k===titleKey?' data-title':'');
+    var c;
+    if(f.ty==='bool')return '<label class="check-row wide"><input type="checkbox" class="cb" data-p="'+p+'"'+(v?' checked':'')+'>'+esc(f.t)+'</label>';
+    if(f.ty==='list'){var list=v||[];return '<div class="field wide"><span class="label">'+esc(f.t)+'</span><div class="items">'+list.map(function(it,i){return itemHtml(f,it,p+'|'+i,list.length)}).join('')+'</div><div><button class="btn btn-ghost btn-sm" type="button" data-add="'+p+'"'+(f.max&&list.length>=f.max?' disabled':'')+'><svg class="ico ico-sm"><use href="#i-plus"/></svg>Add '+esc(f.item)+'</button>'+(f.max?' <span class="hint">Up to '+f.max+'.</span>':'')+'</div><p class="err-msg" id="'+id+'-e"></p></div>'}
+    if(f.ty==='area')c='<textarea class="input"'+attr+'>'+esc(v)+'</textarea>';
+    else if(f.ty==='sel'){var o=f.o.slice();if(v&&o.indexOf(v)<0)o.unshift(v);c='<select class="input"'+attr+'>'+o.map(function(x){var i=f.o.indexOf(x);return '<option value="'+esc(x)+'"'+(x===v?' selected':'')+'>'+esc(f.ol&&i>-1?f.ol[i]:x)+'</option>'}).join('')+'</select>'}
+    else if(f.ty==='file')c='<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="input" type="text" inputmode="url"'+attr+' value="'+esc(v)+'" placeholder="uploads/file.pdf or https://" style="flex:1;min-width:200px">'+(v&&safeUrl(v)?'<a class="btn btn-ghost btn-sm" style="min-height:40px" href="'+esc(v)+'" target="_blank" rel="noopener">Open<span class="sr-only"> current file</span></a>':'')+'<label class="btn btn-ghost btn-sm upl" style="min-height:40px"><svg class="ico ico-sm"><use href="#i-upl"/></svg>Upload file<input type="file" class="sr-only" data-up="'+p+'" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg"></label></div>';
+    else c='<input class="input" type="'+({date:'date',time:'time',num:'number',email:'email',tel:'tel'}[f.ty]||'text')+'"'+(f.ty==='url'?' inputmode="url"':'')+(f.ty==='num'?' min="0" step="any"':'')+attr+' value="'+esc(v)+'">';
+    return '<div class="field'+(wide?' wide':'')+'"><label for="'+id+'">'+esc(f.t)+(f.req?'':' <span class="hint">(optional)</span>')+'</label>'+hint+c+'<p class="err-msg" id="'+id+'-e"></p></div>';
+  }).join('');
+}
+function itemHtml(def,it,path,count){
+  var idx=+path.split('|').pop(),name=it[def.title]||'New '+def.item,sub=def.sub?it[def.sub]:'';
+  if(def.sub==='d')sub=longDate(sub);
+  return '<details class="item" data-item="'+path+'"'+(site.open[site.tab+'|'+path]?' open':'')+'><summary><span style="min-width:0"><b>'+esc(name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><svg class="ico ico-sm chev"><use href="#i-down"/></svg></summary>'
+    +'<div class="item-body f2">'+fieldsHtml(def.f,it,path+'|',def.title)
+    +'<div class="item-acts wide"><button class="btn btn-ghost btn-sm" type="button" data-mv="'+path+'" data-dir="-1"'+(idx===0?' disabled':'')+'><svg class="ico ico-sm"><use href="#i-up"/></svg>Move up<span class="sr-only">: '+esc(name)+'</span></button><button class="btn btn-ghost btn-sm" type="button" data-mv="'+path+'" data-dir="1"'+(idx===count-1?' disabled':'')+'><svg class="ico ico-sm"><use href="#i-down"/></svg>Move down<span class="sr-only">: '+esc(name)+'</span></button><button class="btn btn-danger btn-sm" type="button" data-del="'+path+'" style="margin-left:auto">Delete '+esc(def.item)+'<span class="sr-only">: '+esc(name)+'</span></button></div></div></details>';
+}
+function drawSite(){
+  $('#siteTabs').innerHTML=SITE.map(function(s){var on=s.k===site.tab;return '<button class="tab" role="tab" type="button" id="st-'+s.k+'" aria-selected="'+on+'" aria-controls="sitePanel" tabindex="'+(on?0:-1)+'" data-st="'+s.k+'">'+esc(s.t)+(site.dirty[s.k]?'<span class="dot-dirty" aria-hidden="true"></span><span class="sr-only"> (unpublished changes)</span>':'')+'</button>'}).join('');
+  var s=secDef(site.tab),d=site.draft[s.k];
+  $('#sitePanel').setAttribute('aria-labelledby','st-'+s.k);
+  var h='<div class="card"><div class="card-h"><div><h2>'+esc(s.t)+'</h2><p style="color:var(--muted);font-size:.8125rem;margin-top:2px">'+esc(s.d)+'</p></div>'+(s.list?'<button class="btn btn-primary btn-sm" type="button" data-add=""><svg class="ico ico-sm"><use href="#i-plus"/></svg>Add '+esc(s.item)+'</button>':'')+'</div>';
+  if(s.list)h+='<div class="sform">'+(d.length>6?'<div class="search" style="max-width:none"><label for="siteQ" class="sr-only">Filter '+esc(s.t)+'</label><svg class="ico ico-sm" aria-hidden="true"><use href="#i-search"/></svg><input class="input" id="siteQ" type="search" placeholder="Filter '+esc(s.t.toLowerCase())+'" value="'+esc(site.q)+'"></div>':'')+'<p class="hint" id="siteCount" role="status"></p><div class="items">'+d.map(function(it,i){return itemHtml(s,it,String(i),d.length)}).join('')+'</div>'+(d.length?'':'<p class="empty">Nothing here yet. Select Add '+esc(s.item)+' to start.</p>')+'</div>';
+  else h+='<div class="sform f2">'+fieldsHtml(s.f,d,'')+'</div>';
+  $('#sitePanel').innerHTML=h+'</div>';
+  $$('#sitePanel svg.ico').forEach(function(x){x.setAttribute('aria-hidden','true');x.setAttribute('focusable','false')});
+  filterItems();updBar();
+}
+function updBar(){var s=secDef(site.tab);$('#siteBar').hidden=!site.dirty[s.k];$('#siteBarT').textContent='Unpublished changes to '+s.t;var t=$('#st-'+s.k);if(t&&!!t.querySelector('.dot-dirty')!==!!site.dirty[s.k])t.innerHTML=esc(s.t)+(site.dirty[s.k]?'<span class="dot-dirty" aria-hidden="true"></span><span class="sr-only"> (unpublished changes)</span>':'')}
+function filterItems(){var s=secDef(site.tab);if(!s.list||!$('#siteCount'))return;var q=site.q.trim().toLowerCase(),n=0,all=$$('#sitePanel .items > .item');all.forEach(function(el){var hit=!q||el.querySelector('summary').textContent.toLowerCase().indexOf(q)>-1;el.hidden=!hit;if(hit)n++});$('#siteCount').textContent=q?n+' of '+all.length+' shown':all.length+' '+(all.length===1?s.item:s.item+'s')}
+function markDirty(){site.dirty[site.tab]=true;updBar()}
+function fieldDef(path){var parts=path.split('|'),fields=secDef(site.tab).f;var key=parts.pop();var f=null;
+  for(var i=0;i<=parts.length;i++){var k=i<parts.length?parts[i]:key;if(/^\d+$/.test(k))continue;f=fields.filter(function(x){return x.k===k})[0];if(f&&f.f)fields=f.f}return f}
+function listAt(path){var s=secDef(site.tab);if(!path)return {arr:site.draft[s.k],def:s,path:''};var r=walk(path);if(!r.obj[r.key])r.obj[r.key]=[];return {arr:r.obj[r.key],def:fieldDef(path),path:path}}
+function itemPath(listPath,i){return (listPath?listPath+'|':'')+i}
+function splitPath(p){var parts=p.split('|');var i=+parts.pop();return {list:parts.join('|'),i:i}}
+
+var pgSite=$('#pg-site');
+pgSite.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.id==='siteQ'){site.q=el.value;filterItems();return}
+  var p=el.getAttribute('data-p');if(!p)return;
+  var w=walk(p),f=fieldDef(p);
+  w.obj[w.key]=el.type==='checkbox'?el.checked:f&&f.ty==='num'?(el.value===''?'':+el.value):el.value;
+  if(el.getAttribute('aria-invalid')==='true'){el.setAttribute('aria-invalid','false');var er=$('#'+el.id+'-e');if(er)er.textContent=''}
+  if(el.hasAttribute('data-title')){var b=el.closest('.item').querySelector('summary b');b.textContent=el.value||'Untitled'}
+  markDirty();
+});
+pgSite.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('item'))site.open[site.tab+'|'+d.getAttribute('data-item')]=d.open},true);
+pgSite.addEventListener('click',function(e){
+  var t=e.target.closest('[data-st]');
+  if(t){site.tab=t.getAttribute('data-st');site.q='';drawSite();$('#st-'+site.tab).focus();return}
+  var a=e.target.closest('[data-add]');
+  if(a){var L=listAt(a.getAttribute('data-add'));var it=blank(L.def.f);L.arr.push(it);var np=itemPath(L.path,L.arr.length-1);site.open[site.tab+'|'+np]=true;site.q='';markDirty();drawSite();var d=$('#sitePanel [data-item="'+np+'"]');d.scrollIntoView({block:'center'});var f=d.querySelector('.input');if(f)f.focus();return}
+  var m=e.target.closest('[data-mv]');
+  if(m){var sp=splitPath(m.getAttribute('data-mv')),L2=listAt(sp.list),j=sp.i+(+m.getAttribute('data-dir'));if(j<0||j>=L2.arr.length)return;var x=L2.arr[sp.i];L2.arr[sp.i]=L2.arr[j];L2.arr[j]=x;
+    var k1=site.tab+'|'+itemPath(sp.list,sp.i),k2=site.tab+'|'+itemPath(sp.list,j),o=site.open[k1];site.open[k1]=site.open[k2];site.open[k2]=o;
+    markDirty();drawSite();var nb=$('#sitePanel [data-mv="'+itemPath(sp.list,j)+'"][data-dir="'+m.getAttribute('data-dir')+'"]');if(nb&&!nb.disabled)nb.focus();else{var other=$('#sitePanel [data-mv="'+itemPath(sp.list,j)+'"]:not([disabled])');if(other)other.focus()}return}
+  var dl=e.target.closest('[data-del]');
+  if(dl){var sp2=splitPath(dl.getAttribute('data-del')),L3=listAt(sp2.list),gone=L3.arr.splice(sp2.i,1)[0],tab=site.tab;
+    markDirty();drawSite();var h=$('#sitePanel h2');if(h){h.setAttribute('tabindex','-1');h.focus()}
+    toast('Deleted '+(gone[L3.def.title]||L3.def.item)+'. Publish to remove it from the website.',function(){site.tab=tab;listAt(sp2.list).arr.splice(sp2.i,0,gone);drawSite()});return}
+});
+pgSite.addEventListener('change',function(e){
+  var inp=e.target;if(!inp.hasAttribute('data-up')||!inp.files[0])return;
+  var file=inp.files[0],p=inp.getAttribute('data-up'),tab=site.tab;
+  if(file.size>25*1048576){toast('That file is larger than 25 MB.');return}
+  toast('Uploading '+file.name+'...');
+  api('POST','/api/upload',null,file).then(function(r){
+    site.tab=tab;var w=walk(p);w.obj[w.key]=r.url;var item=w.obj;
+    if(item.sz!==undefined&&!item.sz)item.sz=r.size;
+    if(item.ty!==undefined){var ext=r.name.split('.').pop().toLowerCase();item.ty=ext==='pdf'?'PDF':/docx?/.test(ext)?'Word':/xlsx?|csv/.test(ext)?'Excel':item.ty}
+    if(item.t!==undefined&&!item.t)item.t=r.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+    markDirty();drawSite();toast('Uploaded '+r.name+'. Publish to show it on the website.');
+  }).catch(function(err){toast(err.message)});
+});
+$('#siteTabs').addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var i=SITE.indexOf(secDef(site.tab));i=(i+(e.key==='ArrowRight'?1:-1)+SITE.length)%SITE.length;site.tab=SITE[i].k;site.q='';drawSite();$('#st-'+site.tab).focus()});
+
+function siteErrors(){
+  var s=secDef(site.tab),errs=[];
+  function chk(fields,obj,prefix){fields.forEach(function(f){var p=prefix+f.k,v=obj[f.k],sv=String(v==null?'':v).trim(),m='';
+    if(f.ty==='list'){(v||[]).forEach(function(it,i){chk(f.f,it,p+'|'+i+'|')});if(f.max&&(v||[]).length>f.max)m='Keep it to '+f.max+' or fewer'}
+    else if(f.req&&!sv)m='Enter '+f.t.toLowerCase();
+    else if(sv&&f.ty==='date'&&!/^\d{4}-\d{2}-\d{2}$/.test(sv))m='Enter a date';
+    else if(sv&&f.ty==='num'&&isNaN(+sv))m='Enter a number';
+    else if(sv&&f.ty==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(sv))m='Enter an email address like name@texas.gov';
+    else if(sv&&(f.ty==='url'||f.ty==='file')&&!safeUrl(sv))m='Use an address that starts with https://, #/ or uploads/';
+    else if(f.k==='close'&&obj.open&&sv&&sv<obj.open)m='The closing date must be on or after the opening date';
+    if(m)errs.push({p:p,m:m})})}
+  if(s.list)site.draft[s.k].forEach(function(it,i){chk(s.f,it,i+'|')});else chk(s.f,site.draft[s.k],'');
+  return errs;
+}
+function publishSite(){
+  var s=secDef(site.tab),errs=siteErrors();
+  if(errs.length){
+    errs.forEach(function(er){var parts=er.p.split('|');for(var i=1;i<parts.length;i++)if(/^\d+$/.test(parts[i-1]))site.open[site.tab+'|'+parts.slice(0,i).join('|')]=true});
+    site.q='';drawSite();
+    errs.forEach(function(er){var id='sf-'+er.p.replace(/\|/g,'-'),el=document.getElementById(id),m=document.getElementById(id+'-e');if(el)el.setAttribute('aria-invalid','true');if(m)m.textContent=er.m});
+    var first=document.getElementById('sf-'+errs[0].p.replace(/\|/g,'-'));if(first){first.scrollIntoView({block:'center'});first.focus()}
+    toast(errs.length===1?'Fix 1 problem before publishing.':'Fix '+errs.length+' problems before publishing.');return;
+  }
+  var btn=$('#sitePub'),label=btn.innerHTML;btn.disabled=true;btn.textContent='Publishing and translating...';
+  api('PUT','/api/content',{section:s.k,data:site.draft[s.k],version:site.content._version||0}).then(function(r){
+    site.content=null;site.dirty[s.k]=false;
+    return loadSite().then(function(){drawSite();toast(s.t+' published.'+esMsg(r))});
+  }).catch(function(e){toast(e.message)}).then(function(){btn.disabled=false;btn.innerHTML=label});
+}
+function esMsg(r){return r.warning?' The Spanish site still shows English for the new text. '+r.warning:r.translated?' Spanish updated.':''}
+$('#sitePub').addEventListener('click',publishSite);
+$('#siteEs').addEventListener('click',function(){var b=this;if(anyDirty()){toast('Publish or discard your changes first.');return}
+  b.disabled=true;toast('Translating anything missing on the Spanish site...');
+  api('POST','/api/translate').then(function(r){site.content=null;return loadSite().then(function(){drawSite();toast(r.warning?r.warning:r.translated?'Spanish updated: '+r.translated+' new item'+(r.translated===1?'':'s')+' translated.':'The Spanish site is already up to date.')})}).catch(function(e){toast(e.message)}).then(function(){b.disabled=false})});
+$('#siteDiscard').addEventListener('click',function(){var s=secDef(site.tab);if(!confirm('Discard your unpublished changes to '+s.t+'?'))return;site.draft[s.k]=clone(site.content[s.k]!=null?site.content[s.k]:(s.list?[]:{}));site.dirty[s.k]=false;drawSite();toast('Changes discarded')});
+window.addEventListener('beforeunload',function(e){if(anyDirty()){e.preventDefault();e.returnValue=''}});
+
+/* Website history */
+function secName(k){var s=secDef(k);return s?s.t:k}
+function renderSiteHist(){
+  $('#histList').innerHTML=$('#actList').innerHTML='<li class="li"><small>Loading...</small></li>';
+  api('GET','/api/history').then(function(h){
+    $('#histList').innerHTML=h.length?h.map(function(v){var m=/^Before (saving|restoring) (.+)$/.exec(v.note||'');var what=m?(m[1]==='saving'?'Before '+v.user+' published '+secName(m[2]):'Before '+v.user+' restored a version'):v.note==='Before updating Spanish'?'Before '+v.user+' updated the Spanish site':(v.note||'Earlier version');
+      return '<li class="li"><span class="grow"><b>'+esc(what)+'</b><small>'+esc(stamp(v.saved))+'</small></span><button class="btn btn-ghost btn-sm" type="button" data-restore="'+esc(v.id)+'" data-when="'+esc(stamp(v.saved))+'">Restore<span class="sr-only"> version from '+esc(stamp(v.saved))+'</span></button></li>'}).join(''):'<li class="li"><small>No earlier versions yet. One is kept each time someone publishes.</small></li>';
+  }).catch(function(e){$('#histList').innerHTML='<li class="li"><small>'+esc(e.message)+'</small></li>'});
+  api('GET','/api/audit').then(function(a){
+    $('#actList').innerHTML=a.length?a.slice(0,60).map(function(x){var item=SITE.some(function(s){return s.k===x.item})?secName(x.item):x.item;return '<li class="li"><span class="grow"><b>'+esc(x.user)+': '+esc(x.action.charAt(0).toLowerCase()+x.action.slice(1))+'</b><small>'+esc(item)+' · '+esc(stamp(x.at))+'</small></span></li>'}).join(''):'<li class="li"><small>No activity yet.</small></li>';
+  }).catch(function(e){$('#actList').innerHTML='<li class="li"><small>'+esc(e.message)+'</small></li>'});
+}
+$('#histList').addEventListener('click',function(e){var b=e.target.closest('[data-restore]');if(!b)return;
+  if(!confirm('Restore the whole website to how it was on '+b.getAttribute('data-when')+'?'+(anyDirty()?' Your unpublished edits will be discarded.':'')+' The current version is kept here, so you can undo this.'))return;
+  b.disabled=true;
+  api('POST','/api/restore',{id:b.getAttribute('data-restore')}).then(function(){site.content=null;site.dirty={};site.draft={};toast('Website restored to the version from '+b.getAttribute('data-when')+'.');renderSiteHist()}).catch(function(err){b.disabled=false;toast(err.message)});
+});
+
+/* ---------- Session timeout ---------- */
+var toTimer=null,idle=null;
+function showTimeout(){var s=120;$('#toSec').textContent='2:00';if(!$('#toDlg').open)openDlg($('#toDlg'));$('#toStay').focus();clearInterval(toTimer);toTimer=setInterval(function(){s--;$('#toSec').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(toTimer);signOut()}},1000)}
+/* Activity keeps the server session alive too (server idle limit is 15 minutes), at most once a minute. */
+var lastPing=Date.now();
+function resetIdle(){clearTimeout(idle);idle=setTimeout(showTimeout,13*60*1000);if($('#signin').hidden&&Date.now()-lastPing>60000){lastPing=Date.now();api('GET','/api/me').catch(function(){})}}
+['click','keydown'].forEach(function(ev){document.addEventListener(ev,function(){if(!$('#toDlg').open)resetIdle()})});
+$('#toStay').addEventListener('click',function(){clearInterval(toTimer);$('#toDlg').close();resetIdle();toast('You are still signed in')});
+$('#toOut').addEventListener('click',function(){clearInterval(toTimer);$('#toDlg').close();signOut()});
+$('#previewTimeout').addEventListener('click',showTimeout);
+
+/* ---------- Sign in / out ---------- */
+function loadCasesFromDb(){
+  return api('GET','/api/admin/complaints').then(function(list){
+    if(Array.isArray(list)&&list.length){
+      CASES=list.map(function(c){c.prioN=PRN[c.prio]||2;return c});
+    }
+  }).catch(function(){});
+}
+function signIn(me){ME=me.name;$('#meName').textContent=me.name;$('#meAv').textContent=me.name.replace(/[^A-Za-z ]/g,'').split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();
+  if($('#envBadge'))$('#envBadge').textContent=me.db==='mysql'?'Live MySQL':me.db==='sqlite'?'Local SQLite (MySQL schema)':'Preview Demo';
+  $('#signin').hidden=true;$('#shell').removeAttribute('inert');resetIdle();
+  loadCasesFromDb().then(function(){route();$('#main').focus()})}
+function signOut(expired){if(expired!==true)api('POST','/api/logout').catch(function(){});site.content=null;site.draft={};site.dirty={};
+  $('#shell').setAttribute('inert','');$('#signin').hidden=false;$('#siErr').textContent=expired===true?'Your session ended. Sign in again.':'';$('#siPass').value='';$('#siUser').focus();clearTimeout(idle)}
+$('#siForm').addEventListener('submit',function(e){e.preventDefault();var u=$('#siUser').value.trim(),pw=$('#siPass').value;
+  if(!u||!pw){$('#siErr').textContent='Enter your username and password.';(u?$('#siPass'):$('#siUser')).focus();return}
+  $('#siBtn').disabled=true;$('#siErr').textContent='';
+  api('POST','/api/login',{username:u,password:pw}).then(function(me){$('#siPass').value='';signIn(me)}).catch(function(err){$('#siErr').textContent=err.message;$('#siPass').select()}).then(function(){$('#siBtn').disabled=false})});
+$('#signOut').addEventListener('click',function(){if(anyDirty()&&!confirm('You have unpublished website changes. Sign out and lose them?'))return;signOut()});
+
+/* ---------- Init ---------- */
+$$('svg.ico:not([role])').forEach(function(s){s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false')});
+/* Wide tables scroll sideways on small screens, so their wrappers must be reachable by keyboard. */
+$$('.tw').forEach(function(w){var cap=w.querySelector('caption');w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label',(cap?cap.textContent.split('.')[0]:'Data')+' table')});
+applyPrefs();renderNotifs();
+buildNav('dash');
+api('GET','/api/me').then(signIn).catch(function(){$('#siUser').focus()});
+})();
+</script>
+</body>
+</html>

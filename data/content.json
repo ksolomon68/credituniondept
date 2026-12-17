@@ -1,0 +1,923 @@
+{
+ "_version": 9,
+ "notice": {
+  "show": true,
+  "label": "Comment period open:",
+  "text": "Proposed amendments to 7 TAC §91.701 and §91.5001 accept public comment through January 31, 2027.",
+  "linkText": "Read and comment",
+  "linkHref": "#/rules",
+  "label_es": "Periodo de comentarios abierto:",
+  "linkText_es": "Leer y comentar",
+  "text_es": "Las enmiendas propuestas a 7 TAC §91.701 y §91.5001 aceptan comentarios públicos hasta el 31 de enero de 2027."
+ },
+ "home": {
+  "showComplaintInNav": false,
+  "eyebrow": "State regulator for Texas-chartered credit unions",
+  "heading": "How can we help you today?",
+  "intro": "Check whether your credit union is state chartered, explore resources for consumers and credit unions, or find the forms, rules and Commission meeting records you need.",
+  "glanceEyebrow": "Texas Credit Unions at a Glance",
+  "glanceHeading": "Credit unions",
+  "stats": [
+   {
+    "label": "State-chartered credit unions",
+    "value": "171",
+    "label_es": "Cooperativas con licencia estatal"
+   },
+   {
+    "label": "Members served",
+    "value": "5.1M",
+    "label_es": "Socios atendidos"
+   },
+   {
+    "label": "Total assets supervised",
+    "value": "$53.2B",
+    "label_es": "Activos totales supervisados"
+   },
+   {
+    "label": "NASCUS accredited since",
+    "value": "1996",
+    "label_es": "Acreditada por NASCUS desde"
+   }
+  ],
+  "statsNote": "Figures as of Q3 2026 call report data.",
+  "aboutHeading": "Firm, fair and consistent regulation",
+  "about": "The Credit Union Department supervises, regulates and examines Texas state-chartered credit unions to safeguard the public interest, protect the financial interests of members and promote public confidence in credit unions.",
+  "about2": "The Department is governed by the nine-member Credit Union Commission: four members from the credit union industry and five members of the public.",
+  "facts": [
+   {
+    "year": "1913",
+    "text": "Texas credit union charter created by the Legislature.",
+    "text_es": "La Legislatura creó la licencia de cooperativas de crédito de Texas."
+   },
+   {
+    "year": "1969",
+    "text": "Department established as an independent state agency.",
+    "text_es": "El Departamento se estableció como agencia estatal independiente."
+   },
+   {
+    "year": "1996",
+    "text": "Continuously accredited by NASCUS, most recently reaccredited in November 2021.",
+    "text_es": "Acreditado continuamente por NASCUS, reacreditado en noviembre de 2021."
+   },
+   {
+    "year": "2033",
+    "text": "Continued through at least 2033 after the 2021 Sunset review.",
+    "text_es": "Continuará al menos hasta 2033 tras la revisión Sunset de 2021."
+   }
+  ],
+  "eyebrow_es": "Regulador estatal de cooperativas de crédito con licencia de Texas",
+  "heading_es": "¿Cómo podemos ayudarle hoy?",
+  "intro_es": "Verifique si su cooperativa de crédito tiene licencia estatal, consulte recursos para consumidores y cooperativas, o encuentre los formularios, reglas y actas de reuniones de la Comisión.",
+  "glanceEyebrow_es": "Cooperativas de crédito de Texas de un vistazo",
+  "glanceHeading_es": "Cooperativas de crédito",
+  "statsNote_es": "Cifras a partir de los informes del tercer trimestre de 2026.",
+  "aboutHeading_es": "Regulación firme, justa y uniforme",
+  "about_es": "El Departamento de Cooperativas de Crédito supervisa, regula y examina las cooperativas con licencia estatal de Texas para proteger el interés público y los intereses financieros de los socios.",
+  "about2_es": "El Departamento está dirigido por la Comisión de Cooperativas de Crédito de nueve miembros: cuatro de la industria y cinco del público."
+ },
+ "complaint": {
+  "pageTitle": "Consumer Complaints",
+  "pageTitle_es": "Quejas de los consumidores",
+  "pageIntro": "Learn how the Credit Union Department reviews complaints involving Texas state-chartered credit unions, explore other regulators when an issue falls outside CUD's scope, and start a complaint online.",
+  "pageIntro_es": "Conozca cómo el Departamento de Cooperativas de Crédito revisa las quejas sobre cooperativas con licencia estatal de Texas, consulte otras agencias cuando un asunto esté fuera del alcance del CUD e inicie una queja en línea.",
+  "helpHeading": "How Can the CUD Help?",
+  "helpHeading_es": "¿Cómo puede ayudar el CUD?",
+  "helpIntro": "The process begins when you submit a complaint online. CUD's complaint handling process may involve two phases:",
+  "helpIntro_es": "El proceso comienza cuando usted presenta una queja en línea. El proceso de atención de quejas del CUD puede incluir dos fases:",
+  "helpPhases": [
+   {
+    "text": "attempted resolution with the credit union, as appropriate, and investigation by the Credit Union Department, when necessary.",
+    "text_es": "intento de resolución con la cooperativa de crédito, según corresponda, e investigación por parte del Departamento de Cooperativas de Crédito, cuando sea necesario."
+   },
+   {
+    "text": "CUD has 50 calendar days to investigate submitted complaints.",
+    "text_es": "El CUD cuenta con 50 días naturales para investigar las quejas presentadas."
+   }
+  ],
+  "regulatorsHeading": "Other Regulators and Agencies",
+  "regulatorsHeading_es": "Otros reguladores y agencias",
+  "regulatorsIntro": "Other regulators or agencies may be able to answer questions or resolve matters more quickly. Some issues are outside CUD's scope, so connecting a visitor with the appropriate agency can be the right next step.",
+  "regulatorsIntro_es": "Otros reguladores o agencias pueden responder preguntas o resolver asuntos con mayor rapidez. Algunos temas están fuera del alcance del CUD, por lo que comunicarse con la agencia correspondiente puede ser el mejor siguiente paso.",
+  "regulators": [
+   {
+    "name": "Consumer Financial Protection Bureau",
+    "name_es": "Oficina para la Protección Financiera del Consumidor (CFPB)",
+    "url": "https://www.consumerfinance.gov/"
+   },
+   {
+    "name": "Federal Deposit Insurance Corporation",
+    "name_es": "Corporación Federal de Seguro de Depósitos (FDIC)",
+    "url": "https://www.fdic.gov/"
+   },
+   {
+    "name": "Office of the Comptroller of the Currency",
+    "name_es": "Oficina del Contralor de la Moneda (OCC)",
+    "url": "https://www.occ.treas.gov/"
+   },
+   {
+    "name": "Federal Reserve Board",
+    "name_es": "Junta de la Reserva Federal",
+    "url": "https://www.federalreserve.gov/consumerscommunities.htm"
+   },
+   {
+    "name": "Directory of State Banking Departments",
+    "name_es": "Directorio de Departamentos Bancarios Estatales",
+    "url": "https://www.csbs.org/directory-state-banking-departments"
+   },
+   {
+    "name": "Federal Trade Commission",
+    "name_es": "Comisión Federal de Comercio (FTC)",
+    "url": "https://www.ftc.gov/"
+   },
+   {
+    "name": "U.S. Department of Housing and Urban Development",
+    "name_es": "Departamento de Vivienda y Desarrollo Urbano de EE. UU. (HUD)",
+    "url": "https://www.hud.gov/"
+   }
+  ],
+  "actionHeading": "Take Action",
+  "actionHeading_es": "Tomar acción",
+  "submitLabel": "Submit a Complaint",
+  "submitLabel_es": "Presentar una queja",
+  "prepEyebrow": "What You Need Before You Begin",
+  "prepEyebrow_es": "Lo que necesita antes de comenzar",
+  "prepHeading": "Before You Submit a Complaint, Here Is What You Will Need",
+  "prepHeading_es": "Antes de presentar una queja, esto es lo que necesitará",
+  "prepIntro": "Before you go through the complaint process, we recommend trying to resolve the dispute directly with your credit union. If you are unsuccessful, please gather the following information before beginning the formal complaint form with CUD:",
+  "prepIntro_es": "Antes de iniciar el proceso de queja, recomendamos intentar resolver el problema directamente con su cooperativa de crédito. Si no logra resolverlo, reúna la siguiente información antes de completar el formulario formal ante el CUD:",
+  "prepItems": [
+   {
+    "text": "Your name, mailing address, email address (if you have one), and telephone number.",
+    "text_es": "Su nombre, dirección postal, correo electrónico (si tiene uno) y número de teléfono."
+   },
+   {
+    "text": "The full name and address or city of the credit union involved in your complaint.",
+    "text_es": "El nombre completo y la dirección o ciudad de la cooperativa de crédito involucrada en su queja."
+   },
+   {
+    "text": "Relevant dates and the names of those you dealt with at the credit union, including attempted-resolution details.",
+    "text_es": "Fechas relevantes y nombres de las personas con quienes trató en la cooperativa, incluidos los intentos de resolución."
+   },
+   {
+    "text": "A copy of any prior written correspondence you have already had with the credit union regarding the issue and any reply that you received.",
+    "text_es": "Copia de cualquier correspondencia previa por escrito con la cooperativa sobre el asunto y cualquier respuesta recibida."
+   },
+   {
+    "text": "A clear and detailed description of your complaint.",
+    "text_es": "Una descripción clara y detallada de su queja."
+   },
+   {
+    "text": "A brief description of what action you want the credit union to take to resolve the problem.",
+    "text_es": "Una breve descripción de la medida o solución que solicita para resolver el problema."
+   },
+   {
+    "text": "Legible copies of supporting documentation (if you have it). Do not send original statements or documents.",
+    "text_es": "Copias legibles de la documentación de respaldo (si cuenta con ella). No envíe estados de cuenta ni documentos originales."
+   }
+  ],
+  "prepNote": "Note: Do not include sensitive personal or confidential numbers—such as your Social Security number, credit card number, or full account number—in the information you share online. Please delete or redact personal confidential account numbers from supporting documents before uploading.",
+  "prepNote_es": "Nota: No incluya números personales o confidenciales, como su número de Seguro Social, número de tarjeta de crédito o número de cuenta completo. Elimine o cubra los datos confidenciales de los documentos antes de adjuntarlos.",
+  "nextHeading": "What Happens Next",
+  "nextHeading_es": "Qué sucede después",
+  "nextSteps": [
+   {
+    "text": "A CUD analyst will review your complaint within five business days.",
+    "text_es": "Un analista del CUD revisará su queja dentro de cinco días hábiles."
+   },
+   {
+    "text": "You will receive an email with a complaint tracking number.",
+    "text_es": "Recibirá un correo electrónico con un número de seguimiento de su queja."
+   },
+   {
+    "text": "CUD aims to resolve your complaint within 50 business days.",
+    "text_es": "El CUD procura resolver su queja dentro de 50 días hábiles."
+   },
+   {
+    "text": "You will receive a final outcome in writing via email.",
+    "text_es": "Recibirá el resultado final por escrito mediante correo electrónico."
+   }
+  ],
+  "faqsHeading": "Complaint Process FAQs",
+  "faqsHeading_es": "Preguntas frecuentes sobre el proceso de quejas",
+  "faqs": [
+   {
+    "id": "cf0",
+    "q": "I do not want to use the online form. Can I file a complaint another way?",
+    "a": "CUD is required to accept complaints in writing. The Department can send a paper form if a consumer prefers that option. The consumer should include supporting documentation when returning the form.",
+    "q_es": "No deseo usar el formulario en línea. ¿Puedo presentar una queja de otra manera?",
+    "a_es": "El CUD debe aceptar quejas por escrito. El Departamento puede enviar un formulario en papel si el consumidor prefiere esa opción. El consumidor debe incluir la documentación de respaldo al devolver el formulario."
+   },
+   {
+    "id": "cf1",
+    "q": "Will CUD contact my credit union for information?",
+    "a": "An investigation requires information from both parties. CUD will contact the credit union and request information and documentation to support its response.",
+    "q_es": "¿Se comunicará el CUD con mi cooperativa de crédito para solicitar información?",
+    "a_es": "Una investigación requiere información de ambas partes. El CUD se comunicará con la cooperativa de crédito y solicitará información y documentación que respalde su respuesta."
+   },
+   {
+    "id": "cf2",
+    "q": "Why is documentation important?",
+    "a": "CUD reviews both sides of an issue. Supporting documentation helps CUD understand and evaluate the concern, particularly when the credit union provides records supporting its position.",
+    "q_es": "¿Por qué es importante la documentación?",
+    "a_es": "El CUD revisa ambas partes de un asunto. La documentación de respaldo ayuda al CUD a comprender y evaluar la inquietud, especialmente cuando la cooperativa presenta registros que respaldan su postura."
+   },
+   {
+    "id": "cf3",
+    "q": "When will I receive an answer?",
+    "a": "CUD will acknowledge a complaint within five business days. A response may take up to 50 days; some matters may be resolved sooner.",
+    "q_es": "¿Cuándo recibiré una respuesta?",
+    "a_es": "El CUD acusará recibo de la queja dentro de cinco días hábiles. La respuesta puede tardar hasta 50 días; algunos asuntos pueden resolverse antes."
+   }
+  ],
+  "authorityHeading": "CUD Authority",
+  "authorityHeading_es": "Autoridad del CUD",
+  "authorityText": "Please note: Complaints caused by error or misunderstanding are often resolved voluntarily by the credit union. The Credit Union Department (CUD) does not have the authority to resolve every type of problem or issue that may arise. Many complaints stem from factual or contractual disputes between a credit union and a complainant or member. CUD cannot resolve contract disputes or undocumented factual disputes. As a regulator, CUD does not own, operate, or control the credit unions it regulates, and it does not establish their operating policies or procedures. CUD cannot overturn individual lending decisions, dictate the services a credit union offers, or resolve complaints about service or disagreements over policies and procedures that are not addressed by state or federal law, regulation, or rule. If a complaint brings a specific violation to CUD's attention, CUD will take steps to ensure the credit union complies with applicable laws and regulations. CUD cannot investigate matters subject to a pending lawsuit, provide legal assistance, represent a complainant or member in settling claims, or recover damages. If the consumer and credit union cannot reach a mutually agreeable settlement, a court may be the appropriate venue for a legal remedy. CUD recommends consulting an attorney for guidance regarding potential legal remedies.",
+  "authorityText_es": "Tenga en cuenta: Las quejas causadas por errores o malentendidos suelen resolverse voluntariamente con la cooperativa de crédito. El Departamento de Cooperativas de Crédito (CUD) no tiene autoridad para resolver todo tipo de problema que pueda surgir. Muchas quejas provienen de disputas contractuales o de hechos no documentados entre una cooperativa y un socio. Como regulador, el CUD no es propietario, no opera ni controla las cooperativas que supervisa, ni establece sus políticas o procedimientos operativos internos. El CUD no puede revocar decisiones individuales de préstamos, dictar los servicios que ofrece una cooperativa ni resolver desacuerdos sobre políticas internas no reguladas por leyes o normas estatales o federales. Si una queja señala una infracción específica, el CUD tomará medidas para asegurar el cumplimiento de las leyes y normas aplicables. El CUD no puede investigar asuntos sujetos a demandas pendientes, brindar asesoría legal, representar a un socio en reclamos ni recuperar daños. Cuando no se logre un acuerdo mutuo, los tribunales pueden ser la vía adecuada; el CUD recomienda consultar a un abogado."
+ },
+ "public_info": {
+  "heading": "Public Information Requests",
+  "heading_es": "Solicitudes de información pública",
+  "intro": "Under the Texas Public Information Act (Texas Government Code, Chapter 552), members of the public have the right to request access to public records maintained by the Credit Union Department.",
+  "intro_es": "Bajo la Ley de Información Pública de Texas (Código de Gobierno de Texas, Capítulo 552), el público tiene derecho a solicitar acceso a los registros públicos mantenidos por el Departamento de Cooperativas de Crédito.",
+  "email": "publicinfo@cud.texas.gov",
+  "mailTo": "Public Information Officer, Credit Union Department, 914 E. Anderson Lane, Austin, TX 78752",
+  "fax": "512-832-0278",
+  "notes": "Requests must be submitted in writing and ask for records or information already in existence. Certain confidential examination records and personal member records are exempt from disclosure under Texas Finance Code §126.002 and Chapter 552 of the Texas Government Code."
+ },
+ "meetings": [
+  {
+   "id": "m0",
+   "title": "Credit Union Commission Meeting - March 19, 2027",
+   "title_es": "Reunión de la Comisión de Cooperativas de Crédito - 19 de marzo de 2027",
+   "d": "2027-03-19",
+   "time": "09:00",
+   "timeNote": "9:00 a.m. or upon adjournment of Committee meeting",
+   "timeNote_es": "9:00 a.m. o al concluir la reunión del Comité",
+   "committee": "Commission",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "",
+   "youtubeUrl": "",
+   "status": "Current"
+  },
+  {
+   "id": "m1",
+   "title": "Audit Committee Meeting - March 19, 2027",
+   "title_es": "Reunión del Comité de Auditoría - 19 de marzo de 2027",
+   "d": "2027-03-19",
+   "time": "08:30",
+   "timeNote": "8:30 a.m.",
+   "timeNote_es": "8:30 a.m.",
+   "committee": "Audit Committee",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "",
+   "youtubeUrl": "",
+   "status": "Current"
+  },
+  {
+   "id": "m2",
+   "title": "Rules Committee Meeting - January 29, 2027",
+   "title_es": "Reunión del Comité de Reglas - 29 de enero de 2027",
+   "d": "2027-01-29",
+   "time": "09:30",
+   "timeNote": "9:30 a.m.",
+   "timeNote_es": "9:30 a.m.",
+   "committee": "Rules Committee",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752 and YouTube Livestream",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752 y transmisión por YouTube",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "",
+   "youtubeUrl": "https://www.youtube.com/@TexasCUD",
+   "status": "Current"
+  },
+  {
+   "id": "m3",
+   "title": "Credit Union Commission Meeting - December 4, 2026",
+   "title_es": "Reunión de la Comisión de Cooperativas de Crédito - 4 de diciembre de 2026",
+   "d": "2026-12-04",
+   "time": "09:00",
+   "timeNote": "9:00 a.m. or upon adjournment of the Audit Committee meeting",
+   "timeNote_es": "9:00 a.m. o al concluir la reunión del Comité de Auditoría",
+   "committee": "Commission",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "uploads/cud-meeting-minutes-sample.pdf",
+   "youtubeUrl": "https://www.youtube.com/@TexasCUD",
+   "status": "Archived"
+  },
+  {
+   "id": "m4",
+   "title": "Audit Committee Meeting - December 4, 2026",
+   "title_es": "Reunión del Comité de Auditoría - 4 de diciembre de 2026",
+   "d": "2026-12-04",
+   "time": "08:30",
+   "timeNote": "8:30 a.m.",
+   "timeNote_es": "8:30 a.m.",
+   "committee": "Audit Committee",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "uploads/cud-meeting-minutes-sample.pdf",
+   "youtubeUrl": "https://www.youtube.com/@TexasCUD",
+   "status": "Archived"
+  },
+  {
+   "id": "m5",
+   "title": "Audit Committee Meeting - October 16, 2026",
+   "title_es": "Reunión del Comité de Auditoría - 16 de octubre de 2026",
+   "d": "2026-10-16",
+   "time": "09:00",
+   "timeNote": "9:00 a.m.",
+   "timeNote_es": "9:00 a.m.",
+   "committee": "Audit Committee",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "uploads/cud-meeting-minutes-sample.pdf",
+   "youtubeUrl": "https://www.youtube.com/@TexasCUD",
+   "status": "Archived"
+  },
+  {
+   "id": "m6",
+   "title": "Credit Union Commission Meeting - July 17, 2026",
+   "title_es": "Reunión de la Comisión de Cooperativas de Crédito - 17 de julio de 2026",
+   "d": "2026-07-17",
+   "time": "09:00",
+   "timeNote": "9:00 a.m.",
+   "timeNote_es": "9:00 a.m.",
+   "committee": "Commission",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "uploads/cud-meeting-minutes-sample.pdf",
+   "youtubeUrl": "https://www.youtube.com/@TexasCUD",
+   "status": "Archived"
+  },
+  {
+   "id": "m7",
+   "title": "Credit Union Commission Meeting - March 20, 2026",
+   "title_es": "Reunión de la Comisión de Cooperativas de Crédito - 20 de marzo de 2026",
+   "d": "2026-03-20",
+   "time": "09:00",
+   "timeNote": "9:00 a.m.",
+   "timeNote_es": "9:00 a.m.",
+   "committee": "Commission",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "uploads/cud-meeting-minutes-sample.pdf",
+   "youtubeUrl": "https://www.youtube.com/@TexasCUD",
+   "status": "Archived"
+  },
+  {
+   "id": "m8",
+   "title": "Credit Union Commission Meeting - November 7, 2025",
+   "title_es": "Reunión de la Comisión de Cooperativas de Crédito - 7 de noviembre de 2025",
+   "d": "2025-11-07",
+   "time": "09:00",
+   "timeNote": "9:00 a.m.",
+   "timeNote_es": "9:00 a.m.",
+   "committee": "Commission",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "uploads/cud-meeting-minutes-sample.pdf",
+   "youtubeUrl": "https://www.youtube.com/@TexasCUD",
+   "status": "Archived"
+  },
+  {
+   "id": "m9",
+   "title": "Credit Union Commission Meeting - July 18, 2025",
+   "title_es": "Reunión de la Comisión de Cooperativas de Crédito - 18 de julio de 2025",
+   "d": "2025-07-18",
+   "time": "09:00",
+   "timeNote": "9:00 a.m.",
+   "timeNote_es": "9:00 a.m.",
+   "committee": "Commission",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "uploads/cud-meeting-minutes-sample.pdf",
+   "youtubeUrl": "https://www.youtube.com/@TexasCUD",
+   "status": "Archived"
+  },
+  {
+   "id": "m10",
+   "title": "Credit Union Commission Meeting - November 1, 2024",
+   "title_es": "Reunión de la Comisión de Cooperativas de Crédito - 1 de noviembre de 2024",
+   "d": "2024-11-01",
+   "time": "09:00",
+   "timeNote": "9:00 a.m.",
+   "timeNote_es": "9:00 a.m.",
+   "committee": "Commission",
+   "type": "Open",
+   "where": "914 E. Anderson Lane, Austin, TX 78752",
+   "where_es": "914 E. Anderson Lane, Austin, TX 78752",
+   "packetUrl": "uploads/cud-meeting-packet-sample.pdf",
+   "minutesUrl": "uploads/cud-meeting-minutes-sample.pdf",
+   "youtubeUrl": "https://www.youtube.com/@TexasCUD",
+   "status": "Archived"
+  }
+ ],
+ "news": [
+  {
+   "id": "n0",
+   "c": "Press release",
+   "t": "Commissioner appointed to the Credit Union Commission",
+   "p": "The Governor appointed a public member to the nine-member Commission for a term ending in 2032.",
+   "d": "2026-12-08"
+  },
+  {
+   "id": "n1",
+   "c": "Consumer alert",
+   "t": "Watch for text messages pretending to be your credit union",
+   "p": "Your credit union will never ask for your PIN or a one-time passcode by text. Here is what to do if you responded.",
+   "d": "2026-11-19"
+  }
+ ],
+ "events": [
+  {
+   "id": "e0",
+   "d": "2026-12-24",
+   "t": "Agency closed: Winter Holiday",
+   "k": "Holiday",
+   "time": "",
+   "where": "December 24 through December 25"
+  },
+  {
+   "id": "e1",
+   "d": "2027-01-21",
+   "t": "New director orientation",
+   "k": "Outreach",
+   "time": "09:30",
+   "where": "Austin HQ and online"
+  },
+  {
+   "id": "e2",
+   "d": "2027-01-29",
+   "t": "Rules Committee meeting",
+   "k": "Commission",
+   "time": "09:30",
+   "where": "914 E. Anderson Lane, Austin, and YouTube"
+  },
+  {
+   "id": "e3",
+   "d": "2027-03-19",
+   "t": "Credit Union Commission quarterly meeting",
+   "k": "Commission",
+   "time": "09:00",
+   "where": "914 E. Anderson Lane, Austin"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "cite": "7 TAC §91.701",
+   "title": "Loans: lending limits and loan participation",
+   "sum": "Raises the aggregate member business loan limit and clarifies documentation for participations purchased from other credit unions.",
+   "open": "2026-12-01",
+   "close": "2027-01-31",
+   "comments": 14
+  },
+  {
+   "id": "r2",
+   "cite": "7 TAC §91.5001",
+   "title": "Overdraft and nonsufficient funds fee disclosures",
+   "sum": "Requires a plain-language fee summary before a member opts in to overdraft coverage.",
+   "open": "2026-12-05",
+   "close": "2027-02-15",
+   "comments": 31
+  },
+  {
+   "id": "r3",
+   "cite": "7 TAC §97.113",
+   "title": "Remote examination and records access",
+   "sum": "Allows examiners to request electronic records through a secure portal and sets response timeframes.",
+   "open": "2026-11-20",
+   "close": "2027-01-15",
+   "comments": 6
+  }
+ ],
+ "docs": [
+  {
+   "id": "d0",
+   "t": "Application to Amend Bylaws",
+   "c": "Charter & bylaws",
+   "ty": "PDF",
+   "sz": "180 KB",
+   "d": "2026-08-12",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d1",
+   "t": "Application for a Field of Membership Expansion",
+   "c": "Charter & bylaws",
+   "ty": "PDF",
+   "sz": "240 KB",
+   "d": "2026-06-03",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d2",
+   "t": "Application to Charter a Texas Credit Union",
+   "c": "Charter & bylaws",
+   "ty": "PDF",
+   "sz": "1.1 MB",
+   "d": "2025-11-20",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d3",
+   "t": "Merger Plan and Application",
+   "c": "Mergers",
+   "ty": "PDF",
+   "sz": "620 KB",
+   "d": "2026-03-14",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d4",
+   "t": "Notice of Merger to Members",
+   "c": "Mergers",
+   "ty": "Word",
+   "sz": "45 KB",
+   "d": "2026-03-14",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d5",
+   "t": "Closed Account Notification",
+   "c": "Notices",
+   "ty": "Online",
+   "sz": "Web form",
+   "d": "2026-01-09",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d6",
+   "t": "Consumer Complaint Notice for Lobby Posting",
+   "c": "Notices",
+   "ty": "PDF",
+   "sz": "95 KB",
+   "d": "2025-12-01",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d7",
+   "t": "Regulatory Bulletin RB 2026-03: Third-Party Risk",
+   "c": "Bulletins",
+   "ty": "PDF",
+   "sz": "310 KB",
+   "d": "2026-09-18",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d8",
+   "t": "Informational Memorandum IM 2026-02: Flood Insurance",
+   "c": "Bulletins",
+   "ty": "PDF",
+   "sz": "150 KB",
+   "d": "2026-07-02",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d9",
+   "t": "Department Fee and Penalty Matrix",
+   "c": "Laws & rules",
+   "ty": "PDF",
+   "sz": "480 KB",
+   "d": "2026-01-15",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d10",
+   "t": "Regulatory Timeframes",
+   "c": "Laws & rules",
+   "ty": "PDF",
+   "sz": "320 KB",
+   "d": "2025-12-31",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d11",
+   "t": "Cybersecurity Resources",
+   "c": "Laws & rules",
+   "ty": "PDF",
+   "sz": "610 KB",
+   "d": "2026-04-22",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d12",
+   "t": "Credit Union Statistics, Q3 2026",
+   "c": "Reports",
+   "ty": "Excel",
+   "sz": "840 KB",
+   "d": "2026-11-30",
+   "a": "Public",
+   "url": ""
+  },
+  {
+   "id": "d13",
+   "t": "Annual Financial Report, FY 2025",
+   "c": "Reports",
+   "ty": "PDF",
+   "sz": "2.4 MB",
+   "d": "2025-11-15",
+   "a": "Public",
+   "url": ""
+  },
+  {
+   "id": "d14",
+   "t": "Strategic Plan 2027 to 2031",
+   "c": "Reports",
+   "ty": "PDF",
+   "sz": "1.8 MB",
+   "d": "2026-06-01",
+   "a": "Public",
+   "url": ""
+  },
+  {
+   "id": "d15",
+   "t": "Texas Credit Union Director’s Guide",
+   "c": "Reports",
+   "ty": "PDF",
+   "sz": "1.2 MB",
+   "d": "2025-10-01",
+   "a": "Credit unions",
+   "url": ""
+  },
+  {
+   "id": "d16",
+   "t": "Commissioner appointed to Credit Union Commission",
+   "c": "Press",
+   "ty": "Web",
+   "sz": "Press release",
+   "d": "2026-12-08",
+   "a": "Public",
+   "url": ""
+  },
+  {
+   "id": "d17",
+   "t": "Disaster declaration guidance for Gulf Coast counties",
+   "c": "Press",
+   "ty": "Web",
+   "sz": "Press release",
+   "d": "2026-09-08",
+   "a": "Public",
+   "url": ""
+  },
+  {
+   "id": "d18",
+   "t": "CUD warns members about text message impersonation scams",
+   "c": "Press",
+   "ty": "Web",
+   "sz": "Consumer alert",
+   "d": "2026-11-19",
+   "a": "Public",
+   "url": ""
+  },
+  {
+   "id": "d19",
+   "t": "A Guide to Consumer Assistance",
+   "c": "Consumer",
+   "ty": "PDF",
+   "sz": "260 KB",
+   "d": "2026-02-10",
+   "a": "Public",
+   "url": ""
+  },
+  {
+   "id": "d20",
+   "t": "List of Texas State-Chartered Credit Unions",
+   "c": "Consumer",
+   "ty": "PDF",
+   "sz": "1.4 MB",
+   "d": "2026-10-01",
+   "a": "Public",
+   "url": ""
+  }
+ ],
+ "faq": [
+  {
+   "id": "q0",
+   "q": "How do I know if my credit union is state chartered?",
+   "a": "Use [Find a credit union](#/lookup). If the name includes \"Federal\" or \"FCU\", it is federally chartered and regulated by the National Credit Union Administration (NCUA)."
+  },
+  {
+   "id": "q1",
+   "q": "My credit union is federal. Who can help?",
+   "a": "Contact the NCUA Consumer Assistance Center at [MyCreditUnion.gov](https://mycreditunion.gov) or 1-800-755-1030."
+  },
+  {
+   "id": "q2",
+   "q": "Do I have to contact my credit union before filing a complaint?",
+   "a": "We recommend trying to resolve the dispute directly with your credit union first, because many issues are resolved voluntarily that way. If you are unsuccessful, you can submit a formal complaint with CUD on [Consumer Complaints](#/complaint)."
+  },
+  {
+   "id": "q3",
+   "q": "How long does a complaint take?",
+   "a": "A CUD analyst will review and acknowledge your complaint within five business days, and CUD aims to investigate and resolve complaints within 50 days. You can check progress any time on [Check complaint status](#/status)."
+  },
+  {
+   "id": "q4",
+   "q": "Can CUD get my money back?",
+   "a": "CUD ensures state-chartered credit unions comply with applicable laws and regulations. When a specific violation is identified, CUD takes steps to ensure compliance, though CUD cannot resolve private contract disputes, represent consumers, or recover damages."
+  },
+  {
+   "id": "q5",
+   "q": "Are my deposits insured?",
+   "a": "Most Texas credit unions are federally insured by the NCUA up to $250,000 per member, per ownership category. Look for the NCUA sign at your branch."
+  },
+  {
+   "id": "q6",
+   "q": "How do I comment on a proposed rule?",
+   "a": "Open [Laws and rules](#/rules), choose the proposal and select Submit a comment before the deadline."
+  },
+  {
+   "id": "q7",
+   "q": "Can I get help in Spanish?",
+   "a": "Yes. Select Language at the top of any page and choose Español. Other languages are available through Google Translate. When you submit a complaint, choose your preferred language and we will arrange an interpreter if needed."
+  }
+ ],
+ "cus": [
+  {
+   "id": "c0",
+   "name": "Lone Star Community Credit Union",
+   "city": "Austin",
+   "type": "State",
+   "assets": 1420,
+   "members": 118000
+  },
+  {
+   "id": "c1",
+   "name": "Rio Grande Valley Credit Union",
+   "city": "McAllen",
+   "type": "State",
+   "assets": 612,
+   "members": 54000
+  },
+  {
+   "id": "c2",
+   "name": "Hill Country Educators Credit Union",
+   "city": "San Marcos",
+   "type": "State",
+   "assets": 284,
+   "members": 26500
+  },
+  {
+   "id": "c3",
+   "name": "Gulf Coast Teachers Credit Union",
+   "city": "Corpus Christi",
+   "type": "State",
+   "assets": 938,
+   "members": 71200
+  },
+  {
+   "id": "c4",
+   "name": "Panhandle Plains Credit Union",
+   "city": "Amarillo",
+   "type": "State",
+   "assets": 176,
+   "members": 15800
+  },
+  {
+   "id": "c5",
+   "name": "Piney Woods Credit Union",
+   "city": "Lufkin",
+   "type": "State",
+   "assets": 92,
+   "members": 9400
+  },
+  {
+   "id": "c6",
+   "name": "Big Bend Federal Credit Union",
+   "city": "Alpine",
+   "type": "Federal",
+   "assets": 61,
+   "members": 5200
+  },
+  {
+   "id": "c7",
+   "name": "Brazos Valley Schools Credit Union",
+   "city": "Bryan",
+   "type": "State",
+   "assets": 455,
+   "members": 38900
+  },
+  {
+   "id": "c8",
+   "name": "Trinity River Federal Credit Union",
+   "city": "Fort Worth",
+   "type": "Federal",
+   "assets": 2310,
+   "members": 190000
+  },
+  {
+   "id": "c9",
+   "name": "Permian Basin Energy Credit Union",
+   "city": "Midland",
+   "type": "State",
+   "assets": 733,
+   "members": 48100
+  },
+  {
+   "id": "c10",
+   "name": "Coastal Bend Health Credit Union",
+   "city": "Corpus Christi",
+   "type": "State",
+   "assets": 148,
+   "members": 12300
+  },
+  {
+   "id": "c11",
+   "name": "Concho Valley Credit Union",
+   "city": "San Angelo",
+   "type": "State",
+   "assets": 211,
+   "members": 19700
+  },
+  {
+   "id": "c12",
+   "name": "Red River Federal Credit Union",
+   "city": "Wichita Falls",
+   "type": "Federal",
+   "assets": 388,
+   "members": 33600
+  },
+  {
+   "id": "c13",
+   "name": "Alamo City Public Employees Credit Union",
+   "city": "San Antonio",
+   "type": "State",
+   "assets": 1675,
+   "members": 142000
+  },
+  {
+   "id": "c14",
+   "name": "Bayou City Postal Federal Credit Union",
+   "city": "Houston",
+   "type": "Federal",
+   "assets": 84,
+   "members": 7100
+  },
+  {
+   "id": "c15",
+   "name": "Central Texas Telco Credit Union",
+   "city": "Waco",
+   "type": "State",
+   "assets": 326,
+   "members": 27400
+  },
+  {
+   "id": "c16",
+   "name": "Big Thicket Credit Union",
+   "city": "Beaumont",
+   "type": "State",
+   "assets": 58,
+   "members": 4900
+  },
+  {
+   "id": "c17",
+   "name": "North Texas Municipal Credit Union",
+   "city": "Dallas",
+   "type": "State",
+   "assets": 2980,
+   "members": 236000
+  }
+ ],
+ "contact": {
+  "street": "914 E. Anderson Lane",
+  "city": "Austin, TX 78752",
+  "phone": "512-837-9236",
+  "fax": "512-832-0278",
+  "email": "info@cud.texas.gov",
+  "youtubeUrl": "https://www.youtube.com/@TexasCUD"
+ }
+}

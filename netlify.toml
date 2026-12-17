@@ -1,0 +1,14 @@
+# Netlify deployment configuration (Customer Progress Preview)
+# Hostinger ignores this file and runs the full Node.js + MySQL app via package.json ("npm start").
+
+[build]
+  command = "node scripts/sync-preview.js"
+  publish = "customer-preview"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+    X-Frame-Options = "SAMEORIGIN"
