@@ -424,10 +424,10 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .meet-month-group{margin-bottom:24px}
 .meet-month-h{font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:10px}
 .meet-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
-.meet-tbl col.c-title{width:38%}
-.meet-tbl col.c-time{width:23%}
-.meet-tbl col.c-doc{width:13%}
-.meet-tbl th{background:var(--navy2);color:#fff;font-size:.75rem;padding:11px 12px}
+.meet-tbl col.c-title{width:34%}
+.meet-tbl col.c-time{width:21%}
+.meet-tbl col.c-doc{width:15%}
+.meet-tbl th{background:var(--navy2);color:#fff;font-size:.75rem;padding:11px 10px;line-height:1.3;vertical-align:middle}
 :root[data-contrast="high"] .meet-tbl th{background:#00205b;color:#fff}
 .meet-tbl th.doc-col,.meet-tbl td.doc-col{text-align:center}
 .meet-tbl td{padding:14px 12px;vertical-align:middle}
@@ -445,11 +445,13 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:760px){
   .comp-help-card,.reg-list{grid-template-columns:1fr}
   .comp-illus{display:none}
-  .meet-tbl{table-layout:auto}
-  .meet-tbl thead{display:none}
-  .meet-tbl tr{display:block;padding:14px 16px;border-bottom:1px solid var(--border)}
-  .meet-tbl td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border:none;text-align:left!important}
+  .meet-tbl,.meet-tbl tbody{display:block;width:100%}
+  .meet-tbl colgroup,.meet-tbl thead{display:none}
+  .meet-tbl tr{display:block;width:100%;padding:14px 16px;border-bottom:1px solid var(--border)}
+  .meet-tbl tr:last-child{border-bottom:none}
+  .meet-tbl td{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;width:100%;padding:6px 0;border:none;text-align:left!important}
   .meet-tbl td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:.8125rem}
+  .meet-tbl td>*{justify-self:start}
   .meet-tbl td:first-child{display:block;padding-bottom:8px}
   .meet-tbl td:first-child::before{content:none}
   .meet-doc-link{flex-direction:row;min-width:0;padding:4px 8px}
@@ -647,7 +649,7 @@ dialog.search-dlg{margin-top:10vh;max-width:min(680px,calc(100vw - 32px))}
 <div class="notice" id="notice" role="region" aria-label="Site notice">
   <div class="wrap">
     <svg class="ico" style="color:var(--brand)"><use href="#i-bell"/></svg>
-    <p><strong data-i18n="noticeT">Comment period open:</strong> <span data-i18n="noticeB">Proposed amendments to 7 TAC §91.701 accept public comment through November 16, 2026.</span> <a href="#/rules" data-i18n="noticeL">Read and comment</a></p>
+    <p><strong data-i18n="noticeT">Comment period open:</strong> <span data-i18n="noticeB">Proposed amendments to 7 TAC §91.701 and §91.5001 accept public comment through January 31, 2027.</span> <a href="#/rules" data-i18n="noticeL">Read and comment</a></p>
     <button class="icon-btn x" type="button" id="noticeX" aria-label="Dismiss notice" style="width:36px;height:36px;border:none;background:none"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
   </div>
 </div>
@@ -1428,6 +1430,7 @@ var EVENTS=[
  {d:'2026-12-10',t:'Webinar: Overdraft fee disclosure proposal',k:'Outreach',where:'Online',time:'14:00'},
  {d:'2027-01-21',t:'New director orientation',k:'Outreach',where:'Austin HQ',time:'09:30'}
 ];
+EVENTS=EVENTS.filter(function(e){var p=e.d.split('-');return new Date(+p[0],+p[1]-1,+p[2])>=TODAY});
 var NEWS=[
  {c:'Press release',t:'Commissioner appointed to the Credit Union Commission',p:'The Governor appointed a public member to the nine-member Commission for a term ending in 2032.',d:'2026-10-02'},
  {c:'Consumer alert',t:'Watch for text messages pretending to be your credit union',p:'Your credit union will never ask for your PIN or a one-time passcode by text. Here is what to do if you responded.',d:'2026-08-19'}
@@ -1565,7 +1568,7 @@ function buildNav(){
   if(cur==='/complaint-form')cur='/complaint';
   var nav=activeNav();
   $('#navList').innerHTML=nav.map(function(n){return '<li><a href="#'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+esc(L(n[2]))+'</a></li>'}).join('');
-  $('#mnav').innerHTML=nav.map(function(n){return '<a href="#'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+esc(L(n[2]))+'</a>'}).join('')+(!showComplaintNav?'<a href="#/complaint"'+(cur==='/complaint'?' aria-current="page"':'')+'>'+esc(L('t1'))+'</a>':'')+'<a href="CUD_Admin_Portal.html">Staff sign in</a>';
+  $('#mnav').innerHTML=nav.map(function(n){return '<a href="#'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+esc(L(n[2]))+'</a>'}).join('')+'<a href="CUD_Admin_Portal.html">Staff sign in</a>';
 }
 var menuBtn=$('#menuBtn');
 menuBtn.addEventListener('click',function(){var o=menuBtn.getAttribute('aria-expanded')==='true';menuBtn.setAttribute('aria-expanded',String(!o));$('#mnav').classList.toggle('open',!o);menuBtn.setAttribute('aria-label',o?'Menu':'Close menu')});
@@ -1721,7 +1724,7 @@ function renderMeetTableGroup(monthLabel,items){
       var mTitle=tx(m,'title')||m.title;
       return '<tr>'+
         '<td data-label="Meeting"><span class="meet-title">'+esc(mTitle)+'</span><span class="meet-sub">'+esc((m.type||'Open')+' Meeting · '+(tx(m,'where')||m.where||''))+'</span></td>'+
-        '<td data-label="Date &amp; Time"><b style="color:var(--ink);display:block">'+fmt(m.d)+'</b><span style="font-size:.8125rem;color:var(--muted)">'+esc(tmText)+'</span></td>'+
+        '<td data-label="Date &amp; Time"><div><b style="color:var(--ink);display:block">'+fmt(m.d)+'</b><span style="font-size:.8125rem;color:var(--muted)">'+esc(tmText)+'</span></div></td>'+
         '<td class="doc-col" data-label="Meeting Packet">'+(pkt?'<a class="meet-doc-link" href="'+esc(pkt)+'" target="_blank" rel="noopener"><span class="meet-doc-ico" aria-hidden="true"><svg class="ico ico-sm"><use href="#i-doc"/></svg></span><span>Packet</span><span class="sr-only"> for '+esc(mTitle)+' (PDF)</span></a>':'<span class="meet-na">Not yet posted</span>')+'</td>'+
         '<td class="doc-col" data-label="Minutes">'+(min?'<a class="meet-doc-link" href="'+esc(min)+'" target="_blank" rel="noopener"><span class="meet-doc-ico" aria-hidden="true"><svg class="ico ico-sm"><use href="#i-doc"/></svg></span><span>Minutes</span><span class="sr-only"> for '+esc(mTitle)+' (PDF)</span></a>':'<span class="meet-na">'+(isArchivedMeeting(m)?'Pending approval':'Upcoming')+'</span>')+'</td>'+
         '<td class="doc-col" data-label="Recording">'+(yt?'<a class="meet-doc-link yt" href="'+esc(yt)+'" target="_blank" rel="noopener"><span class="meet-doc-ico" aria-hidden="true"><svg class="ico ico-sm"><use href="#i-video"/></svg></span><span>YouTube</span><span class="sr-only"> video recording for '+esc(mTitle)+'</span></a>':'<span class="meet-na">'+(isArchivedMeeting(m)?'Not recorded':'Upcoming')+'</span>')+'</td>'+
